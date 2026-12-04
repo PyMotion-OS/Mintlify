@@ -31,7 +31,7 @@ def listen_keyboard(is_running):
 def main():
     """连接机器人，运行双轮，等待时间到期 或 输入stop 或 Ctrl+C 或 断开网络 双轮会自动停止。"""
     try:
-        with pm.lite.connect(transport="wifi", timeout=15.0) as robot:
+        with pm.lite.connect(transport="usb", timeout=15.0) as robot:
             with robot.control():
                 # 实时会话的 with 结束时，会停止本会话控制的双轮
                 with robot.realtime.open(command_targets={"motor_speeds": (PORT_LEFT, PORT_RIGHT)}) as session:

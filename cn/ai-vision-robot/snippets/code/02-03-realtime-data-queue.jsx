@@ -13,7 +13,7 @@ def main():
     ultrasonic_data = None                                  # 定义超声波数据
     tracker_line_data = None                                # 定义五路循迹数据
 
-    with pm.lite.connect(transport="wifi", timeout=15.0) as robot:
+    with pm.lite.connect(transport="usb", timeout=15.0) as robot:
         with robot.control():
             # 打开实时控制会话；read() 取出并移除一条数据，队列为空时等待新数据
             with robot.realtime.open(

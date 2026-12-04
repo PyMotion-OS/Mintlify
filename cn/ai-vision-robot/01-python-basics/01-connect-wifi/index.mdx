@@ -1,6 +1,6 @@
 ---
 title: "1.1 连接 Robot"
-description: "跑完一条命令，看到 Python 与 SDK 版本，以及 Robot 的设备编号和传输方式（WiFi / USB）"
+description: "通过树莓派的 SDK 环境连接 Robot，查看 Python 与 SDK 版本、设备编号和 USB 传输方式"
 ---
 
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
@@ -8,8 +8,7 @@ import { connectWifi } from "/cn/ai-vision-robot/snippets/code/01-01-connect-wif
 
 ## 前置条件
 
-- 已完成开发环境配置，参考 PyMotion Lite 使用手册的 [2.1 安装开发环境](https://pymotion.mintlify.site/does./cn/py-motion-lite/2/01-development-environment)
-- 连接方式二选一：WiFi 方式让 Robot 与电脑接入同一网络，在电脑上直接运行代码；USB 方式用 USB 线连接控制器与树莓派，通过 SSH 登录树莓派后运行代码
+- 已完成 <a href="../../remote-ssh-usb/index" target="_blank">USB 模式远程连接树莓派</a>，通过 SSH 登录树莓派，在 `robot/.venv` 环境中运行代码，并设置当前 Robot 的 `PYMOTION_AUTH_TOKEN`。
 
 ## 关键函数
 
@@ -36,21 +35,21 @@ import { connectWifi } from "/cn/ai-vision-robot/snippets/code/01-01-connect-wif
   <Tab title="结果预览">
 
     ```text
-    Python: 3.11.9 (C:\...\python.exe)
-    SDK:    1.2.0 (C:\...\pymotion\__init__.py)
+    Python: 3.13.x (/home/pymotion/Desktop/robot/.venv/bin/python)
+    SDK:    1.0.1 (/home/pymotion/Desktop/robot/src/pymotion/__init__.py)
 
     设备  ID: <12位十六进制，每台唯一>
-    传输方式: wifi
+    传输方式: usb
     ```
 
-    保留 `TRANSPORT = "usb"` 那行时，最后一行的输出为 `传输方式: usb`。
+    Python 版本与 SDK 安装路径以实际环境为准。
 
   </Tab>
 </Tabs>
 
 ### 运行方式
 
-把上面代码存成 `hello_robot.py`，然后按照实际连接方式删掉不用的那行 `TRANSPORT`（只留 `wifi` 或只留 `usb`）：
+把上面代码存成 `hello_robot.py`，通过 SSH 在树莓派已激活 SDK 环境、已设置 Token 的终端中运行：
 
 ```bash
 python hello_robot.py
@@ -60,9 +59,9 @@ python hello_robot.py
 
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
-| `TRANSPORT` | str | `"wifi"` / `"usb"` | 连接方式 |
+| `TRANSPORT` | str | `"usb"` | 树莓派与控制器之间的连接方式 |
 | `TIMEOUT` | float | `15.0`（秒） | 连接最长等待时间，局域网内 10～20 秒足够 |
 | `robot.connection.device_id` | str | 由设备决定 | 设备唯一编号，多台机器人同网时靠它区分 |
-| `robot.connection.transport` | str | `"wifi"` / `"usb"` | 实际生效的连接方式，以它为准不以前面常量为准 |
+| `robot.connection.transport` | str | `"usb"` | 实际生效的连接方式，以输出结果为准 |
 
 想改连接等待时间，直接改 `TIMEOUT` 常量。USB 方式需先设置环境变量 `PYMOTION_AUTH_TOKEN`，否则连接会报认证错误。

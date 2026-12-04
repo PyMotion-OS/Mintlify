@@ -76,7 +76,7 @@ def run(data_queue, commands):
 def main():
     """连接机器人，结合五路循迹和超声波避障控制双轮。"""
     try:
-        with pm.lite.connect(transport="wifi", timeout=15.0) as robot:
+        with pm.lite.connect(transport="usb", timeout=15.0) as robot:
             with robot.control():
                 # 打开实时控制会话，同时收五路和超声波数据
                 with robot.realtime.open(data_sources=("line_tracker", "ultrasonic"), command_targets={"motor_speeds": (PORT_LEFT, PORT_RIGHT)}) as session:
@@ -91,6 +91,6 @@ if __name__ == "__main__":
     main()`,
   folds: [
     { label: "def fresh_data(event, max_age=0.5):", from: 17, to: 23, defaultOpen: false },
-    { label: "def run(data_queue, commands):", from: 27, to: 71, defaultOpen: false },
+    { label: "def run(data_queue, commands):", from: 27, to: 70, defaultOpen: false },
   ],
 }

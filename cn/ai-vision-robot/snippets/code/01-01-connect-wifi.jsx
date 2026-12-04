@@ -6,8 +6,7 @@ from pathlib import Path
 
 import pymotion as pm
 
-TRANSPORT = "wifi"   # 连接方式二选一：保留 wifi 就删掉下一行，保留 usb 就删掉本行
-TRANSPORT = "usb"
+TRANSPORT = "usb"    # 树莓派通过 USB 连接控制器
 TIMEOUT = 15.0       # 连接最长等待时间（秒）
 
 

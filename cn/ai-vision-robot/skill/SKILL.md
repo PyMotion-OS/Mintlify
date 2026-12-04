@@ -9,7 +9,7 @@
 AI Vision Robot 是一台面向编程教学的视觉小车，是 PyMotion Lite 控制器的生态产品。车上有两块板：
 
 - **PyMotion Lite 控制器**：管电机、舵机、传感器，电脑通过 **Wi-Fi** 或 USB 连接它
-- **树莓派**：管摄像头视觉与 AI 算力（模块 8 才上车，前期不涉及）
+- **树莓派**：运行课程、摄像头视觉与 AI；模块 1～3 通过 SSH 在树莓派上运行，树莓派与控制器出厂已通过 USB 连接
 
 Python 侧通过 `pymotion` SDK 的 `lite` 接口与 Robot 通信。Robot 手册默认读者已经完成环境配置，从 `hello_robot.py` 开始，每页只教一件事。
 
@@ -34,28 +34,28 @@ Python 侧通过 `pymotion` SDK 的 `lite` 接口与 Robot 通信。Robot 手册
 
 ## 连接方式（Robot 手册的关键区别）
 
-Robot 手册支持两种连接方式，AI 帮用户写例程时按用户的实际环境选：
+Robot 手册模块 1～3 统一使用 USB，SSH 登录树莓派后在 `~/Desktop/robot/.venv` 中运行。模块 4～7 暂保留原有 WiFi 示例，模块 8 使用 USB；不要把模块 1～3 改回 WiFi。
 
 - **WiFi**：电脑与 Robot 接入同一网络，在电脑上直接运行代码，例程里 `transport="wifi"`
-- **USB**：用 USB 线连接控制器与树莓派，SSH 登录树莓派后在 SDK 虚拟环境中运行代码，把 `transport` 改成 `"usb"`
+- **USB**：树莓派与控制器出厂已连接，SSH 登录树莓派后在 SDK 虚拟环境中运行代码，使用 `transport="usb"`
 
 ```python
 import pymotion as pm
 
-# WiFi：电脑上运行；USB：把 "wifi" 改成 "usb"，在树莓派上运行
-with pm.lite.connect(transport="wifi", timeout=15.0) as robot:
+# 模块 1～3：在树莓派的 SDK 环境中运行，通过 USB 连接控制器
+with pm.lite.connect(transport="usb", timeout=15.0) as robot:
     print(f"设备  ID: {robot.connection.device_id}")
     print(f"传输方式: {robot.connection.transport}")
 ```
 
-- `transport`：`"wifi"` / `"usb"`，按实际连接方式选
+- `transport`：模块 1～3 使用 `"usb"`
 - `timeout`：连接最长等待时间（秒），局域网 10～20 秒足够
 - `robot.connection.device_id`：12 位设备 ID，每台唯一
 - `robot.connection.transport`：本次实际使用的连接方式
 
 **写代码时的约定**（Robot 手册规范，AI 照着做）：
 
-- 1.1 首次讲解时用两个 `TRANSPORT` 常量（`"wifi"` 与 `"usb"` 各一行），由用户删掉不用的那行；1.2 起直接内联 `connect(transport="wifi", timeout=15.0)`，并在行尾注释「用 USB 时把 `"wifi"` 改成 `"usb"`」
+- 1.1 使用单行 `TRANSPORT = "usb"`；1.2 至模块 3 直接内联 `connect(transport="usb", timeout=15.0)`，不再保留 WiFi/USB 二选一或切换注释
 - 不写 `data_queue.read(timeout=...)` 之外的多余默认参数（如 `max_age`）
 
 ## 例程清单（模块一）

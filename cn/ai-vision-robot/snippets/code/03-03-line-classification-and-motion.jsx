@@ -71,7 +71,7 @@ def main():
     """获取五路循迹数据，在计算结果变化时打印分类、V 和 W。"""
     last_observation = None                                 # 用来保存上一轮观测，第一次还没有内容
     try:
-        with pm.lite.connect(transport="wifi", timeout=15.0) as robot:
+        with pm.lite.connect(transport="usb", timeout=15.0) as robot:
             while True:
                 tracker_line_data = robot.line_tracker()
                 # 传入真实五路状态、基础 V 和增益 K，得到计算后的 V、W 和分类

@@ -21,7 +21,7 @@ def main():
     rpm = max(-MAX_RPM, min(MAX_RPM, RPM))                  # 把目标转速限制在正负 MAX_RPM 以内
 
     try:
-        with pm.lite.connect(transport="wifi", timeout=15.0) as robot:
+        with pm.lite.connect(transport="usb", timeout=15.0) as robot:
             with robot.control():                           # 电机执行前需要获取控制权
                 # 打开实时控制会话，只声明本课要用的一个电机端口
                 with robot.realtime.open(command_targets={"motor_speeds": (PORT_MOTOR,)}) as session:

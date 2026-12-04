@@ -56,7 +56,7 @@ def run(data_queue, commands):
 def main():
     """连接机器人，持续根据前方距离调整双轮转速。"""
     try:
-        with pm.lite.connect(transport="wifi", timeout=15.0) as robot:
+        with pm.lite.connect(transport="usb", timeout=15.0) as robot:
             with robot.control():
                 # 打开实时控制会话，加入定时接收传感器功能
                 with robot.realtime.open(data_sources=("ultrasonic",), command_targets={"motor_speeds": (PORT_LEFT, PORT_RIGHT)}) as session:

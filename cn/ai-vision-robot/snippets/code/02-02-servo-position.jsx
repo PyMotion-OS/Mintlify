@@ -44,7 +44,7 @@ def move_servos(commands, up_down_angle=90, left_right_angle=90):
 def main():
     """先复位到居中，再用实时命令各偏 10°，观察"命令到期但角度仍保持"。"""
     try:
-        with pm.lite.connect(transport="wifi", timeout=15.0) as robot:
+        with pm.lite.connect(transport="usb", timeout=15.0) as robot:
             with robot.control():                           # 舵机也是执行器，先拿控制权
 
                 # 第一步：move_to 复位。普通位置命令，不需要实时会话（1.7 学过）

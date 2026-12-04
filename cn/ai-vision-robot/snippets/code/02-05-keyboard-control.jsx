@@ -77,7 +77,7 @@ def run_window(commands):
 def main():
     """连接 → 拿控制权 → 开双轮通道 → 开窗口"""
     try:
-        with pm.lite.connect(transport="wifi", timeout=15.0) as robot:
+        with pm.lite.connect(transport="usb", timeout=15.0) as robot:
 
             with robot.control():                           # 拿控制权，退出时自动停止
                 # 打开实时控制会话

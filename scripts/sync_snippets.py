@@ -3,7 +3,7 @@
 
 作用：把 SDK lessons 里的例程源码同步成 snippets/code/*.jsx（页面 CodeFold 的数据源）。
 变换口径（与 SOP §2 一致，仅此两种）：
-  1. 删「共用配置」块（TRANSPORT/TIMEOUT 常量），connect 参数内联 transport="wifi", timeout=15.0
+  1. 删「共用配置」块（TRANSPORT/TIMEOUT 常量），connect 参数内联；模块 1～3 使用 usb，其余保持原有口径
   2. 其余逐字照抄源码（注释/print/docstring 全保留）
 folds 用 ast 自动算行号，label 用完整签名行，def main 默认展开。
 
@@ -82,12 +82,14 @@ JOBS = [
 HEADER = re.compile(r"^# --- 共用配置[^\n]*\nTRANSPORT[^\n]*\nTIMEOUT[^\n]*\n", re.M)
 
 
-def transform(src: str) -> str:
+def transform(src: str, transport: str = "wifi") -> str:
     s = HEADER.sub("", src)                                   # 删共用配置块
     s = s.replace(
         "pm.lite.connect(transport=TRANSPORT, timeout=TIMEOUT)",
-        'pm.lite.connect(transport="wifi", timeout=15.0)',
+        f'pm.lite.connect(transport="{transport}", timeout=15.0)',
     )
+    if transport == "usb":
+        s = s.replace('transport="wifi"', 'transport="usb"')
     s = re.sub(r"\n{4,}", "\n\n\n", s)                        # 空行收敛到 2
     return s.rstrip("\n")
 
@@ -103,7 +105,8 @@ def folds_of(code: str):
 
 
 for rel, fname, export, title in JOBS:
-    code = transform((SDK / rel).read_text(encoding="utf-8"))
+    transport = "usb" if rel.startswith(("01_", "02_", "03_")) else "wifi"
+    code = transform((SDK / rel).read_text(encoding="utf-8"), transport)
     assert "`" not in code and "${" not in code, f"{rel} 含反引号或 ${{，模板串不安全"
     # 模板串里 \n、\t 等仍是转义符：反斜杠必须翻倍，否则 Python 字符串里的 \n 会变成真换行
     code_js = code.replace("\\", "\\\\")

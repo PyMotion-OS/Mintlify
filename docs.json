@@ -82,6 +82,7 @@
                 "group": "AI Vision Robot 使用手册",
                 "pages": [
                   "cn/ai-vision-robot/index",
+                  "cn/ai-vision-robot/remote-ssh-usb/index",
                   {
                     "group": "1 Robot 与 Python 基础",
                     "pages": [

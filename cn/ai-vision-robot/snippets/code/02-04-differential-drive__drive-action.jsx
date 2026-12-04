@@ -72,7 +72,7 @@ def main():
     """选一个动作，算出左右轮转速，运行 1.5 秒后停机。"""
     v, w = ACTIONS[ACTION]
 
-    with pm.lite.connect(transport="wifi", timeout=15.0) as robot:
+    with pm.lite.connect(transport="usb", timeout=15.0) as robot:
         with robot.control():
             # 打开实时控制会话
             with robot.realtime.open(command_targets={"motor_speeds": (PORT_LEFT, PORT_RIGHT)}) as session:

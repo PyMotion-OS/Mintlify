@@ -44,7 +44,7 @@ def run(data_queue, commands):
 def main():
     """连接机器人，根据五路循迹数据持续调整双轮转速。"""
     try:
-        with pm.lite.connect(transport="wifi", timeout=15.0) as robot:
+        with pm.lite.connect(transport="usb", timeout=15.0) as robot:
             with robot.control():
                 # 打开实时控制会话，接收五路循迹数据
                 with robot.realtime.open(data_sources=("line_tracker",), command_targets={"motor_speeds": (PORT_LEFT, PORT_RIGHT)}) as session:
