@@ -106,18 +106,18 @@ Remote-SSH: Connect to Host...
 在 VSCode 远程窗口中，点击 **文件 → 打开文件夹**，输入：
 
 ```text
-/home/pymotion/Desktop/robot/lessons
+/home/pymotion/Desktop/robot
 ```
 
-确认后，左侧应显示 `01_python_basics` 等课程目录。如果修改过用户名，路径中的 `pymotion` 也应相应替换。
+确认后，在左侧展开 `robot` 下的 `lessons`，即可看到 `01_python_basics` 等课程目录。如果修改过用户名，路径中的 `pymotion` 也应相应替换。
 
 <img src="/cn/ai-vision-robot/assets/remote-ssh-usb/remote-course-folder.jpg" alt="VSCode 远程窗口中的课程目录和左下角 SSH 连接状态" style={{ display: 'block', width: '100%', maxWidth: '800px', height: 'auto', margin: '1rem auto' }} />
 
-图中打开的是上一级 `robot` 文件夹，课程位于其中的 `lessons` 下；直接打开 `lessons` 时，左侧从课程目录开始显示。
+打开 `robot` 文件夹后，可以同时访问其中的课程、SDK 环境和其他项目文件。
 
 ### 7. 使用 USB 运行 01
 
-打开 `01_python_basics/01_connect_wifi.py`。
+在左侧依次展开 `lessons` → `01_python_basics`，打开 `01_connect_wifi.py`。
 
 点击 **终端 → 新建终端**，在树莓派远程终端中激活出厂已安装的 SDK 环境：
 
