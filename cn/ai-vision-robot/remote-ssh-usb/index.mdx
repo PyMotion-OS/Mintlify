@@ -54,7 +54,7 @@ PyMotion Lite 控制器
 
 树莓派初始用户名为 `pymotion`，初始密码为 `1`；若用户有修改则以新信息为准。
 
-开机联网后，可从屏幕上的网络连接弹窗查看 IP，建议拍照记录，供后续连接使用。
+开机联网后，可从屏幕上的网络连接弹窗查看 IP，**建议拍照记录**，供后续连接使用。
 
 <img src="/cn/ai-vision-robot/assets/remote-ssh-usb/wifi-ip-notification.jpg" alt="树莓派联网弹窗中的 IP 地址，图中地址仅为示例" style={{ display: 'block', width: '100%', maxWidth: '800px', height: 'auto', margin: '1rem auto' }} />
 
@@ -109,7 +109,9 @@ Remote-SSH: Connect to Host...
 /home/pymotion/Desktop/robot
 ```
 
-确认后，在左侧展开 `robot` 下的 `lessons`，即可看到 `01_python_basics` 等课程目录。如果修改过用户名，路径中的 `pymotion` 也应相应替换。
+确认打开文件夹后，按提示再次输入树莓派登录密码。初始密码为 `1`；如果已修改，输入修改后的密码。
+
+随后在左侧展开 `robot` 下的 `lessons`，即可看到 `01_python_basics` 等课程目录。如果修改过用户名，路径中的 `pymotion` 也应相应替换。
 
 <img src="/cn/ai-vision-robot/assets/remote-ssh-usb/remote-course-folder.jpg" alt="VSCode 远程窗口中的课程目录和左下角 SSH 连接状态" style={{ display: 'block', width: '100%', maxWidth: '800px', height: 'auto', margin: '1rem auto' }} />
 
@@ -145,9 +147,8 @@ python ~/Desktop/robot/lessons/01_python_basics/01_connect_wifi.py
 
 VSCode 左下角显示 **SSH: 实际IP**。01 输出 Python、SDK 和设备信息，Python 路径指向 `robot/.venv/bin/python`，传输方式为 `usb`：
 
-```text
-设备  ID: <12位十六进制，每台唯一>
-传输方式: usb
-```
+<img src="/cn/ai-vision-robot/assets/remote-ssh-usb/usb-connection-result.png" alt="01 通过 USB 连接成功的实测输出，包含 Python 路径、SDK 版本和设备 ID" style={{ display: 'block', width: '100%', maxWidth: '800px', height: 'auto', margin: '1rem auto' }} />
+
+设备 ID 以当前 Robot 的实际输出为准。
 
 01 只连接并读取设备信息，不指令电机或舵机运动。完成后继续 <a href="../01-python-basics/01-connect-wifi/index" target="_blank">1.1</a>。
