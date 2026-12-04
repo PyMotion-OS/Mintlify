@@ -1,250 +1,153 @@
 ---
 title: "USB 模式远程连接树莓派"
-description: "从安装 VSCode 开始，通过 SSH 登录树莓派，使用已有 SDK 运行 USB 连接课程"
+description: "安装 VSCode，通过 SSH 登录树莓派，运行 USB 连接课程"
 ---
 
 ## 前置条件
 
-- 一台 Windows 10/11 电脑，以及能够正常启动、已配置系统的树莓派。
-- 树莓派和 Robot 电量充足；首次配置时准备树莓派的显示器、键盘和鼠标。
+- 一台 Windows 10/11 电脑。
+- 电量充足、可正常启动的 Robot，以及树莓派的显示器、键盘和鼠标。
 - 一个供 Windows 电脑与树莓派共同接入的 WiFi 网络。
 
-连接关系如下：
+树莓派与 PyMotion Lite 控制器出厂已通过 USB 连接，lessons 课程和 SDK 也已安装。电脑通过 SSH 访问树莓派，课程在树莓派上运行。
 
 ```text
 Windows 电脑上的 VSCode
-        │ 局域网 SSH
+        │ 同一 WiFi 网络中的 SSH 连接
         ▼
-树莓派：保存课程、运行 Python 和 SDK
+树莓派：运行课程和 SDK
         │ USB（出厂已连接）
         ▼
 PyMotion Lite 控制器
 ```
 
-树莓派与 PyMotion Lite 控制器在出厂时已通过 USB 连接，无需另行接线。Windows 电脑通过同一 WiFi 网络中的 SSH 连接访问树莓派，课程代码在树莓派上运行。
-
 ## 操作步骤
 
-### 第一步：为树莓派连接 WiFi，并让 Windows 电脑接入同一 WiFi
+### 1. 连接 WiFi
+
+让树莓派与 Windows 电脑接入同一 WiFi。
 
 {/* 树莓派连接 WiFi 的具体操作待确认后补充。 */}
 
-### 第二步：在 Windows 电脑安装 VSCode
+### 2. 安装 VSCode
 
-**操作位置：Windows 电脑。**
+在 Windows 电脑打开 <a href="https://code.visualstudio.com/Download" target="_blank">VSCode 下载页面</a>。普通 Intel / AMD 64 位电脑选择 **Windows → User Installer → x64**，下载后按默认选项完成安装。
 
-打开 <a href="https://code.visualstudio.com/Download" target="_blank">VSCode 官方下载页面</a>。普通 Intel / AMD 64 位 Windows 电脑选择 **Windows → User Installer → x64**。
+已按 PyMotion Lite 使用手册的 <a href="../../py-motion-lite/2/01-development-environment" target="_blank">2.1</a> 安装 VSCode 的用户，可跳过此步骤。
 
-下载完成后，双击安装程序，按提示接受协议，保留默认安装选项并依次完成安装，然后打开 VSCode。如果已经按 PyMotion Lite 使用手册的 <a href="../../py-motion-lite/2/01-development-environment" target="_blank">2.1</a> 安装 VSCode，可直接进入下一步。
+### 3. 安装扩展
 
-### 第三步：安装中文界面和远程连接扩展
+在 Windows 本地 VSCode 中，先安装中文语言包：
 
-**操作位置：Windows 电脑上的 VSCode，尚未连接树莓派。**
+1. 按 `Ctrl + Shift + X`，搜索：
 
-先安装中文语言包：
+```text
+Chinese
+```
 
-1. 按 `Ctrl + Shift + X`，打开左侧的 **扩展（Extensions）**。
-2. 搜索 `Chinese`，选择 **Microsoft** 发布的 **Chinese (Simplified) (简体中文) Language Pack for Visual Studio Code**，点击 **Install（安装）**。完整扩展 ID 是 `MS-CEINTL.vscode-language-pack-zh-hans`。
-3. 安装后点击 **Change Language and Restart（更改语言并重启）**。如果没有出现提示，按 `Ctrl + Shift + P`，搜索并执行 **Configure Display Language（配置显示语言）**，选择 **中文（简体）**，按提示重启。
+2. 选择 **Microsoft** 发布的 **Chinese (Simplified) Language Pack for Visual Studio Code**，点击 **Install**。
+3. 安装后点击 **Change Language and Restart**。若未出现提示，按 `Ctrl + Shift + P`，搜索以下命令，选择中文并重启：
 
-界面切换为中文后，安装远程连接扩展：
+```text
+Configure Display Language
+```
 
-1. 再次按 `Ctrl + Shift + X`，打开 **扩展**。
-2. 搜索 `Remote - SSH`，选择 **Microsoft** 发布的扩展，点击 **安装**。完整扩展 ID 是 `ms-vscode-remote.remote-ssh`。
-3. 保留安装器自动安装的依赖即可，无需另外安装整个 Remote Development 扩展包。
+重启后，再按 `Ctrl + Shift + X`，搜索以下扩展，选择 **Microsoft** 发布的版本，点击 **安装**：
 
-<Note>
-树莓派内存较少，保持最少扩展。Remote - SSH 和中文语言包装在 Windows 本地；树莓派端暂不额外安装 Python、Pylance、Code Runner 等辅助扩展，也不批量安装推荐扩展。后续使用终端运行课程即可。
-</Note>
+```text
+Remote - SSH
+```
 
-### 第四步：确认树莓派的地址并开启 SSH
+### 4. 记录 IP 并开启 SSH
 
-配套树莓派的初始用户名为 `pymotion`，初始登录密码为 `1`。后续如果修改了用户名或密码，以修改后的信息为准。
+树莓派初始用户名为 `pymotion`，初始密码为 `1`；修改后以新信息为准。
 
-**查看并记录 IP 地址。** 树莓派开机并连接 WiFi 后，屏幕上的网络连接弹窗会显示 WiFi 名称和 IP 地址。建议先拍照记录，后续在 Windows 电脑上连接树莓派时需要填写这个 IP。
-
-<img
-  src="/cn/ai-vision-robot/assets/remote-ssh-usb/startup-wifi-ip.jpg"
-  alt="树莓派开机后的 WiFi 连接弹窗，IP 一行显示当前网络地址"
-  style={{ width: '100%', maxWidth: '900px' }}
-/>
-
-图中最上方网络连接弹窗的 IP 为 `192.168.1.106`，仅作示例，请记录自己设备实际显示的地址。重新开机、换网络或换树莓派后，应重新确认当前 IP。
-
-也可以点击树莓派桌面上的终端图标，输入以下命令并按回车，查看当前网络地址：
+开机联网后，可从屏幕上的网络连接弹窗查看 IP，建议拍照记录，供后续连接使用。也可在树莓派本机终端执行：
 
 ```bash
 hostname -I
 ```
 
-记录与 Windows 电脑所在 WiFi 网络对应的 IPv4 地址，供下一步远程连接使用。
+记录与电脑所在 WiFi 对应的 IPv4 地址。换网络或重新开机后，应重新确认当前 IP。
 
-接着开启 SSH 服务，并确认状态：
+在树莓派本机终端开启 SSH 并检查状态：
 
 ```bash
 sudo systemctl enable --now ssh
 systemctl is-active ssh
 ```
 
-如果要求输入密码，输入树莓派登录密码并按回车；终端不会显示输入的密码字符。最后输出 `active` 表示 SSH 服务正在运行。该步骤要求系统已安装 SSH 服务；若提示找不到服务，应先完成树莓派系统的 SSH 服务配置，再继续。
+输出 `active` 表示服务已启动。要求密码时输入树莓派登录密码，输入过程中不显示字符。
 
-### 第五步：从 VSCode 登录树莓派
+### 5. 远程登录
 
-**操作位置：Windows 电脑上的 VSCode。**
+在 Windows VSCode 中，按 `Ctrl + Shift + P`，搜索并选择：
 
-1. 按 `Ctrl + Shift + P`，打开命令面板。
-2. 搜索并选择 **Remote-SSH: Add New SSH Host...**。
-3. 输入以下形式的连接命令。把示例 IP 换成上一步拍照或在终端中记录的实际 IP；如果修改过用户名，也将 `pymotion` 替换为修改后的用户名：
+```text
+Remote-SSH: Add New SSH Host...
+```
+
+输入连接命令，将示例 IP 替换为实际地址；用户名修改过时也需替换：
 
 ```text
 ssh pymotion@192.168.1.106
 ```
 
-4. 选择保存位置时，选择 Windows 当前用户目录下的 `.ssh/config`，例如 `C:\Users\你的Windows用户名\.ssh\config`。
-5. 再次按 `Ctrl + Shift + P`，执行 **Remote-SSH: Connect to Host...**，选择刚才添加的地址。
-6. 新窗口询问远程系统类型时，选择 **Linux**。首次连接出现主机确认时，核对地址后选择 **Continue**。
-7. 输入树莓派登录密码。初始密码为 `1`；如果已经修改，输入修改后的密码，按回车。
+保存位置选择 Windows 当前用户目录下的 `.ssh/config`。
 
-首次连接会自动在树莓派上准备 **VS Code Server**，这是远程编辑所需的组件，无需在树莓派上另装桌面版 VSCode。等待安装和连接完成，左下角显示 **SSH: 实际IP** 后再继续。
+再次按 `Ctrl + Shift + P`，搜索并选择以下命令，然后选择刚添加的地址：
 
-远程连接操作也可参照 <a href="https://code.visualstudio.com/docs/remote/ssh" target="_blank">VSCode Remote-SSH 官方说明</a>。
+```text
+Remote-SSH: Connect to Host...
+```
 
-### 第六步：打开树莓派上的课程文件夹
+系统类型选择 **Linux**；首次连接核对地址后选择 **Continue**，输入树莓派登录密码。
 
-**操作位置：VSCode 中左下角显示 SSH 的远程窗口。**
+等待 VS Code Server 自动准备完成，左下角显示 **SSH: 实际IP** 后继续。
 
-点击 **文件 → 打开文件夹（File → Open Folder）**，输入：
+### 6. 打开课程
+
+在 VSCode 远程窗口中，点击 **文件 → 打开文件夹**，输入：
 
 ```text
 /home/pymotion/Desktop/robot/lessons
 ```
 
-点击确定。若出现信任提示，确认打开的是自己的课程文件夹后再信任。左侧应能看到 `01_python_basics` 等课程目录。
+确认后，左侧应显示 `01_python_basics` 等课程目录。如果修改过用户名，路径中的 `pymotion` 也应相应替换。
 
-课程与 SDK 环境统一使用以下布局：
+### 7. 使用 USB 运行 01
 
-```text
-/home/pymotion/Desktop/robot/
-├── .venv/                 SDK 的 Python 虚拟环境
-└── lessons/               课程文件夹
-    └── 01_python_basics/
-        └── 01_connect_wifi.py
-```
+打开 `01_python_basics/01_connect_wifi.py`，确认 `TRANSPORT` 的值为 `"usb"`，只保留一行有效设置，按 `Ctrl + S` 保存。
 
-点击 **终端 → 新建终端（Terminal → New Terminal）**。此时终端中的命令在树莓派上执行，`~` 表示当前树莓派用户的主目录。
-
-<Accordion title="树莓派上还没有 lessons 课程文件夹">
-
-先在树莓派远程终端创建项目目录：
+点击 **终端 → 新建终端**，在树莓派远程终端中激活出厂已安装的 SDK 环境：
 
 ```bash
-mkdir -p ~/Desktop/robot
-```
-
-在 Windows 电脑上找到配套提供的完整 `lessons` 文件夹。按 `Win + E` 打开文件资源管理器，进入包含 `lessons` 的上一级文件夹。按 `Ctrl + L` 选中顶部地址栏，输入 `powershell`，按回车。
-
-在新打开的 **Windows PowerShell** 中执行以下命令，并把示例 IP 换成实际 IP：
-
-```powershell
-scp -r .\lessons pymotion@192.168.1.106:~/Desktop/robot/
-```
-
-根据提示输入树莓派登录密码。传输完成后，返回远程 VSCode，打开 `/home/pymotion/Desktop/robot/lessons`。已有课程时直接使用原文件夹，不重复传输覆盖。
-
-</Accordion>
-
-### 第七步：检查并复用已有 SDK
-
-**操作位置：VSCode 的树莓派远程终端。**
-
-先直接使用课程环境中的 Python 检查 SDK：
-
-```bash
-~/Desktop/robot/.venv/bin/python -c "import sys; import pymotion as pm; print('Python:', sys.executable); print('SDK:', pm.lite.__version__); print('位置:', pm.__file__)"
-```
-
-如果能输出 Python 路径、SDK 版本和模块位置，说明已有 SDK，可以直接进入第八步。SDK 的模块位置可能在 `robot/src/pymotion`，也可能在 `.venv` 内的 `site-packages`，以实际输出为准。
-
-不要仅用系统的 `/usr/bin/python` 判断 SDK 是否安装。系统 Python 和 `robot/.venv` 是不同环境；打开 `lessons` 文件夹也不会自动切换 Python。
-
-<Accordion title="确认尚未安装 SDK 时：安装到 robot/.venv">
-
-先参考 PyMotion Lite 使用手册的 <a href="../../py-motion-lite/2/01-development-environment" target="_blank">2.1</a>，完成 **2.1.4 Raspberry Pi 5 环境搭建**中的系统要求确认和“第一步：下载树莓派 SDK 代码和例程”，将完整 SDK 包准备在树莓派上。
-
-准备完成后回到这里。课程使用的 Python 环境统一位于 `~/Desktop/robot/.venv`。在树莓派远程终端进入包含 `setup-debian.sh` 的 SDK 根目录，使用下面的命令安装到指定位置：
-
-```bash
-PYMOTION_VENV="$HOME/Desktop/robot/.venv" bash ./setup-debian.sh
-```
-
-不要在这条安装命令前添加 `sudo`。安装器需要补充系统组件时可能要求登录密码。安装结束后应显示 `Debian 13 ARM64 setup finished.`，然后重新执行第七步的导入检查。
-
-这一步只安装基础 SDK，不运行 `install-ai-dependencies.sh`，不额外安装视觉依赖。远程运行课程使用 Windows 上的 VSCode，无需在树莓派上另装桌面版 VSCode。
-
-</Accordion>
-
-### 第八步：确认 USB 串口并进入课程环境
-
-**操作位置：VSCode 的树莓派远程终端。**
-
-Robot 上电后，执行以下命令确认系统已识别出厂连接的控制器：
-
-```bash
-ls -l /dev/ttyACM* /dev/ttyUSB*
-id -nG
-```
-
-出现 `/dev/ttyACM0` 等串口设备表示系统已识别 USB。只有其中一种设备存在时，另一种提示没有对应文件不影响继续。检查串口所属组是否包含在当前用户组列表中；当前用户也可能通过 ACL 获得权限。
-
-USB 访问权限的配置说明见 PyMotion Lite 使用手册的 <a href="../../py-motion-lite/2/01-development-environment" target="_blank">2.1</a>。已有访问权限时无需重复配置。
-
-接着执行：
-
-```bash
-cd ~/Desktop/robot/lessons
 source ~/Desktop/robot/.venv/bin/activate
-which python
 ```
 
-终端提示符前会出现 `(.venv)`，`which python` 应输出：
-
-```text
-/home/pymotion/Desktop/robot/.venv/bin/python
-```
-
-### 第九步：使用 USB 运行 01
-
-**操作位置：同一个 VSCode 远程窗口及已激活环境的终端。**
-
-在左侧打开 `01_python_basics/01_connect_wifi.py`，把 `TRANSPORT` 的值设为 `"usb"`，保留一行有效的 `TRANSPORT` 设置，按 `Ctrl + S` 保存。文件名仍使用 `01_connect_wifi.py`。
-
-在终端中设置 Robot 的认证 Token。设备未修改出厂 Token 时执行：
+终端提示符出现 `(.venv)` 后，设置 Robot Token。未修改出厂值时执行：
 
 ```bash
 export PYMOTION_AUTH_TOKEN=123456
 ```
 
-如果设备已经修改 Token，将命令中的 `123456` 替换为当前值。**Robot Token 与树莓派 SSH 登录密码是两项不同的信息。** 当前终端关闭后，重新运行时需要再次激活环境并设置 Token。Token 的完整说明见 PyMotion Lite 使用手册的 <a href="../../py-motion-lite/2/01-development-environment" target="_blank">2.1</a> 中的 **2.1.5**。
+如果已修改 Token，替换为当前值。Token 与 SSH 登录密码不同；新开终端后需重新激活环境并设置 Token。
 
-在同一个终端运行现有课程：
+在同一个终端运行：
 
 ```bash
 python ~/Desktop/robot/lessons/01_python_basics/01_connect_wifi.py
 ```
 
-以终端命令作为运行入口，确保使用刚才确认的 `.venv`。编辑器右上角运行按钮使用的解释器需另行配置，不能据终端已激活就认定按钮也会使用同一个环境。
+使用上述终端命令，确保调用 SDK 环境中的 Python。
 
 ## 预期结果
 
-- VSCode 左下角显示 **SSH: 实际IP**，说明已连接树莓派。
-- 01 的输出中，Python 路径指向 `robot/.venv/bin/python`，SDK 能正常导入。
-- 显示当前 Robot 的实际设备 ID，传输方式为 `usb`。
-
-末尾的关键信息示意如下，设备 ID 以实际输出为准：
+VSCode 左下角显示 **SSH: 实际IP**。01 输出 Python、SDK 和设备信息，Python 路径指向 `robot/.venv/bin/python`，传输方式为 `usb`：
 
 ```text
 设备  ID: <12位十六进制，每台唯一>
 传输方式: usb
 ```
 
-01 只连接并读取设备信息，不指令电机或舵机运动。完成后，可以继续 <a href="../01-python-basics/01-connect-wifi/index" target="_blank">1.1</a>。
+01 只连接并读取设备信息，不指令电机或舵机运动。完成后继续 <a href="../01-python-basics/01-connect-wifi/index" target="_blank">1.1</a>。
