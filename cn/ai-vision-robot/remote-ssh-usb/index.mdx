@@ -25,7 +25,7 @@ PyMotion Lite 控制器
 
 ### 1. 连接 WiFi
 
-让树莓派与 Windows 电脑接入同一 WiFi。
+让树莓派与 Windows 电脑接入同一 WiFi。（待后续补充完整）
 
 {/* 树莓派连接 WiFi 的具体操作待确认后补充。 */}
 
@@ -39,28 +39,15 @@ PyMotion Lite 控制器
 
 在 Windows 本地 VSCode 中，先安装中文语言包：
 
-1. 按 `Ctrl + Shift + X`，搜索：
-
-```text
-Chinese
-```
-
+1. 按 `Ctrl + Shift + X`，搜索 **Chinese**。
 2. 选择 **Microsoft** 发布的 **Chinese (Simplified) Language Pack for Visual Studio Code**，点击 **Install**。
-3. 安装后点击 **Change Language and Restart**。若未出现提示，按 `Ctrl + Shift + P`，搜索以下命令，选择中文并重启：
+3. 安装后点击 **Change Language and Restart**。若未出现提示，按 `Ctrl + Shift + P`，搜索 **Configure Display Language**，选择中文并重启。
 
-```text
-Configure Display Language
-```
-
-重启后，再按 `Ctrl + Shift + X`，搜索以下扩展，选择 **Microsoft** 发布的版本，点击 **安装**：
-
-```text
-Remote - SSH
-```
+重启后，再按 `Ctrl + Shift + X`，搜索 **Remote - SSH**，选择 **Microsoft** 发布的版本，点击 **安装**。
 
 ### 4. 记录 IP 并开启 SSH
 
-树莓派初始用户名为 `pymotion`，初始密码为 `1`；修改后以新信息为准。
+树莓派初始用户名为 `pymotion`，初始密码为 `1`；若用户有修改则以新信息为准。
 
 开机联网后，可从屏幕上的网络连接弹窗查看 IP，建议拍照记录，供后续连接使用。也可在树莓派本机终端执行：
 
@@ -87,7 +74,7 @@ systemctl is-active ssh
 Remote-SSH: Add New SSH Host...
 ```
 
-输入连接命令，将示例 IP 替换为实际地址；用户名修改过时也需替换：
+输入连接命令，将示例 IP 替换为实际地址：
 
 ```text
 ssh pymotion@192.168.1.106
@@ -117,7 +104,7 @@ Remote-SSH: Connect to Host...
 
 ### 7. 使用 USB 运行 01
 
-打开 `01_python_basics/01_connect_wifi.py`，确认 `TRANSPORT` 的值为 `"usb"`，只保留一行有效设置，按 `Ctrl + S` 保存。
+打开 `01_python_basics/01_connect_wifi.py`。
 
 点击 **终端 → 新建终端**，在树莓派远程终端中激活出厂已安装的 SDK 环境：
 
