@@ -9,7 +9,7 @@ description: "安装 VSCode，通过 SSH 登录树莓派，运行 USB 连接课�
 - 电量充足、可正常启动的 Robot，以及树莓派的显示器、键盘和鼠标。
 - 一个供 Windows 电脑与树莓派共同接入的 WiFi 网络。
 
-树莓派与 PyMotion Lite 控制器出厂已通过 USB 连接，lessons 课程和 SDK 也已安装。电脑通过 SSH 访问树莓派，课程在树莓派上运行。
+树莓派与 PyMotion Lite 控制器出厂已通过 USB 连接，课程和 SDK 文件也已预置。电脑通过 SSH 访问树莓派，首次使用时按第 7 节配置 Python 环境，即可运行课程。
 
 ```text
 Windows 电脑上的 VSCode
@@ -25,9 +25,7 @@ PyMotion Lite 控制器
 
 ### 1. 连接 WiFi
 
-让树莓派与 Windows 电脑接入同一 WiFi。（待后续补充完整）
-
-{/* 树莓派连接 WiFi 的具体操作待确认后补充。 */}
+使用配套键盘和鼠标，点击树莓派屏幕右上角的 WiFi 图标，按提示选择 WiFi 并输入密码。让 Windows 电脑也连接到同一 WiFi。
 
 ### 2. 安装 VSCode
 
@@ -50,7 +48,7 @@ PyMotion Lite 控制器
 
 <img src="/cn/ai-vision-robot/assets/remote-ssh-usb/remote-ssh-extension.jpg" alt="Microsoft Remote - SSH 扩展及安装按钮" style={{ display: 'block', width: '100%', maxWidth: '800px', height: 'auto', margin: '1rem auto' }} />
 
-### 4. 记录 IP 并开启 SSH
+### 4. 记录 IP
 
 树莓派初始用户名为 `pymotion`，初始密码为 `1`；若用户有修改则以新信息为准。
 
@@ -64,16 +62,7 @@ PyMotion Lite 控制器
 hostname -I
 ```
 
-记录与电脑所在 WiFi 对应的 IPv4 地址。换网络或重新开机后，应重新确认当前 IP。
-
-在树莓派本机终端开启 SSH 并检查状态：
-
-```bash
-sudo systemctl enable --now ssh
-systemctl is-active ssh
-```
-
-输出 `active` 表示服务已启动。要求密码时输入树莓派登录密码，输入过程中不显示字符。
+记录与电脑所在 WiFi 对应的 IPv4 地址。换网络、重新开机或更换 Robot 后，应重新确认当前 IP，不能直接沿用截图或上次连接的地址。
 
 ### 5. 远程登录
 
@@ -83,7 +72,7 @@ systemctl is-active ssh
 Remote-SSH: Add New SSH Host...
 ```
 
-输入连接命令，将示例 IP 替换为实际地址：
+输入连接命令，将示例 IP 替换为第 4 节记录的当前地址；如果修改过用户名，也需相应替换：
 
 ```text
 ssh pymotion@192.168.1.106
@@ -100,6 +89,10 @@ Remote-SSH: Connect to Host...
 系统类型选择 **Linux**；首次连接核对地址后选择 **Continue**，输入树莓派登录密码。
 
 等待 VS Code Server 自动准备完成，左下角显示 **SSH: 实际IP** 后继续。
+
+以后连接时，IP 未变可直接选择已保存的主机；IP 改变则重新添加当前地址。
+
+如果提示无法连接，先确认电脑与树莓派连接同一 WiFi，且使用的是树莓派当前 IP；仍无法连接时，再检查树莓派的 SSH 服务是否已启动。
 
 ### 6. 打开课程
 
@@ -121,7 +114,23 @@ Remote-SSH: Connect to Host...
 
 在左侧依次展开 `lessons` → `01_python_basics`，打开 `01_connect_wifi.py`。
 
-点击 **终端 → 新建终端**，在树莓派远程终端中激活出厂已安装的 SDK 环境：
+点击 **终端 → 新建终端**，在树莓派远程终端中执行以下操作。
+
+**首次使用：配置环境（只需一次）**
+
+依次复制并执行以下两条命令，为预置 SDK 配置 Python 运行环境：
+
+```bash
+python3 -m venv --system-site-packages ~/Desktop/robot/.venv
+```
+
+```bash
+~/Desktop/robot/.venv/bin/python -c "import site; from pathlib import Path; (Path(site.getsitepackages()[0]) / 'pymotion-local.pth').write_text(str(Path.home() / 'Desktop/robot/src') + '\n')"
+```
+
+**运行课程：激活环境**
+
+每次新建终端后，先执行：
 
 ```bash
 source ~/Desktop/robot/.venv/bin/activate
@@ -140,8 +149,6 @@ export PYMOTION_AUTH_TOKEN=123456
 ```bash
 python ~/Desktop/robot/lessons/01_python_basics/01_connect_wifi.py
 ```
-
-使用上述终端命令，确保调用 SDK 环境中的 Python。
 
 ## 预期结果
 
