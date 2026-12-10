@@ -43,13 +43,24 @@ import { motorSpeed } from "/cn/ai-vision-robot/snippets/code/02-01-motor-speed.
   </Tab>
   <Tab title="结果预览">
 
+    <div style={{ display: 'flex', justifyContent: 'center' }}>
+      <video
+        controls
+        className="aspect-video"
+        width="720"
+        src="/cn/ai-vision-robot/assets/videos/02-01-motor-speed.mp4"
+      >
+        当前浏览器不支持视频播放。
+      </video>
+    </div>
+
+    视频中只有端口 4 的右侧主动轮转动：先以 30 转/分正转，1 秒后命令到期、轮子自己停下；再以 -30 转/分反转，1 秒后被主动停掉，不等 2 秒有效期走完。左侧轮始终不动。
+
     ```text
     正转: 端口 4，30 转/分，命令 1 秒后到期
     第 1 秒已过，命令到期，轮子应已自动停下
     反转: 端口 4，-30 转/分，命令 2 秒后到期
     ```
-
-    正转 1 秒后自己停，反转 1 秒被主动停掉。
 
   </Tab>
 </Tabs>

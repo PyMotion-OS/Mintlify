@@ -41,12 +41,23 @@ import { servoControl } from "/cn/ai-vision-robot/snippets/code/02-02-servo-posi
   </Tab>
   <Tab title="结果预览">
 
+    <div style={{ display: 'flex', justifyContent: 'center' }}>
+      <video
+        controls
+        className="aspect-video"
+        width="720"
+        src="/cn/ai-vision-robot/assets/videos/02-02-servo-position.mp4"
+      >
+        当前浏览器不支持视频播放。
+      </video>
+    </div>
+
+    视频中转动的是 Robot 顶部摄像头云台的两个 PWM 舵机：从双 90° 复位位置出发，上下舵机更抬头 10°、左右舵机向右偏 10°，到位后舵机停住不回弹。
+
     ```text
     复位: 上下 90°，左右 90°
     舵机: 上下 80°，左右 100°
     ```
-
-    上下更抬头 10°、向右偏 10°，舵机停住不回弹。
 
   </Tab>
 </Tabs>

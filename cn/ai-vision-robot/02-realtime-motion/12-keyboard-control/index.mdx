@@ -52,9 +52,18 @@ import { differentialDrive } from "/cn/ai-vision-robot/snippets/code/02-05-keybo
   </Tab>
   <Tab title="结果预览">
 
-    ![键盘遥控窗口截图](/cn/ai-vision-robot/assets/placeholder-keyboard.svg)
+    <div style={{ display: 'flex', justifyContent: 'center' }}>
+      <video
+        controls
+        className="aspect-video"
+        width="720"
+        src="/cn/ai-vision-robot/assets/videos/02-05-keyboard-control.mp4"
+      >
+        当前浏览器不支持视频播放。
+      </video>
+    </div>
 
-    按 ↑ 前进，松开停住；↑+← 边走边左转；点掉窗口车立刻停。
+    视频中操作的是电脑键盘，被控制的是 Robot 的左右两个主动轮：按 ↑ 前进，松开按键车立刻停住；↑+← 边走边左转；关闭窗口或窗口失焦时双轮目标归零，车马上停下。画面中的黑色环形线是跑道，本页不读它的数据。
 
   </Tab>
 </Tabs>

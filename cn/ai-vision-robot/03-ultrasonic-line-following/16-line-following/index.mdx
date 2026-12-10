@@ -67,11 +67,22 @@ import { differentialDrive } from "/cn/ai-vision-robot/snippets/code/03-04-line-
   </Tab>
   <Tab title="结果预览">
 
+    <div style={{ display: 'flex', justifyContent: 'center' }}>
+      <video
+        controls
+        className="aspect-video"
+        width="720"
+        src="/cn/ai-vision-robot/assets/videos/03-04-line-following.mp4"
+      >
+        当前浏览器不支持视频播放。
+      </video>
+    </div>
+
+    视频中 Robot 沿桌面的黑色环形循迹线行驶，底部五路循迹传感器识别线条图案，左右两个主动轮据此取不同转速（如左轮 28 RPM、右轮 8 RPM）来过弯修正。提起车（看不到线）时打印 `等待数据` 并发送 0 RPM，轮子停住。
+
     ```text
     分类: 循迹  左轮: 28 RPM  右轮: 8 RPM
     ```
-
-    车沿黑线前进，过弯自动修正；提起车（看不到线）时打印 `等待数据` 并发送 0 RPM。
 
   </Tab>
 </Tabs>
