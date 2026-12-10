@@ -8,7 +8,7 @@ import { connectWifi } from "/cn/ai-vision-robot/snippets/code/01-01-connect-wif
 
 ## 前置条件
 
-- 已完成 <a href="../../remote-ssh-usb/index" target="_blank">USB 模式远程连接树莓派</a>，通过 SSH 登录树莓派，在 `robot/.venv` 环境中运行代码，并设置当前 Robot 的 `PYMOTION_AUTH_TOKEN`。
+- 已完成 <a href="../../remote-ssh-usb/index" target="_blank">USB 模式远程连接树莓派</a>，课程文件、SDK 与 Python 运行环境出厂已预置，登录后新建终端即可运行。
 
 ## 关键函数
 
@@ -49,10 +49,10 @@ import { connectWifi } from "/cn/ai-vision-robot/snippets/code/01-01-connect-wif
 
 ### 运行方式
 
-把上面代码存成 `hello_robot.py`，通过 SSH 在树莓派已激活 SDK 环境、已设置 Token 的终端中运行：
+课程文件出厂已预置在树莓派 `~/Desktop/robot/lessons`，SSH 登录后新建终端，在该目录直接运行即可；路径可用 `Tab` 逐步补全：
 
 ```bash
-python hello_robot.py
+python 01_python_basics/01_connect_usb.py
 ```
 
 ## 参数说明
@@ -60,8 +60,8 @@ python hello_robot.py
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
 | `TRANSPORT` | str | `"usb"` | 树莓派与控制器之间的连接方式 |
-| `TIMEOUT` | float | `15.0`（秒） | 连接最长等待时间，局域网内 10～20 秒足够 |
-| `robot.connection.device_id` | str | 由设备决定 | 设备唯一编号，多台机器人同网时靠它区分 |
+| `TIMEOUT` | float | `15.0`（秒） | 连接最长等待时间，等待设备响应 10～20 秒足够 |
+| `robot.connection.device_id` | str | 由设备决定 | 设备唯一编号，多台设备同时连接时靠它区分 |
 | `robot.connection.transport` | str | `"usb"` | 实际生效的连接方式，以输出结果为准 |
 
-想改连接等待时间，直接改 `TIMEOUT` 常量。USB 方式需先设置环境变量 `PYMOTION_AUTH_TOKEN`，否则连接会报认证错误。
+想改连接等待时间，直接改 `TIMEOUT` 常量。树莓派与控制器出厂已通过 USB 连接，无需配置环境或 Token。
