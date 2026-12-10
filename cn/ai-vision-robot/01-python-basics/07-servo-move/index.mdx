@@ -37,6 +37,10 @@ import { servoMove } from "/cn/ai-vision-robot/snippets/code/01-07-servo-move.js
   </Tab>
   <Tab title="结果预览">
 
+    ```text
+    脚本耗时: 0.73 秒
+    ```
+
     <div style={{ display: 'flex', justifyContent: 'center' }}>
       <video
         controls
@@ -48,11 +52,7 @@ import { servoMove } from "/cn/ai-vision-robot/snippets/code/01-07-servo-move.js
       </video>
     </div>
 
-    视频中转动的是 Robot 顶部摄像头云台的上下、左右两个 PWM 舵机：先抬头并向右偏，再逐步回正，最后停在双 90° 居中且保持不回弹；不同 Robot 略有差异，可按实际情况微调。
-
-    ```text
-    脚本耗时: 0.73 秒
-    ```
+    顶部摄像头云台的上下、左右两个 PWM 舵机进行转动：先抬头并向右偏，再逐步回正，最后停在居中位置且保持不回弹；不同 Robot 略有差异，可按实际情况微调。
 
   </Tab>
 </Tabs>

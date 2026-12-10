@@ -82,6 +82,11 @@ import { differentialDrive } from "/cn/ai-vision-robot/snippets/code/03-05-safe-
   </Tab>
   <Tab title="结果预览">
 
+    ```text
+    分类: 循迹  避障: 距离正常  距离: 500 mm
+    左轮: 28 RPM  右轮: 28 RPM
+    ```
+
     <div style={{ display: 'flex', justifyContent: 'center' }}>
       <video
         controls
@@ -93,12 +98,7 @@ import { differentialDrive } from "/cn/ai-vision-robot/snippets/code/03-05-safe-
       </video>
     </div>
 
-    视频中 Robot 沿桌面的黑色环形循迹线行驶，底部五路循迹传感器负责沿线修正，车头超声波传感器同时测量前方障碍距离，两路数据共同决定左右两个主动轮的转速。手挡在车前约 30 cm 时打印 `靠近减速`、双轮转速减半；进入 10 cm 内打印 `遇障停机`、轮子停住；拿掉循迹线后打印 `丢失循迹线，程序结束`，双轮发送 0 RPM 并退出。
-
-    ```text
-    分类: 循迹  避障: 距离正常  距离: 500 mm
-    左轮: 28 RPM  右轮: 28 RPM
-    ```
+    AI Vision Robot 沿桌面的黑色环形循迹线行驶，底部五路循迹传感器负责沿线修正，车头超声波传感器同时测量前方障碍距离，两路数据共同决定左右两个主动轮的转速。物品挡在车前约 30 cm 时打印 `靠近减速`、双轮转速减半；进入 10 cm 内打印 `遇障停机`、轮子停住；撤掉障碍物后可继续行驶；检测不到循迹线时打印 `丢失循迹线，程序结束`，双轮发送 0 RPM 并退出。
 
   </Tab>
 </Tabs>

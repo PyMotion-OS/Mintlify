@@ -42,6 +42,10 @@ import { differentialDrive } from "/cn/ai-vision-robot/snippets/code/02-04-diffe
   </Tab>
   <Tab title="结果预览">
 
+    ```text
+    动作: spin_left  左轮: -26 RPM  右轮: 26 RPM
+    ```
+
     <div style={{ display: 'flex', justifyContent: 'center' }}>
       <video
         controls
@@ -53,11 +57,7 @@ import { differentialDrive } from "/cn/ai-vision-robot/snippets/code/02-04-diffe
       </video>
     </div>
 
-    视频中 Robot 的左右两个主动轮反向转动（左轮 -26 RPM、右轮 26 RPM），整车原地向左转。换成 `forward` 后两轮同向但转速不同，整车一边前进一边画弧。
-
-    ```text
-    动作: spin_left  左轮: -26 RPM  右轮: 26 RPM
-    ```
+    左右两个主动轮反方向转动，实现整车原地向左转。换成 `forward` 后两轮同向但转速不同，整车一边前进一边画弧。
 
   </Tab>
 </Tabs>
