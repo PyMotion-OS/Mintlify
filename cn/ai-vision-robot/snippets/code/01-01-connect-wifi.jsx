@@ -18,7 +18,7 @@ def main():
 
     try:
         with pm.lite.connect(transport=TRANSPORT, timeout=TIMEOUT) as robot:
-            print(f"设备  ID: {robot.connection.device_id}")   # 机器人的网络身份证
+            print(f"设备  ID: {robot.connection.device_id}")   # 设备唯一编号
             print(f"传输方式: {robot.connection.transport}")   # 实际用的连接方式
     except pm.lite.LiteError as exc:
         # LiteError 是 SDK 的统一报错类型，本模块所有失败都由它报告

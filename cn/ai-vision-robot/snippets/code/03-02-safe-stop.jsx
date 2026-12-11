@@ -29,7 +29,7 @@ def listen_keyboard(is_running):
 
 
 def main():
-    """连接机器人，运行双轮，等待时间到期 或 输入stop 或 Ctrl+C 或 断开网络 双轮会自动停止。"""
+    """连接机器人，运行双轮，等待时间到期 或 输入stop 或 Ctrl+C 或 连接断开 双轮会自动停止。"""
     try:
         with pm.lite.connect(transport="usb", timeout=15.0) as robot:
             with robot.control():
@@ -50,7 +50,7 @@ def main():
                     end_time = time.monotonic() + RUN_SECONDS
                     # is_running[0] 会被监听线程改为 False，使循环提前结束；时间到期也会结束循环
                     while is_running[0] and time.monotonic() < end_time:
-                        # 每条速度指令在设备端保持 0.35 秒；断网后无法刷新，双轮会自动停止
+                        # 每条速度指令在设备端保持 0.35 秒；连接断开后无法刷新，双轮会自动停止
                         session.commands.motor_speeds.write({PORT_LEFT: 30, PORT_RIGHT: 30}, valid_for=0.35)
                         time.sleep(0.1)
 

@@ -22,7 +22,7 @@ def read_status(robot):
 
 
 def main():
-    """连上以后每秒读一次；中途 Ctrl-C 或断网，都由 finally 收尾。"""
+    """连上以后每秒读一次；中途 Ctrl-C 或通信中断，都由 finally 收尾。"""
     robot = pm.lite.connect(transport="usb", timeout=15.0)  # 注意：没有 with
 
     try:

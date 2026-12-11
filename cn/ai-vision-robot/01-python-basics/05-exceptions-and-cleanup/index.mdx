@@ -1,6 +1,6 @@
 ---
 title: "1.5 状态与异常清理"
-description: "每秒打印一次机器人状态包；中途按 Ctrl-C 或拔网线，程序都说一句发生了什么，然后干净退出"
+description: "每秒打印一次机器人状态包；中途按 Ctrl-C 或连接断开，程序都说一句发生了什么，然后干净退出"
 ---
 
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
@@ -32,7 +32,7 @@ import { exceptionsAndCleanup } from "/cn/ai-vision-robot/snippets/code/01-05-ex
     <CodeFold
       docs={[
       { label: "read_status", doc: "读一次状态\n把整包 8 个字段全打出来" },
-      { label: "main", doc: "连上后每秒读一次\n不用 with，手动收尾\nCtrl-C 和断网都干净退出" },
+      { label: "main", doc: "连上后每秒读一次\n不用 with，手动收尾\nCtrl-C 和通信中断都干净退出" },
       { label: "except KeyboardInterrupt", doc: "Ctrl-C 也是异常\n接住它打印一句" },
       { label: "finally", doc: "不管上面怎么结束\n这里都会执行\nrobot.close() 一定被调到" },
       ]}
