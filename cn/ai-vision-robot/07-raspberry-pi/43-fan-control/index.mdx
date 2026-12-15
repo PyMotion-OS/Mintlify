@@ -1,0 +1,68 @@
+---
+title: "7.1 风扇控制"
+description: "找到 PWM 风扇、读当前转速，用 sudo 做短时测试并恢复原设置"
+---
+
+import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
+import { fanControl } from "/cn/ai-vision-robot/snippets/code/07-01-fan-control.jsx"
+
+## 前置条件
+
+- 树莓派已刷好系统、能 SSH 或接显示器登录
+- 本页在树莓派上运行；只读查看不需要特殊权限，短时 PWM 测试需要 `sudo`
+
+## 关键函数
+
+| 函数 / 语法 | 说明 |
+| --- | --- |
+| `find_fan()` | 遍历 `/sys/class/hwmon/hwmon*`，找到名字为 `pwmfan` 的目录；没装风扇时返回 `None` |
+| `read_int(path)` | 读 sysfs 里的整数节点（PWM 值、转速），读不到时返回 `None` |
+| `os.geteuid()` | 判断是否为 root，非 root 时只做只读查看 |
+| `pwm_path.write_text(...)` | 向 `pwm1` 写入 0～255 的 PWM 值控制转速 |
+| `time.monotonic()` | 用单调时钟计算测试已持续的秒数，不受系统时间调整影响 |
+
+## 完整示例
+
+代码比较长，可以按住 Ctrl 滚动鼠标滚轮左右查看。
+
+<Tabs>
+  <Tab title="代码">
+
+        <CodeFold
+          docs={[
+            { label: "find_fan", doc: "找到树莓派PWM风扇；没有风扇时返回None" },
+            { label: "read_int", doc: "读取温度或转速等整数节点，读取失败时返回None" },
+          ]}
+  {...fanControl}
+        />
+
+  </Tab>
+  <Tab title="结果预览">
+
+用 `sudo` 运行时会先显示当前状态，再执行短时测试并恢复原设置：
+
+    ```text
+    当前风扇: PWM=80/255，2600 RPM
+    说明: 正常运行时由系统温控自动调速，低温停转不代表损坏。
+    开始测试: PWM=128，持续5秒；按Ctrl+C可提前结束。
+    已恢复测试前PWM=80，未修改开机温控配置。
+    ```
+
+  </Tab>
+</Tabs>
+
+### 运行方式
+
+```bash
+python 07_raspberry_pi/43_fan_control/43_fan_control.py
+sudo python 07_raspberry_pi/43_fan_control/43_fan_control.py
+```
+
+## 参数说明
+
+| 名称 | 类型 | 默认值或范围 | 作用 |
+| --- | --- | --- | --- |
+| `FAN_PWM` | int | 128（0～255） | 手动测试时的转速，数值越大通常转得越快 |
+| `TEST_SECONDS` | int | 5 秒 | 手动测试持续秒数，结束后停止重复写入 |
+
+> 本页不连接机器人；测试结束后会写回测试前的 PWM，不修改开机温控配置。

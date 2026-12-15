@@ -1,0 +1,85 @@
+---
+title: "7.2 环境检查"
+description: "一次查完系统、Python、SDK、连接、温度、供电、内存和存储"
+---
+
+import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
+import { checkPi } from "/cn/ai-vision-robot/snippets/code/07-02-check-pi.jsx"
+
+## 前置条件
+
+- 树莓派已刷好系统、能 SSH 或接显示器登录
+- 本页在树莓派上运行，不连接机器人
+
+## 关键函数
+
+| 函数 / 语法 | 说明 |
+| --- | --- |
+| `read_temperature()` | 读 CPU 温度，读不到时返回 `None` |
+| `read_throttled()` | 用 `vcgencmd get_throttled` 读欠压、降频和温度限制状态位 |
+| `throttled_text(value)` | 把状态位低 4 位（当前）与高 4 位（本次开机曾发生）翻译成中文 |
+| `read_memory()` | 从 `/proc/meminfo` 读总内存、可用内存和交换分区剩余 |
+| `read_uptime()` | 从 `/proc/uptime` 算出开机时长 |
+| `read_ip_addresses()` | 用 `hostname -I` 列出本机 IP，用于确认 SSH 与局域网连接 |
+| `shutil.disk_usage(...)` | 查询例程所在磁盘的剩余空间 |
+
+## 完整示例
+
+代码比较长，可以按住 Ctrl 滚动鼠标滚轮左右查看。
+
+<Tabs>
+  <Tab title="代码">
+
+        <CodeFold
+          docs={[
+            { label: "read_temperature", doc: "读取处理器温度，读取不到时返回None" },
+            { label: "read_throttled", doc: "读取欠压、降频和温度限制状态位" },
+            { label: "throttled_text", doc: "把当前和历史状态位翻译成中文" },
+            { label: "read_memory", doc: "读取内存和交换分区概况" },
+            { label: "read_uptime", doc: "读取开机运行时长" },
+            { label: "read_ip_addresses", doc: "读取本机IP地址，主要用于确认SSH和局域网连接" },
+          ]}
+  {...checkPi}
+        />
+
+  </Tab>
+  <Tab title="结果预览">
+
+    ```text
+    ===== 系统与运行环境 =====
+    系统: Linux aarch64
+    Python: 3.11.2 (/home/pi/venv/bin/python)
+    SDK: 1.2.0
+    虚拟环境: 已加载 /home/pi/venv
+    运行时长: 2小时15分钟
+
+    ===== 连接 =====
+    Robot USB: /dev/ttyACM0
+    本机IP: 192.168.1.78
+
+    ===== 温度与供电 =====
+    处理器温度: 52.3 ℃，正常
+    电源/降频: 当前=无；本次开机曾发生=无；原始值=0x0
+
+    ===== 内存与存储 =====
+    内存: 可用 2840 MB / 总计 3892 MB；交换分区剩余 100 MB
+    课程盘剩余: 12.4 GB
+    ```
+
+  </Tab>
+</Tabs>
+
+### 运行方式
+
+```bash
+python 07_raspberry_pi/44_check_pi/44_check_pi.py
+```
+
+## 参数说明
+
+| 名称 | 类型 | 默认值或范围 | 作用 |
+| --- | --- | --- | --- |
+| `TEMP_WARN` | float | 75.0 ℃ | 达到此温度显示过热提醒 |
+| `MIN_FREE_GB` | float | 2.0 GB | 课程盘剩余不足此值时提示空间不足 |
+
+> 本页不连接机器人，只做环境体检；SDK 导入失败不会中断其余检查。

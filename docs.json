@@ -163,22 +163,11 @@
                     ]
                   },
                   {
-                    "group": "7 综合项目",
+                    "group": "7 树莓派",
                     "pages": [
-                      "cn/ai-vision-robot/07-integrated-projects/index",
-                      "cn/ai-vision-robot/07-integrated-projects/43-sensor-decision/index",
-                      "cn/ai-vision-robot/07-integrated-projects/44-pc-vision-project/index"
-                    ]
-                  },
-                  {
-                    "group": "8 树莓派部署",
-                    "pages": [
-                      "cn/ai-vision-robot/08-raspberry-pi/index",
-                      "cn/ai-vision-robot/08-raspberry-pi/45-check-pi/index",
-                      "cn/ai-vision-robot/08-raspberry-pi/46-run-line-following/index",
-                      "cn/ai-vision-robot/08-raspberry-pi/47-show-robot-and-camera/index",
-                      "cn/ai-vision-robot/08-raspberry-pi/48-measure-opencv/index",
-                      "cn/ai-vision-robot/08-raspberry-pi/49-measure-yolo/index"
+                      "cn/ai-vision-robot/07-raspberry-pi/index",
+                      "cn/ai-vision-robot/07-raspberry-pi/43-fan-control/index",
+                      "cn/ai-vision-robot/07-raspberry-pi/44-check-pi/index"
                     ]
                   }
                 ]
