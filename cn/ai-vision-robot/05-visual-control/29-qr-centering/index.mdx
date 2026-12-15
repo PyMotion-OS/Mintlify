@@ -4,6 +4,9 @@ description: "双轮横向对准二维码，S4 上下对准，双舵机+双轮�
 ---
 
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
+import { camera } from "/cn/ai-vision-robot/snippets/code/05-03-qr-centering__camera.jsx"
+import { differentialDrive } from "/cn/ai-vision-robot/snippets/code/05-03-qr-centering__differential-drive.jsx"
+import { servoControl } from "/cn/ai-vision-robot/snippets/code/05-03-qr-centering__servo-control.jsx"
 import { qrCentering } from "/cn/ai-vision-robot/snippets/code/05-03-qr-centering.jsx"
 import { qrObservation } from "/cn/ai-vision-robot/snippets/code/05-03-qr-centering__qr-observation.jsx"
 
@@ -11,7 +14,8 @@ import { qrObservation } from "/cn/ai-vision-robot/snippets/code/05-03-qr-center
 
 - Robot 通信正常（参考 [1.1 WIFI模式连接](../../01-python-basics/01-connect-wifi/index)，能打印出设备 ID）
 - 先完成 <a href="../../04-opencv-and-camera/connect-camera/index" target="_blank">4.1 连接摄像头</a>
-- 把 `qr_observation.py`、`differential_drive.py`、`servo_control.py` 复制到本页目录
+- 本节复用 5.2 的 `qr_observation.py`、2.4 的 `differential_drive.py`、2.2 的 `servo_control.py`
+- 用到 `camera.py` 时，记得把里面的摄像头 IP 地址改成自己设备的实际地址
 
 ## 关键函数
 
@@ -39,7 +43,7 @@ import { qrObservation } from "/cn/ai-vision-robot/snippets/code/05-03-qr-center
   </Tab>
   <Tab title="qr_observation.py">
 
-    与 5.2 产出的二维码函数相同，复制到本页目录即可。
+    本节复用 5.2 的 `qr_observation.py`。
 
         <CodeFold
           docs={[
@@ -51,6 +55,51 @@ import { qrObservation } from "/cn/ai-vision-robot/snippets/code/05-03-qr-center
         />
 
   </Tab>
+  <Tab title="camera.py">
+
+        <CodeFold
+          docs={[
+          { label: "log_message", doc: "按照时间、级别、来源和说明打印一条规范化日志" },
+          { label: "__init__", doc: "保存摄像头地址与连接参数，初始化图片状态字段" },
+          { label: "__enter__", doc: "启动后台线程，由线程自动连接、取图和重新连接。" },
+          { label: "connect", doc: "尝试连接摄像头，成功时清空旧图片并开始一个新会话。" },
+          { label: "set_disconnected", doc: "清空旧图片并把连接状态改为 disconnected。" },
+          { label: "update_image", doc: "持续更新图片；连续五次失败后释放旧连接并重新连接。" },
+          { label: "latest", doc: "返回有效且未处理过的新图片；无图、过期或重复时返回 None。" },
+          { label: "show_image", doc: "吸收 4.8 的显示流程，只缩放并显示当前图片。" },
+          { label: "__exit__", doc: "停止后台线程并释放当前摄像头连接。" },
+          ]}
+  {...camera}
+        />
+
+  </Tab>
+
+  <Tab title="differential_drive.py">
+
+        <CodeFold
+          docs={[
+          { label: "limit_rpm", doc: "同尺度限幅：超过单轮上限就两边一起缩小，弯道形状不变；返回值已取整" },
+          { label: "vw_to_rpm", doc: "差速映射：前进速度和转弯快慢 → 左右轮的转速（RPM）" },
+          { label: "drive", doc: "沿用 2.4 的差速能力，把线速度和角速度设为左右主动轮转速" },
+          ]}
+  {...differentialDrive}
+        />
+
+  </Tab>
+
+  <Tab title="servo_control.py">
+
+        <CodeFold
+          docs={[
+          { label: "reset_servos", doc: "用普通位置命令复位双舵机，并返回两个复位角度" },
+          { label: "move_servos", doc: "限制双舵机角度并发送实时命令，返回实际发送的两个角度" },
+          { label: "error_to_angle", doc: "把一个方向的归一化偏差换成新的舵机角度" },
+          ]}
+  {...servoControl}
+        />
+
+  </Tab>
+
   <Tab title="结果预览">
 
     ```text

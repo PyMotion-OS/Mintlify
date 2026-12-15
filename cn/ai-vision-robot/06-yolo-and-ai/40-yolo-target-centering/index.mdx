@@ -4,13 +4,18 @@ description: "用双舵机把唯一人物对准画面中心"
 ---
 
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
+import { camera } from "/cn/ai-vision-robot/snippets/code/06-10-yolo-target-centering__camera.jsx"
+import { servoControl } from "/cn/ai-vision-robot/snippets/code/06-10-yolo-target-centering__servo-control.jsx"
+import { targetSelection } from "/cn/ai-vision-robot/snippets/code/06-10-yolo-target-centering__target-selection.jsx"
+import { yoloDetection } from "/cn/ai-vision-robot/snippets/code/06-10-yolo-target-centering__yolo-detection.jsx"
 import { yoloTargetCentering } from "/cn/ai-vision-robot/snippets/code/06-10-yolo-target-centering.jsx"
 
 ## 前置条件
 
 - Robot 通信正常（参考 [1.1 WIFI模式连接](../../01-python-basics/01-connect-wifi/index)，能打印出设备 ID）
 - 先完成 <a href="../../04-opencv-and-camera/connect-camera/index" target="_blank">4.1 连接摄像头</a>
-- 把 `yolo_detection.py`、`target_selection.py`、`servo_control.py` 复制到本页目录
+- 本节复用 6.1 的 `yolo_detection.py`、6.9 的 `target_selection.py`、2.2 的 `servo_control.py`
+- 用到 `camera.py` 时，记得把里面的摄像头 IP 地址改成自己设备的实际地址
 
 ## 关键函数
 
@@ -36,6 +41,65 @@ import { yoloTargetCentering } from "/cn/ai-vision-robot/snippets/code/06-10-yol
         />
 
   </Tab>
+  <Tab title="camera.py">
+
+        <CodeFold
+          docs={[
+          { label: "log_message", doc: "按照时间、级别、来源和说明打印一条规范化日志" },
+          { label: "__init__", doc: "保存摄像头地址与连接参数，初始化图片状态字段" },
+          { label: "__enter__", doc: "启动后台线程，由线程自动连接、取图和重新连接。" },
+          { label: "connect", doc: "尝试连接摄像头，成功时清空旧图片并开始一个新会话。" },
+          { label: "set_disconnected", doc: "清空旧图片并把连接状态改为 disconnected。" },
+          { label: "update_image", doc: "持续更新图片；连续五次失败后释放旧连接并重新连接。" },
+          { label: "latest", doc: "返回有效且未处理过的新图片；无图、过期或重复时返回 None。" },
+          { label: "show_image", doc: "吸收 4.8 的显示流程，只缩放并显示当前图片。" },
+          { label: "__exit__", doc: "停止后台线程并释放当前摄像头连接。" },
+          ]}
+  {...camera}
+        />
+
+  </Tab>
+
+  <Tab title="servo_control.py">
+
+        <CodeFold
+          docs={[
+          { label: "reset_servos", doc: "用普通位置命令复位双舵机，并返回两个复位角度" },
+          { label: "move_servos", doc: "限制双舵机角度并发送实时命令，返回实际发送的两个角度" },
+          { label: "error_to_angle", doc: "把一个方向的归一化偏差换成新的舵机角度" },
+          ]}
+  {...servoControl}
+        />
+
+  </Tab>
+
+  <Tab title="target_selection.py">
+
+        <CodeFold
+          docs={[
+          { label: "find_unique_target", doc: "筛选指定类别，返回唯一目标的状态、二维偏差、占比和检测框" },
+          ]}
+  {...targetSelection}
+        />
+
+  </Tab>
+
+  <Tab title="yolo_detection.py">
+
+        <CodeFold
+          docs={[
+          { label: "load_yolo_resources", doc: "读取 common 中的类别标签和本地模型，返回标签表与模型对象" },
+          { label: "detect_objects", doc: "把模型输出整理为稳定检测字段，并返回处理毫秒数" },
+          { label: "track_objects", doc: "调用模型自带的跟踪能力，在稳定检测字段中增加持续编号" },
+          { label: "draw_detections", doc: "复制图片，再画出英文类别、置信度、检测框和处理耗时" },
+          { label: "draw_target", doc: "复制图片，标出参考中心、唯一目标和筛选状态" },
+          { label: "draw_servo_tracking", doc: "标记唯一目标、参考中心和两个舵机角度，返回新图片" },
+          ]}
+  {...yoloDetection}
+        />
+
+  </Tab>
+
   <Tab title="结果预览">
 
     ```text

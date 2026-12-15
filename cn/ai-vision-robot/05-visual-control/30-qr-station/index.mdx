@@ -4,6 +4,9 @@ description: "循迹遇到站台减速，二维码离开后停机 8 秒再恢复
 ---
 
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
+import { camera } from "/cn/ai-vision-robot/snippets/code/05-04-qr-station__camera.jsx"
+import { differentialDrive } from "/cn/ai-vision-robot/snippets/code/05-04-qr-station__differential-drive.jsx"
+import { lineControl } from "/cn/ai-vision-robot/snippets/code/05-04-qr-station__line-control.jsx"
 import { qrStation } from "/cn/ai-vision-robot/snippets/code/05-04-qr-station.jsx"
 import { qrObservation } from "/cn/ai-vision-robot/snippets/code/05-04-qr-station__qr-observation.jsx"
 
@@ -11,8 +14,9 @@ import { qrObservation } from "/cn/ai-vision-robot/snippets/code/05-04-qr-statio
 
 - Robot 通信正常（参考 [1.1 WIFI模式连接](../../01-python-basics/01-connect-wifi/index)，能打印出设备 ID）
 - 先完成 <a href="../../04-opencv-and-camera/connect-camera/index" target="_blank">4.1 连接摄像头</a>
-- 把 `qr_observation.py`、`differential_drive.py`、`line_control.py` 复制到本页目录
+- 本节复用 5.3 的 `qr_observation.py`、2.4 的 `differential_drive.py`、3.3 的 `line_control.py`
 - 赛道上贴 STATION_A / STATION_B 二维码
+- 用到 `camera.py` 时，记得把里面的摄像头 IP 地址改成自己设备的实际地址
 
 ## 关键函数
 
@@ -40,7 +44,7 @@ import { qrObservation } from "/cn/ai-vision-robot/snippets/code/05-04-qr-statio
   </Tab>
   <Tab title="qr_observation.py">
 
-    与 5.3 的 qr_observation.py 相同，多了 `check_qr_state`，复制到本页目录即可。
+    本节复用 5.3 的 `qr_observation.py`，多了 `check_qr_state`。
 
         <CodeFold
           docs={[
@@ -53,6 +57,51 @@ import { qrObservation } from "/cn/ai-vision-robot/snippets/code/05-04-qr-statio
         />
 
   </Tab>
+  <Tab title="camera.py">
+
+        <CodeFold
+          docs={[
+          { label: "log_message", doc: "按照时间、级别、来源和说明打印一条规范化日志" },
+          { label: "__init__", doc: "保存摄像头地址与连接参数，初始化图片状态字段" },
+          { label: "__enter__", doc: "启动后台线程，由线程自动连接、取图和重新连接。" },
+          { label: "connect", doc: "尝试连接摄像头，成功时清空旧图片并开始一个新会话。" },
+          { label: "set_disconnected", doc: "清空旧图片并把连接状态改为 disconnected。" },
+          { label: "update_image", doc: "持续更新图片；连续五次失败后释放旧连接并重新连接。" },
+          { label: "latest", doc: "返回有效且未处理过的新图片；无图、过期或重复时返回 None。" },
+          { label: "show_image", doc: "吸收 4.8 的显示流程，只缩放并显示当前图片。" },
+          { label: "__exit__", doc: "停止后台线程并释放当前摄像头连接。" },
+          ]}
+  {...camera}
+        />
+
+  </Tab>
+
+  <Tab title="differential_drive.py">
+
+        <CodeFold
+          docs={[
+          { label: "limit_rpm", doc: "同尺度限幅：超过单轮上限就两边一起缩小，弯道形状不变；返回值已取整" },
+          { label: "vw_to_rpm", doc: "差速映射：前进速度和转弯快慢 → 左右轮的转速（RPM）" },
+          { label: "drive", doc: "沿用 2.4 的差速能力，把线速度和角速度设为左右主动轮转速" },
+          ]}
+  {...differentialDrive}
+        />
+
+  </Tab>
+
+  <Tab title="line_control.py">
+
+        <CodeFold
+          docs={[
+          { label: "find_invalid_pattern", doc: "过滤丢线、多段和过宽图案；正常单线返回 None" },
+          { label: "classify_pattern", doc: "检查五路状态，找出探测位置，再返回图案分类和循迹线偏差" },
+          { label: "line_tracker_to_vw", doc: "传入五路状态、基础 V 和增益 K，返回 V、W 和图案分类" },
+          ]}
+  {...lineControl}
+        />
+
+  </Tab>
+
   <Tab title="结果预览">
 
     ```text

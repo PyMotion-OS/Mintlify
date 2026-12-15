@@ -4,12 +4,14 @@ description: "把摄像头最新图片持续交给 YOLO，逐帧画框显示"
 ---
 
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
+import { camera } from "/cn/ai-vision-robot/snippets/code/06-02-yolo-live-detection__camera.jsx"
 import { yoloLiveDetection } from "/cn/ai-vision-robot/snippets/code/06-02-yolo-live-detection.jsx"
 import { yoloDetection } from "/cn/ai-vision-robot/snippets/code/06-02-yolo-live-detection__yolo-detection.jsx"
 
 ## 前置条件
 
 - 先完成 <a href="../../04-opencv-and-camera/connect-camera/index" target="_blank">4.1 连接摄像头</a>
+- 用到 `camera.py` 时，记得把里面的摄像头 IP 地址改成自己设备的实际地址
 
 ## 关键函数
 
@@ -36,7 +38,7 @@ import { yoloDetection } from "/cn/ai-vision-robot/snippets/code/06-02-yolo-live
   </Tab>
   <Tab title="yolo_detection.py">
 
-    与 6.1 产出的 YOLO 函数相同，复制到本页目录即可。
+    本节复用 6.1 的 `yolo_detection.py`。
 
         <CodeFold
           docs={[
@@ -48,6 +50,25 @@ import { yoloDetection } from "/cn/ai-vision-robot/snippets/code/06-02-yolo-live
         />
 
   </Tab>
+  <Tab title="camera.py">
+
+        <CodeFold
+          docs={[
+          { label: "log_message", doc: "按照时间、级别、来源和说明打印一条规范化日志" },
+          { label: "__init__", doc: "保存摄像头地址与连接参数，初始化图片状态字段" },
+          { label: "__enter__", doc: "启动后台线程，由线程自动连接、取图和重新连接。" },
+          { label: "connect", doc: "尝试连接摄像头，成功时清空旧图片并开始一个新会话。" },
+          { label: "set_disconnected", doc: "清空旧图片并把连接状态改为 disconnected。" },
+          { label: "update_image", doc: "持续更新图片；连续五次失败后释放旧连接并重新连接。" },
+          { label: "latest", doc: "返回有效且未处理过的新图片；无图、过期或重复时返回 None。" },
+          { label: "show_image", doc: "吸收 4.8 的显示流程，只缩放并显示当前图片。" },
+          { label: "__exit__", doc: "停止后台线程并释放当前摄像头连接。" },
+          ]}
+  {...camera}
+        />
+
+  </Tab>
+
   <Tab title="结果预览">
 
     ```text

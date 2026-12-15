@@ -4,6 +4,7 @@ description: "超声波读数分三档——远就全速、近了减速、太近
 ---
 
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
+import { differentialDrive } from "/cn/ai-vision-robot/snippets/code/03-01-obstacle-stop__differential-drive.jsx"
 import { obstacleStop } from "/cn/ai-vision-robot/snippets/code/03-01-obstacle-stop.jsx"
 import { obstaclePolicy } from "/cn/ai-vision-robot/snippets/code/03-01-obstacle-stop__obstacle-policy.jsx"
 
@@ -35,6 +36,19 @@ import { obstaclePolicy } from "/cn/ai-vision-robot/snippets/code/03-01-obstacle
         />
 
   </Tab>
+  <Tab title="differential_drive.py">
+
+        <CodeFold
+          docs={[
+          { label: "limit_rpm", doc: "同尺度限幅：超过单轮上限就两边一起缩小，弯道形状不变；返回值已取整" },
+          { label: "vw_to_rpm", doc: "差速映射：前进速度和转弯快慢 → 左右轮的转速（RPM）" },
+          { label: "drive", doc: "沿用 2.4 的差速能力，把线速度和角速度设为左右主动轮转速" },
+          ]}
+  {...differentialDrive}
+        />
+
+  </Tab>
+
   <Tab title="结果预览">
 
     ```text
