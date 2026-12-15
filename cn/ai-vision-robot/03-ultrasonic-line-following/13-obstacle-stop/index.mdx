@@ -52,7 +52,7 @@ import { obstaclePolicy } from "/cn/ai-vision-robot/snippets/code/03-01-obstacle
 ### 运行方式
 
 ```bash
-python obstacle_stop.py
+python 03_ultrasonic_line_following/13_obstacle_stop/13_obstacle_stop.py
 ```
 
 ## 参数说明
@@ -61,7 +61,6 @@ python obstacle_stop.py
 | --- | --- | --- | --- |
 | `STOP_DISTANCE` | int | 350 毫米 | 小于等于它就停机 |
 | `SLOW_DISTANCE` | int | 500 毫米 | 进入该距离开始减速 |
-| `NORMAL_RPM` | int | 30 | 正常双轮转速，减速区间取它的一半 |
 | `state` | str | `no_echo` / `valid` | `no_echo` 视为未测到障碍 |
 
 > 分档边界：`< 350` 停、`350～500` 减速、`> 500` 全速；无回波不算障碍，但无效读数必须停。

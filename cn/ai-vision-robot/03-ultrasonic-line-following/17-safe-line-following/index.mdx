@@ -105,7 +105,7 @@ import { differentialDrive } from "/cn/ai-vision-robot/snippets/code/03-05-safe-
 ### 运行方式
 
 ```bash
-python safe_line_following.py
+python 03_ultrasonic_line_following/17_safe_line_following/17_safe_line_following.py
 ```
 
 ## 参数说明
@@ -124,6 +124,5 @@ python safe_line_following.py
 | `STOP_DISTANCE` | int | 100 毫米 | 小于等于就停机 |
 | `SLOW_DISTANCE` | int | 300 毫米 | 进入该距离开始减速 |
 | `valid_for` | float | 0.35 秒（`drive` 默认） | 每轮循环都会重发，断流后 0.35 秒自动停 |
-| `max_age` | float | 0.5 秒 | 事件超过它没更新，就当作这一路没收到 |
 
 > 本页复用 2.4、3.1、3.3 的三个产出文件（差速、避障、循迹）。

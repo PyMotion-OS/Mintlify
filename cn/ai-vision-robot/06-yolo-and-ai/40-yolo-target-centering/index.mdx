@@ -49,7 +49,7 @@ import { yoloTargetCentering } from "/cn/ai-vision-robot/snippets/code/06-10-yol
 ### 运行方式
 
 ```bash
-python 40_yolo_target_centering.py
+python 06_yolo_and_ai/40_yolo_target_centering/40_yolo_target_centering.py
 ```
 
 ## 参数说明
@@ -58,6 +58,5 @@ python 40_yolo_target_centering.py
 | --- | --- | --- | --- |
 | `CONFIDENCE` | float | 0.25 | 检测置信度门槛 |
 | `K` | int | 5 | 偏差为 1 时每轮调整 5° |
-| `DEAD_ZONE` | float | 0.10 | 进入中心 10% 后保持角度 |
 
 > 本页把 6.9 的观测接上双舵机，实现人物居中。

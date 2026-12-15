@@ -69,14 +69,13 @@ import { camera } from "/cn/ai-vision-robot/snippets/code/04-09-camera-age-and-r
 ### 运行方式
 
 ```bash
-python camera_age_and_reconnect.py
+python 04_opencv_and_camera/25_camera_age_and_reconnect/25_camera_age_and_reconnect.py
 ```
 
 ## 参数说明
 
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
-| `MAX_AGE` | float | 0.5 秒 | 图片超龄不识别 |
 | `RECONNECT_SECONDS` | float | 1.0 秒 | 断流后重连间隔 |
 | `CAP_PROP_OPEN_TIMEOUT_MSEC` | int | 3000 | 打开超时毫秒 |
 | `CAP_PROP_READ_TIMEOUT_MSEC` | int | 1000 | 取图超时毫秒 |

@@ -14,7 +14,7 @@ import { connectWifi } from "/cn/ai-vision-robot/snippets/code/01-01-connect-wif
 
 | 函数 | 说明 |
 | --- | --- |
-| `pm.lite.connect(transport, timeout)` | 建立连接，返回机器人对象；配 `with` 用完自动断开 |
+| `pm.lite.connect()` | 建立连接，返回机器人对象；配 `with` 用完自动断开 |
 
 ## 完整示例
 
@@ -26,7 +26,7 @@ import { connectWifi } from "/cn/ai-vision-robot/snippets/code/01-01-connect-wif
     <CodeFold
       docs={[
       { label: "main", doc: "入口\n├─ 打印 Python 与 SDK 版本\n├─ 连接机器人、读设备信息\n└─ 失败时 LiteError 报告原因" },
-      { label: "pm.lite.connect", doc: "建立连接，返回机器人对象\n配 with 用完自动断开\n最多等 timeout 秒" },
+      { label: "pm.lite.connect", doc: "建立连接，返回机器人对象\n配 with 用完自动断开" },
       ]}
       {...connectWifi}
     />
@@ -52,16 +52,14 @@ import { connectWifi } from "/cn/ai-vision-robot/snippets/code/01-01-connect-wif
 课程文件出厂已预置在树莓派 `~/Desktop/robot/lessons`，SSH 登录后新建终端，在该目录直接运行即可；路径可用 `Tab` 逐步补全：
 
 ```bash
-python 01_python_basics/01_connect_usb.py
+python 01_python_basics/01_connect_pymotion.py
 ```
 
 ## 参数说明
 
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
-| `TRANSPORT` | str | `"usb"` | 树莓派与控制器之间的连接方式 |
-| `TIMEOUT` | float | `15.0`（秒） | 连接最长等待时间，等待设备响应 10～20 秒足够 |
 | `robot.connection.device_id` | str | 由设备决定 | 设备唯一编号，多台设备同时连接时靠它区分 |
 | `robot.connection.transport` | str | `"usb"` | 实际生效的连接方式，以输出结果为准 |
 
-想改连接等待时间，直接改 `TIMEOUT` 常量。树莓派与控制器出厂已通过 USB 连接，无需配置环境或 Token。
+树莓派与控制器出厂已通过 USB 连接，无需配置环境或 Token。
