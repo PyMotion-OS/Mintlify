@@ -6,8 +6,7 @@ export const qrBasics = {
 import cv2
 import numpy as np
 
-
-# --- 本页可调整的参数 ---
+# --- 本例程可调整的参数 ---
 QR_TEXT = "GREETING"                       # 这段文字会被写入二维码
 QR_SCALE = 32                              # 生成约900像素的大图，方便手机展示和摄像头识别
 TEST_IMAGE_NAME = "01_GREETING_LEFT_TOP.png" # 选择一张偏移图片，方便观察二维偏差
@@ -90,27 +89,37 @@ def draw_qr_marks(image, qr_data):
     return marked_image
 
 
+# 显示图片，等待任意按键后关闭窗口
+def show_image(image, window_name, scale):
+    """scale 是宽高缩放比例，0.4 表示 40%；显示后等待任意按键。"""
+    display_image = cv2.resize(image, None, fx=scale, fy=scale)
+    cv2.namedWindow(window_name)
+    cv2.moveWindow(window_name, 20, 55)
+    cv2.imshow(window_name, display_image)
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
+
+
 def main():
     """生成一张二维码，再用偏移图片观察识别与标记结果。"""
-    create_qr(QR_TEXT)                                     # 调用本页函数，生成可打印的二维码图片
-    test_image = load_image(TEST_IMAGE_PATH)               # 调用本页函数，读取选择的偏移测试图片
-    qr_data = find_qr(test_image)                          # 调用本页函数，返回文字、位置和二维偏差
+    create_qr(QR_TEXT)                                     # 调用本例程函数，生成可打印的二维码图片
+    test_image = load_image(TEST_IMAGE_PATH)               # 调用本例程函数，读取选择的偏移测试图片
+    qr_data = find_qr(test_image)                          # 调用本例程函数，返回文字、位置和二维偏差
 
     print(f"识别文字: {qr_data['text']}")
     print(f"中心坐标: {qr_data['center']}")
     print(f"二维偏差: X={qr_data['error_x']:.3f}, Y={qr_data['error_y']:.3f}")
-    marked_image = draw_qr_marks(test_image, qr_data)      # 调用本页函数，返回画好边框和偏差的图片
-    cv2.imshow("QR basics - press any key to close", marked_image)
-    cv2.waitKey(0)                                         # 等待任意按键，再继续关闭窗口
-    cv2.destroyAllWindows()
+    marked_image = draw_qr_marks(test_image, qr_data)      # 调用本例程函数，返回画好边框和偏差的图片
+    show_image(marked_image, "QR basics - press any key to close", 0.4)
 
 
 if __name__ == "__main__":
     main()`,
   folds: [
-    { label: "def create_qr(text):", from: 20, to: 30, defaultOpen: false },
-    { label: "def load_image(path):", from: 34, to: 37, defaultOpen: false },
-    { label: "def find_qr(image):", from: 41, to: 68, defaultOpen: false },
-    { label: "def draw_qr_marks(image, qr_data):", from: 72, to: 87, defaultOpen: false },
+    { label: "def create_qr(text):", from: 19, to: 29, defaultOpen: false },
+    { label: "def load_image(path):", from: 33, to: 36, defaultOpen: false },
+    { label: "def find_qr(image):", from: 40, to: 67, defaultOpen: false },
+    { label: "def draw_qr_marks(image, qr_data):", from: 71, to: 86, defaultOpen: false },
+    { label: "def show_image(image, window_name, scale):", from: 90, to: 97, defaultOpen: false },
   ],
 }

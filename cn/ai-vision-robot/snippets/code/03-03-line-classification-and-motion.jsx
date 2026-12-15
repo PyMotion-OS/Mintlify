@@ -4,7 +4,7 @@ export const lineClassificationAndMotion = {
   code: `import pymotion as pm
 
 
-# --- 本页可调整的参数 ---
+# --- 本例程可调整的参数 ---
 V = 80                                     # 基础前进速度，毫米/秒
 K = 25                                     # 转弯增益，每一格偏差增加 25 度/秒的 W
 MAX_LINE_SENSORS = 3                       # 正常循迹线最多连续触发三个探头
@@ -22,6 +22,25 @@ PATTERN_NAMES = {
 }
 
 # --- 第一部分：把五路数据分成专业、明确的观测结果 ---
+# 过滤丢线、多段和过宽图案；正常单线返回 None
+def find_invalid_pattern(detected_positions):
+    """找出不能用于循迹的图案，返回对应分类；正常单线返回 None。"""
+    detected_count = len(detected_positions)
+    if detected_count == 0:
+        return "lost"
+
+    first_position = detected_positions[0]                  # [0] 取得最左边的探测位置
+    last_position = detected_positions[-1]                  # [-1] 取得最右边的探测位置
+    continuous_count = last_position - first_position + 1   # 两端之间连续排列时应有的位置数量
+
+    if continuous_count != detected_count:                  # 数量不同表示中间存在未探测位置
+        return "multiple"
+    if detected_count > MAX_LINE_SENSORS:                   # 连续触发数量超过正常线宽
+        return "wide"
+    return None
+
+
+# 检查五路状态，找出探测位置，再返回图案分类和循迹线偏差
 def classify_pattern(sensor_states):
     """检查五路状态，找出探测位置，再返回图案分类和循迹线偏差。"""
     # 第一步：只有收到完整的五路数据，才能继续分类
@@ -34,23 +53,14 @@ def classify_pattern(sensor_states):
         if sensor_states[index]:                            # 取得相同编号的探头状态，True 时执行下一行
             detected_positions.append(SENSOR_POSITIONS[index])  # 把这个探头的位置加入列表
 
-    detected_count = len(detected_positions)                # len() 得到探测位置的数量
-    if detected_count == 0:
-        return "lost", None                                 # 返回没有探测到线，偏差为空
-
-    # 第三步：先判断是否为多段图案，再判断连续图案是否过宽
-    first_position = detected_positions[0]                  # [0] 取得最左边的探测位置
-    last_position = detected_positions[-1]                  # [-1] 取得最右边的探测位置
-    continuous_count = last_position - first_position + 1   # 两端之间连续排列时应有的位置数量
-
-    if continuous_count != detected_count:                  # 数量不同表示中间存在未探测位置
-        return "multiple", None
-    if detected_count > MAX_LINE_SENSORS:                   # 连续触发数量超过正常线宽
-        return "wide", None
+    # 第三步：过滤丢线、多段和过宽图案，只有正常单线才计算偏差
+    invalid_type = find_invalid_pattern(detected_positions)
+    if invalid_type is not None:
+        return invalid_type, None
 
     # 第四步：用平均值求线的中心位置（质心法），单位是一个探头间距
     # 偏差为负表示线在左边，0 表示居中，正数表示线在右边；下一步用它计算 W
-    line_offset = sum(detected_positions) / detected_count  # sum() 求和，再除以数量得到中心位置
+    line_offset = sum(detected_positions) / len(detected_positions)
     return "line", line_offset                              # 返回单段连续线和中心偏差
 
 
@@ -71,15 +81,15 @@ def main():
     """获取五路循迹数据，在计算结果变化时打印分类、V 和 W。"""
     last_observation = None                                 # 用来保存上一轮观测，第一次还没有内容
     try:
-        with pm.lite.connect(transport="usb", timeout=15.0) as robot:
-            while True:
+        with pm.lite.connect() as robot:
+            while True:           
                 tracker_line_data = robot.line_tracker()
                 # 传入真实五路状态、基础 V 和增益 K，得到计算后的 V、W 和分类
                 v, w, pattern_type = line_tracker_to_vw(tracker_line_data.is_detected, V, K)
                 # 把五路状态、分类、V 和 W 组成一轮完整观测，便于和上一轮比较
                 current_observation = (tracker_line_data.is_detected, pattern_type, v, w)
 
-                # 图案变化一次就打印
+                # 只减少重复打印；传感数据仍会更新，图案变化一次就打印
                 if current_observation != last_observation:
                     print(
                         f"五路: {tracker_line_data.is_detected}\\n"
@@ -97,7 +107,8 @@ def main():
 if __name__ == "__main__":
     main()`,
   folds: [
-    { label: "def classify_pattern(sensor_states):", from: 22, to: 51, defaultOpen: false },
-    { label: "def line_tracker_to_vw(sensor_states, v, k):", from: 55, to: 64, defaultOpen: false },
+    { label: "def find_invalid_pattern(detected_positions):", from: 23, to: 37, defaultOpen: false },
+    { label: "def classify_pattern(sensor_states):", from: 41, to: 61, defaultOpen: false },
+    { label: "def line_tracker_to_vw(sensor_states, v, k):", from: 65, to: 74, defaultOpen: false },
   ],
 }

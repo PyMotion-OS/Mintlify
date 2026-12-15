@@ -5,15 +5,16 @@ export const servoMove = {
 
 import pymotion as pm
 
-# --- 本页可调整的参数 ---
+# --- 本例程可调整的参数 ---
 PORT_UP_DOWN = 4                           # 上下舵机接 PWM 端口 4（S4），可输入值范围 0~180
 PORT_LEFT_RIGHT = 5                        # 左右舵机接 PWM 端口 5（S5），可输入值范围 0~180
+
 
 
 def main():
     """三个角度依次转过去，每次用 sleep 等它转完，最后打印脚本耗时。"""
     try:
-        with pm.lite.connect(transport="usb", timeout=15.0) as robot:
+        with pm.lite.connect() as robot:
             with robot.control():                               # 舵机也是执行器，先拿控制权
 
                 start = time.monotonic()                        # 只增不减的计时，适合算时间间隔
@@ -41,5 +42,6 @@ def main():
 if __name__ == "__main__":
     main()`,
   folds: [
+
   ],
 }

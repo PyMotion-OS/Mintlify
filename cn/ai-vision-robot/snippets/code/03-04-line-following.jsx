@@ -3,16 +3,13 @@ export const lineFollowing = {
   title: "line_following.py",
   code: `import pymotion as pm
 
-from differential_drive import drive               # 复用 2.4 产出的差速封装
-from line_control import PATTERN_NAMES, line_tracker_to_vw  # 引用 3.3 产出的分类和运动计算
+from differential_drive import PORT_LEFT, PORT_RIGHT, drive  # 复用例程11产出的差速封装
+from line_control import PATTERN_NAMES, line_tracker_to_vw  # 引用例程15产出的分类和运动计算
 
 
-# --- 本页可调整的参数 ---
+# --- 本例程可调整的参数 ---
 V = 80                                     # 基础前进速度，毫米/秒
 K = 25                                     # 转弯增益，每一格偏差增加 25 度/秒的 W
-
-# --- 共用配置（一般不用动）---
-PORT_LEFT, PORT_RIGHT = 3, 4               # 左轮接 M3，右轮接 M4
 
 # 持续把最新五路数据换成 V/W 和双轮转速，再发送双轮目标
 def run(data_queue, commands):
@@ -20,16 +17,15 @@ def run(data_queue, commands):
     last_motion = None
 
     while True:                                             # 条件一直为真，所以持续进行循迹控制
-        # read() 会等待下一条新数据，所以 while 不会一直快速循环；最多等待 1 秒
-        sensor_data = data_queue.read(timeout=1.0)
-        if sensor_data is None:                             # 1 秒内没有新数据
+        # 只取五路最新事件，最多等待 0.3 秒；没有新数据时让双轮归零
+        tracker_event = data_queue.read(timeout=0.3, source="line_tracker", mode="latest")
+        if tracker_event is None:
             v, w, pattern_type = 0, 0, "waiting"            # V/W 归零，使双轮目标也归零
         else:
-            tracker_line_data = sensor_data.data            # 取得本次更新的五路循迹数据
-            # 调用 3.3 的函数，把五路状态换成 V、W 和图案分类
-            v, w, pattern_type = line_tracker_to_vw(tracker_line_data.is_detected, V, K)
+            # 调用例程 15 的函数，把五路状态换成 V、W 和图案分类
+            v, w, pattern_type = line_tracker_to_vw(tracker_event.data.is_detected, V, K)
 
-        # 调用 2.4 的差速函数，把 V/W 换成左右轮转速并发送双轮目标
+        # 调用例程 11 的差速函数，把 V/W 换成左右轮转速并发送双轮目标
         left_rpm, right_rpm = drive(commands, v, w)
 
         current_motion = (pattern_type, left_rpm, right_rpm)
@@ -44,9 +40,9 @@ def run(data_queue, commands):
 def main():
     """连接机器人，根据五路循迹数据持续调整双轮转速。"""
     try:
-        with pm.lite.connect(transport="usb", timeout=15.0) as robot:
+        with pm.lite.connect() as robot:
             with robot.control():
-                # 打开实时控制会话，接收五路循迹数据
+                # 打开实时控制会话
                 with robot.realtime.open(data_sources=("line_tracker",), command_targets={"motor_speeds": (PORT_LEFT, PORT_RIGHT)}) as session:
                     run(session.data, session.commands)
     except KeyboardInterrupt:
@@ -58,6 +54,6 @@ def main():
 if __name__ == "__main__":
     main()`,
   folds: [
-    { label: "def run(data_queue, commands):", from: 15, to: 38, defaultOpen: false },
+    { label: "def run(data_queue, commands):", from: 12, to: 34, defaultOpen: false },
   ],
 }

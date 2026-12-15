@@ -1,62 +1,42 @@
 // 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const safeLineFollowing = {
   title: "safe_line_following.py",
-  code: `import time
-import pymotion as pm
+  code: `import pymotion as pm
 
-from differential_drive import drive               # 复用 2.4 产出的差速封装
-from line_control import PATTERN_NAMES, line_tracker_to_vw  # 引用 3.3 的循迹分类与运动计算
+from differential_drive import PORT_LEFT, PORT_RIGHT, drive  # 复用例程11产出的差速封装
+from line_control import PATTERN_NAMES, line_tracker_to_vw  # 引用例程16的循迹控制
 from obstacle_policy import OBSTACLE_NAMES, ultrasonic_to_vw  # 引用避障名称和距离策略
 
 
-# --- 本页可调整的参数 ---
+# --- 本例程可调整的参数 ---
 V = 80                                     # 基础前进速度，毫米/秒
 K = 25                                     # 转弯增益，每一格偏差增加 25 度/秒的 W
-
-# --- 共用配置（一般不用动）---
-PORT_LEFT, PORT_RIGHT = 3, 4               # 左轮接 M3，右轮接 M4
-
-# 事件超过 0.5 秒没更新，就当作这一路没收到
-def fresh_data(event, max_age=0.5):
-    """事件未过期就返回其中的数据；没有事件或已过期时返回 None。"""
-    if event is None:                                       # 这一路还没收到过任何数据
-        return None
-    if time.monotonic() - event.received_monotonic > max_age:
-        return None                                         # 太久了，不能再用这个旧值
-    return event.data
-
 
 # 依次进行循迹、避障和差速计算，丢线时发送双轮 0 并结束
 def run(data_queue, commands):
     """依次进行循迹、避障和差速计算，丢线时发送双轮 0 并结束。"""
     last_motion = None
-    tracker_event, ultrasonic_event = None, None            # 两路各自保存最近一条事件
 
     while True:                                             # 条件一直为真，所以持续进行安全循迹
-        # 每轮只取一条事件，按来源更新对应那一路；两路互不等待，一路坏了另一路照常工作
-        sensor_data = data_queue.read(timeout=1.0)
-        if sensor_data is not None and sensor_data.source == "line_tracker":
-            tracker_event = sensor_data
-        elif sensor_data is not None and sensor_data.source == "ultrasonic":
-            ultrasonic_event = sensor_data
+        # 两路分别取最新事件；任何一路在 0.3 秒内没有新事件，本轮都先停车等待
+        tracker_event = data_queue.read(timeout=0.3, source="line_tracker", mode="latest")
+        ultrasonic_event = data_queue.read(timeout=0.3, source="ultrasonic", mode="latest")
 
-        # 两路各自检查新鲜度：超过 0.5 秒没更新，就当作这一路没收到
-        tracker_line_data = fresh_data(tracker_event)
-        ultrasonic_data = fresh_data(ultrasonic_event)
+        v, w, pattern_type, obstacle_state = 0, 0, "waiting", "waiting"
+        distance_text = "未收到"
+        if tracker_event is not None and ultrasonic_event is not None:
+            tracker_line_data = tracker_event.data
+            ultrasonic_data = ultrasonic_event.data
 
-        if tracker_line_data is None or ultrasonic_data is None:
-            v, w, pattern_type, obstacle_state = 0, 0, "waiting", "waiting"
-            distance_text = "未收到"
-        else:
-            # 第一步：调用 3.3 的函数，把五路状态换成 V、W 和图案分类
+            # 第一步：调用例程 15 的函数，把五路状态换成 V、W 和图案分类
             v, w, pattern_type = line_tracker_to_vw(tracker_line_data.is_detected, V, K)
-            # 第二步：使用 3.1 的规则，根据距离保持、减半或归零 V/W
+            # 第二步：使用例程 13 的规则，根据距离保持、减半或归零 V/W
             v, w, obstacle_state = ultrasonic_to_vw(ultrasonic_data, v, w)
             distance_text = "无回波"
             if ultrasonic_data.distance is not None:        # 有具体距离时显示数值和毫米单位
                 distance_text = f"{ultrasonic_data.distance} mm"
 
-        # 第三步：调用 2.4 的差速函数，把最终 V/W 换成左右轮转速并发送
+        # 第三步：调用例程 11 的差速函数，把最终 V/W 换成左右轮转速并发送
         left_rpm, right_rpm = drive(commands, v, w)
 
         current_motion = (pattern_type, obstacle_state, left_rpm, right_rpm)
@@ -76,9 +56,9 @@ def run(data_queue, commands):
 def main():
     """连接机器人，结合五路循迹和超声波避障控制双轮。"""
     try:
-        with pm.lite.connect(transport="usb", timeout=15.0) as robot:
+        with pm.lite.connect() as robot:
             with robot.control():
-                # 打开实时控制会话，同时收五路和超声波数据
+                # 打开实时控制会话
                 with robot.realtime.open(data_sources=("line_tracker", "ultrasonic"), command_targets={"motor_speeds": (PORT_LEFT, PORT_RIGHT)}) as session:
                     run(session.data, session.commands)
     except KeyboardInterrupt:
@@ -90,7 +70,6 @@ def main():
 if __name__ == "__main__":
     main()`,
   folds: [
-    { label: "def fresh_data(event, max_age=0.5):", from: 17, to: 23, defaultOpen: false },
-    { label: "def run(data_queue, commands):", from: 27, to: 70, defaultOpen: false },
+    { label: "def run(data_queue, commands):", from: 13, to: 50, defaultOpen: false },
   ],
 }

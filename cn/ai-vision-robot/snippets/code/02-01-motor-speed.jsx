@@ -5,7 +5,7 @@ export const motorSpeed = {
 
 import pymotion as pm
 
-# --- 本页可调整的参数 ---
+# --- 本例程可调整的参数 ---
 PORT_MOTOR = 4                             # 选择主动轮：3 接 M3 左轮，4 接 M4 右轮
 RPM = 30                                   # 目标转速，单位转/分；正数正转，负数反转
 
@@ -15,13 +15,12 @@ MAX_RPM = 60                               # 允许的最高转速，单位转/�
 
 def main():
     """给一个主动轮写速度命令，用 valid_for 和 sleep 配合观察"到期自动停机"。
-
     运行前请把小车架空：只有一个主动轮会转。
     """
     rpm = max(-MAX_RPM, min(MAX_RPM, RPM))                  # 把目标转速限制在正负 MAX_RPM 以内
 
     try:
-        with pm.lite.connect(transport="usb", timeout=15.0) as robot:
+        with pm.lite.connect() as robot:
             with robot.control():                           # 电机执行前需要获取控制权
                 # 打开实时控制会话，只声明本课要用的一个电机端口
                 with robot.realtime.open(command_targets={"motor_speeds": (PORT_MOTOR,)}) as session:
@@ -54,5 +53,6 @@ def main():
 if __name__ == "__main__":
     main()`,
   folds: [
+
   ],
 }

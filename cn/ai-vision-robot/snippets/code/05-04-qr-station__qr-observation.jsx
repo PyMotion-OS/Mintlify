@@ -2,13 +2,12 @@
 export const qrObservation = {
   title: "qr_observation.py",
   code: `from pathlib import Path
-import time
 
 import cv2
 import numpy as np
 
 
-# 沿用 5.3 完整的二维码工具，生成能力最初在 5.2 展示
+# 沿用例程29完整的二维码工具，生成能力最初在27展示
 QR_TEXT = "GREETING"                       # 这段文字会被写入二维码
 QR_SCALE = 32                              # 生成约900像素的大图，方便手机展示和摄像头识别
 OUTPUT_DIR = Path(__file__).parent / "cards"
@@ -60,24 +59,22 @@ def find_qr(image):
     }
 
 
-# 连续检查指定二维码，返回识别状态和最近一次识别时刻
-def check_qr_state(qr_data, target_text, last_detected_time, lost_seconds):
-    """连续检查指定二维码，返回识别状态和最近一次识别时刻。"""
+# 连续检查新图中的指定二维码，返回识别状态和连续未识别次数
+def check_qr_state(qr_data, target_text, missing_count, lost_frames):
+    """只对真正的新图调用；无新帧时不进入本函数。"""
     if target_text is None:
-        return "waiting", None                             # 没有指定目标时保持等待
+        return "waiting", None  # 没有指定目标时保持等待
 
-    current_time = time.monotonic()                         # 取得当前时刻，用于计算消失了多久
-    if qr_data is None:
-        return "waiting", current_time if last_detected_time is not None else None  # 断流不算离开
     if qr_data["text"] == target_text:
-        return "detected", current_time                    # 当前识别成功，保存这次识别时刻
-    if last_detected_time is None:
-        return "waiting", None                             # 目标从未出现，继续等待第一次识别
+        return "detected", 0  # 当前新图识别成功，连续未识别次数清零
 
-    missing_seconds = current_time - last_detected_time     # 当前时刻减去上次时刻，得到消失秒数
-    if missing_seconds < lost_seconds:
-        return "missing", last_detected_time               # 消失时间较短，暂时不判定中断
-    return "lost", last_detected_time                      # 达到规定时间，确认识别已经中断
+    if missing_count is None:
+        return "waiting", None  # 目标从未出现，继续等待第一次识别
+
+    missing_count = min(missing_count + 1, lost_frames)  # 每张新图最多增加一次未识别计数
+    if missing_count < lost_frames:
+        return "missing", missing_count  # 消失帧数较少，暂时不判定离开
+    return "lost", missing_count         # 达到规定帧数，确认二维码已经离开
 
 
 # 复制原图，再标出二维码边框、中心和二维偏差
@@ -98,9 +95,9 @@ def draw_qr_marks(image, qr_data):
     cv2.putText(marked_image, text, (30, 52), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 176, 255), 2)
     return marked_image`,
   folds: [
-    { label: "def create_qr(text):", from: 16, to: 26, defaultOpen: false },
-    { label: "def find_qr(image):", from: 30, to: 57, defaultOpen: false },
-    { label: "def check_qr_state(qr_data, target_text, last_detected_time, lost_seconds):", from: 61, to: 77, defaultOpen: false },
-    { label: "def draw_qr_marks(image, qr_data):", from: 81, to: 96, defaultOpen: false },
+    { label: "def create_qr(text):", from: 15, to: 25, defaultOpen: false },
+    { label: "def find_qr(image):", from: 29, to: 56, defaultOpen: false },
+    { label: "def check_qr_state(qr_data, target_text, missing_count, lost_frames):", from: 60, to: 74, defaultOpen: false },
+    { label: "def draw_qr_marks(image, qr_data):", from: 78, to: 93, defaultOpen: false },
   ],
 }

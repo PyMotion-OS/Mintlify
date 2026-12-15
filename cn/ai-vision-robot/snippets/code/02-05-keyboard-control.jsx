@@ -5,9 +5,9 @@ export const keyboardControl = {
 
 import pymotion as pm
 
-from differential_drive import PORT_LEFT, PORT_RIGHT, drive  # 引用 2.4 演示的差速能力
+from differential_drive import PORT_LEFT, PORT_RIGHT, drive  # 引用例程 11 演示的差速能力
 
-# --- 本页可调整的参数 ---
+# --- 本例程可调整的参数 ---
 V = 106                                    # 前后方向的线速度，单位毫米/秒
 W = 40                                     # 左右方向的角速度，单位度/秒
 
@@ -77,7 +77,7 @@ def run_window(commands):
 def main():
     """连接 → 拿控制权 → 开双轮通道 → 开窗口"""
     try:
-        with pm.lite.connect(transport="usb", timeout=15.0) as robot:
+        with pm.lite.connect() as robot:
 
             with robot.control():                           # 拿控制权，退出时自动停止
                 # 打开实时控制会话

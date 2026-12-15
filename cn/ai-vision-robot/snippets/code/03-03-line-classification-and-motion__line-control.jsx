@@ -14,6 +14,24 @@ PATTERN_NAMES = {
 }
 
 
+# 过滤丢线、多段和过宽图案；正常单线返回 None
+def find_invalid_pattern(detected_positions):
+    """找出不能用于循迹的图案，返回对应分类；正常单线返回 None。"""
+    detected_count = len(detected_positions)
+    if detected_count == 0:
+        return "lost"
+
+    first_position = detected_positions[0]                  # [0] 取得最左边的探测位置
+    last_position = detected_positions[-1]                  # [-1] 取得最右边的探测位置
+    continuous_count = last_position - first_position + 1   # 两端之间连续排列时应有的位置数量
+
+    if continuous_count != detected_count:                  # 数量不同表示中间存在未探测位置
+        return "multiple"
+    if detected_count > MAX_LINE_SENSORS:                   # 连续触发数量超过正常线宽
+        return "wide"
+    return None
+
+
 # 检查五路状态，找出探测位置，再返回图案分类和循迹线偏差
 def classify_pattern(sensor_states):
     """检查五路状态，找出探测位置，再返回图案分类和循迹线偏差。"""
@@ -27,23 +45,14 @@ def classify_pattern(sensor_states):
         if sensor_states[index]:                            # 取得相同编号的探头状态，True 时执行下一行
             detected_positions.append(SENSOR_POSITIONS[index])  # 把这个探头的位置加入列表
 
-    detected_count = len(detected_positions)                # len() 得到探测位置的数量
-    if detected_count == 0:
-        return "lost", None                                 # 返回没有探测到线，偏差为空
-
-    # 第三步：先判断是否为多段图案，再判断连续图案是否过宽
-    first_position = detected_positions[0]                  # [0] 取得最左边的探测位置
-    last_position = detected_positions[-1]                  # [-1] 取得最右边的探测位置
-    continuous_count = last_position - first_position + 1   # 两端之间连续排列时应有的位置数量
-
-    if continuous_count != detected_count:                  # 数量不同表示中间存在未探测位置
-        return "multiple", None
-    if detected_count > MAX_LINE_SENSORS:                   # 连续触发数量超过正常线宽
-        return "wide", None
+    # 第三步：过滤丢线、多段和过宽图案，只有正常单线才计算偏差
+    invalid_type = find_invalid_pattern(detected_positions)
+    if invalid_type is not None:
+        return invalid_type, None
 
     # 第四步：用平均值求线的中心位置（质心法），单位是一个探头间距
     # 偏差为负表示线在左边，0 表示居中，正数表示线在右边；下一步用它计算 W
-    line_offset = sum(detected_positions) / detected_count  # sum() 求和，再除以数量得到中心位置
+    line_offset = sum(detected_positions) / len(detected_positions)
     return "line", line_offset                              # 返回单段连续线和中心偏差
 
 
@@ -59,7 +68,8 @@ def line_tracker_to_vw(sensor_states, v, k):
     w = k * (0 - line_offset)                               # 0 减偏差改变方向：负偏差得到正 W 左转
     return v, w, pattern_type                               # 返回基础 V、计算后的 W 和图案分类`,
   folds: [
-    { label: "def classify_pattern(sensor_states):", from: 15, to: 44, defaultOpen: false },
-    { label: "def line_tracker_to_vw(sensor_states, v, k):", from: 48, to: 57, defaultOpen: false },
+    { label: "def find_invalid_pattern(detected_positions):", from: 15, to: 29, defaultOpen: false },
+    { label: "def classify_pattern(sensor_states):", from: 33, to: 53, defaultOpen: false },
+    { label: "def line_tracker_to_vw(sensor_states, v, k):", from: 57, to: 66, defaultOpen: false },
   ],
 }

@@ -6,7 +6,7 @@ import time
 
 import pymotion as pm
 
-# --- 本页可调整的参数 ---
+# --- 本例程可调整的参数 ---
 RUN_SECONDS = 20.0                         # 最长运行时间，单位秒
 
 # --- 共用配置（一般不用动）---
@@ -29,9 +29,9 @@ def listen_keyboard(is_running):
 
 
 def main():
-    """连接机器人，运行双轮，等待时间到期 或 输入stop 或 Ctrl+C 或 连接断开 双轮会自动停止。"""
+    """连接机器人并运行双轮；超时、输入 stop、Ctrl+C 或通信中断时，双轮都会自动停止。"""
     try:
-        with pm.lite.connect(transport="usb", timeout=15.0) as robot:
+        with pm.lite.connect() as robot:
             with robot.control():
                 # 实时会话的 with 结束时，会停止本会话控制的双轮
                 with robot.realtime.open(command_targets={"motor_speeds": (PORT_LEFT, PORT_RIGHT)}) as session:
@@ -50,7 +50,7 @@ def main():
                     end_time = time.monotonic() + RUN_SECONDS
                     # is_running[0] 会被监听线程改为 False，使循环提前结束；时间到期也会结束循环
                     while is_running[0] and time.monotonic() < end_time:
-                        # 每条速度指令在设备端保持 0.35 秒；连接断开后无法刷新，双轮会自动停止
+                        # 每条速度指令在设备端保持 0.35 秒；通信中断后无法刷新，双轮会自动停止
                         session.commands.motor_speeds.write({PORT_LEFT: 30, PORT_RIGHT: 30}, valid_for=0.35)
                         time.sleep(0.1)
 

@@ -1,39 +1,27 @@
 // 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const realtimeDataQueue = {
   title: "realtime_data_queue.py",
-  code: `import time
-from pprint import pprint                  # 让字典按结构换行显示
+  code: `from pprint import pprint                  # 让字典按结构换行显示
 
 import pymotion as pm
 
 
-
 def main():
-    """接收两种传感数据，发送一次双轮速度并打印数据结构。"""
-    ultrasonic_data = None                                  # 定义超声波数据
-    tracker_line_data = None                                # 定义五路循迹数据
+    """分别读取两种传感器的最新事件，并打印事件结构。"""
+    with pm.lite.connect() as robot:
+        # 打开实时数据会话；队列仍在后台接收数据，read() 按来源取事件
+        with robot.realtime.open(
+            data_sources=("ultrasonic", "line_tracker")     # 同时接收超声波和五路循迹数据
+        ) as session:
+            # source 只取指定来源；latest 跳过该来源积压的旧事件，其他来源不受影响
+            ultrasonic_data = session.data.read(timeout=1.0, source="ultrasonic", mode="latest")
+            tracker_line_data = session.data.read(timeout=1.0, source="line_tracker", mode="latest")
 
-    with pm.lite.connect(transport="usb", timeout=15.0) as robot:
-        with robot.control():
-            # 打开实时控制会话；read() 取出并移除一条数据，队列为空时等待新数据
-            with robot.realtime.open(
-                data_sources=("ultrasonic", "line_tracker") # 同时接收超声波和五路循迹数据
-            ) as session:
+            # 两路分别等待自己的数据；任何一路 1 秒内没有匹配事件都会返回 None
+            if ultrasonic_data is None or tracker_line_data is None:
+                raise TimeoutError("没有收齐超声波和五路循迹数据")
 
-                # while 在条件为真时会重复：当超声波数据为空或者五路数据为空时，继续进入循环
-                while ultrasonic_data is None or tracker_line_data is None:
-                    # 主动取出持续进入队列的下一条数据；队列为空时最多等待 1 秒
-                    sensor_data = session.data.read(timeout=1.0)
-                    if sensor_data is None:                 # 上一行读取的数据为空则返回报错
-                        raise TimeoutError("没有收齐超声波和五路循迹数据")
-
-                    # 根据数据来源，保存对应的最新数据
-                    if sensor_data.source == "ultrasonic":
-                        ultrasonic_data = sensor_data
-                    elif sensor_data.source == "line_tracker":
-                        tracker_line_data = sensor_data               
-
-    print("data_queue.read() 返回的超声波结构:")
+    print("session.data.read() 返回的超声波结构:")
     pprint(
         {
             "source": ultrasonic_data.source,
@@ -51,7 +39,7 @@ def main():
         sort_dicts=False,                                   # 按上面的字段顺序显示
     )
 
-    print("data_queue.read() 返回的五路循迹结构:")
+    print("session.data.read() 返回的五路循迹结构:")
     pprint(
         {
             "source": tracker_line_data.source,
@@ -73,5 +61,6 @@ def main():
 if __name__ == "__main__":
     main()`,
   folds: [
+
   ],
 }
