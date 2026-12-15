@@ -6,10 +6,10 @@ export const morphologyAndContours = {
 import cv2
 import numpy as np
 
-from target_mask import make_target_mask    # 吸收 4.4/4.3，按选择返回灰度或 HSV 黑白掩膜
+from target_mask import make_target_mask    # 吸收例程 20/19，按选择返回灰度或 HSV 黑白掩膜
 
 
-# --- 本页可调整的参数 ---
+# --- 本例程可调整的参数 ---
 TARGET_TYPE = "blue"                       # 可选 gray、blue、green 或 yellow
 
 # 形态学核是在掩膜上逐块移动的小方格；边长越大，每次参与运算的周围像素越多，清理效果越强
@@ -32,6 +32,7 @@ def load_image():
 def show_image(title, image, x, y, scale):
     """缩放图片副本，再在屏幕指定位置显示。"""
     display_image = cv2.resize(image, None, fx=scale, fy=scale)
+    cv2.namedWindow(title)                                # 先创建窗口，才能指定它弹出的位置
     cv2.imshow(title, display_image)
     cv2.moveWindow(title, x, y)
 
@@ -65,10 +66,10 @@ def main():
     print(f"全部轮廓: {len(contours)}")
     print(f"有效轮廓: {len(valid_contours)}")
 
-    show_image("1 - Target Mask", target_mask, 20, 20, 0.45)
-    show_image("2 - After Opening", opened_mask, 620, 20, 0.45)
-    show_image("3 - After Closing", closed_mask, 20, 380, 0.45)
-    show_image("4 - Valid Contours", contour_image, 620, 380, 0.45)
+    show_image("1 - Target Mask", target_mask, 10, 40, 0.28)
+    show_image("2 - After Opening", opened_mask, 400, 40, 0.28)
+    show_image("3 - After Closing", closed_mask, 10, 280, 0.28)
+    show_image("4 - Valid Contours", contour_image, 400, 280, 0.28)
     cv2.waitKey(0)
     cv2.destroyAllWindows()
 
@@ -77,6 +78,6 @@ if __name__ == "__main__":
     main()`,
   folds: [
     { label: "def load_image():", from: 22, to: 25, defaultOpen: false },
-    { label: "def show_image(title, image, x, y, scale):", from: 29, to: 33, defaultOpen: false },
+    { label: "def show_image(title, image, x, y, scale):", from: 29, to: 34, defaultOpen: false },
   ],
 }

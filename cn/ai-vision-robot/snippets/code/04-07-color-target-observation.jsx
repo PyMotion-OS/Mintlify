@@ -6,10 +6,10 @@ export const colorTargetObservation = {
 import cv2
 import numpy as np
 
-from target_contours import find_target_contours  # 吸收 4.6，返回清理后掩膜、有效轮廓和 ROI
+from target_contours import find_target_contours  # 吸收例程 22，返回清理后掩膜、有效轮廓和 ROI
 
 
-# --- 本页可调整的参数 ---
+# --- 本例程可调整的参数 ---
 TARGET_TYPE = "blue"                       # 可选 gray、blue、green 或 yellow
 CENTER_X = 0.50                            # 目标对齐位置在画面宽度 50%
 CENTER_Y = 0.50                            # 目标对齐位置在画面高度 50%
@@ -40,7 +40,7 @@ def center_to_error(center, image_shape):
 # 选择灰度或 HSV 目标，返回状态、中心、面积和二维偏差
 def find_target(image, target_type="blue"):
     """选择灰度或 HSV 目标，返回状态、中心、面积和二维偏差。"""
-    # 第一步：引用 4.6，得到清理后的黑白掩膜、有效轮廓和 ROI
+    # 第一步：引用例程 22，得到清理后的黑白掩膜、有效轮廓和 ROI
     target_mask, valid_contours, roi = find_target_contours(image, target_type)
     left, top, right, bottom = roi
 
@@ -102,11 +102,15 @@ def draw_target_marks(image, target_data):
     return marked_image
 
 
-# 缩放图片副本，再在屏幕指定位置显示
-def show_image(title, image, x, y, scale):
-    """缩放图片副本，再在屏幕指定位置显示。"""
-    cv2.imshow(title, cv2.resize(image, None, fx=scale, fy=scale))
-    cv2.moveWindow(title, x, y)
+# 显示图片，等待任意按键后关闭窗口
+def show_image(image, window_name, scale):
+    """scale 是宽高缩放比例，0.4 表示 40%；显示后等待任意按键。"""
+    display_image = cv2.resize(image, None, fx=scale, fy=scale)
+    cv2.namedWindow(window_name)
+    cv2.moveWindow(window_name, 20, 55)
+    cv2.imshow(window_name, display_image)
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
 
 
 def main():
@@ -120,9 +124,7 @@ def main():
     print(f"目标面积: {target_data['area']}")
     print(f"横向偏差: {target_data['error_x']}")
     print(f"纵向偏差: {target_data['error_y']}")
-    show_image("Target Observation", marked_image, 20, 20, 0.45)
-    cv2.waitKey(0)
-    cv2.destroyAllWindows()
+    show_image(marked_image, "Target Observation", 0.4)
 
 
 if __name__ == "__main__":
@@ -132,6 +134,6 @@ if __name__ == "__main__":
     { label: "def center_to_error(center, image_shape):", from: 27, to: 34, defaultOpen: false },
     { label: "def find_target(image, target_type=\"blue\"):", from: 38, to: 77, defaultOpen: false },
     { label: "def draw_target_marks(image, target_data):", from: 81, to: 99, defaultOpen: false },
-    { label: "def show_image(title, image, x, y, scale):", from: 103, to: 106, defaultOpen: false },
+    { label: "def show_image(image, window_name, scale):", from: 103, to: 110, defaultOpen: false },
   ],
 }

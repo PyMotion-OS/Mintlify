@@ -15,13 +15,14 @@ MIN_SHARPNESS = 100.0
 COMMON_DIR = Path(__file__).parents[1] / "common"
 DETECTION_MODEL = COMMON_DIR / "face_detection_yunet_2023mar.onnx"
 DATA_DIR = Path(__file__).with_name("data")
+# 两张示例图为同一人，可替换为本人或已授权肖像
 REFERENCE_PATH = DATA_DIR / "face_sample.png"
 QUERY_PATH = DATA_DIR / "face_sample_2.png"
 
 
-# 读取本页的两张图片，返回登记图片和查询图片
+# 读取本例程的两张图片，返回登记图片和查询图片
 def load_image():
-    """读取本页的两张图片，返回登记图片和查询图片。"""
+    """读取本例程的两张图片，返回登记图片和查询图片。"""
     reference_bytes = np.fromfile(REFERENCE_PATH, dtype=np.uint8)
     reference_image = cv2.imdecode(reference_bytes, cv2.IMREAD_COLOR)
     query_bytes = np.fromfile(QUERY_PATH, dtype=np.uint8)
@@ -69,9 +70,9 @@ def check_face_quality(image, face):
     return True, "人脸质量合格"
 
 
-# 吸收 6.4/6.4 的检测与质量判断，返回 SFace 需要的一行 YuNet 原始数据
+# 吸收例程 34、34 的检测与质量判断，返回 SFace 需要的一行 YuNet 原始数据
 def get_quality_face(detector, image):
-    """吸收 6.4/6.4 的检测与质量判断，返回 SFace 需要的一行 YuNet 原始数据。"""
+    """吸收例程 34、34 的检测与质量判断，返回 SFace 需要的一行 YuNet 原始数据。"""
     image_height, image_width = image.shape[0], image.shape[1]
     detector.setInputSize((image_width, image_height))
     detection_result = detector.detect(image)
@@ -87,9 +88,9 @@ def get_quality_face(detector, image):
         raise ValueError(reason)
     return raw_face`,
   folds: [
-    { label: "def load_image():", from: 20, to: 26, defaultOpen: false },
-    { label: "def create_face_detector():", from: 30, to: 33, defaultOpen: false },
-    { label: "def check_face_quality(image, face):", from: 37, to: 66, defaultOpen: false },
-    { label: "def get_quality_face(detector, image):", from: 70, to: 85, defaultOpen: false },
+    { label: "def load_image():", from: 21, to: 27, defaultOpen: false },
+    { label: "def create_face_detector():", from: 31, to: 34, defaultOpen: false },
+    { label: "def check_face_quality(image, face):", from: 38, to: 67, defaultOpen: false },
+    { label: "def get_quality_face(detector, image):", from: 71, to: 86, defaultOpen: false },
   ],
 }

@@ -81,7 +81,7 @@ def get_quality_face(detector, image):
 def create_face_recognizer():
     """读取本地 SFace 文件，并返回 OpenCV 人脸特征模型。"""
     model_bytes = np.fromfile(RECOGNITION_MODEL, dtype=np.uint8)
-    # FaceRecognizerSF 是 OpenCV 自带的 SFace 使用入口；本页调用成熟模型，不展开网络结构
+    # FaceRecognizerSF 是 OpenCV 自带的 SFace 使用入口；本例程调用成熟模型，不展开网络结构
     return cv2.FaceRecognizerSF.create(
         "onnx",                                             # 告诉 OpenCV 传入的是 ONNX 模型内容
         model_bytes,                                        # 从本地文件读取的 SFace 模型内容
@@ -92,7 +92,7 @@ def create_face_recognizer():
 # 提取合格人脸的 128 个特征；没有合格人脸时返回 None
 def get_face_feature(detector, recognizer, image):
     """提取合格人脸的 128 个特征；没有合格人脸时返回 None。"""
-    raw_face = get_quality_face(detector, image)            # 吸收 6.5，返回 SFace 需要的 YuNet 原始数据
+    raw_face = get_quality_face(detector, image)            # 吸收例程 35，返回 SFace 需要的 YuNet 原始数据
     if raw_face is None:
         return None                                         # 36 起实时识别用返回值跳过普通无效画面
     aligned_face = recognizer.alignCrop(image, raw_face)    # alignCrop() 根据五个关键点摆正并裁剪人脸
@@ -115,8 +115,8 @@ def draw_faces(image, person_name, score):
     text = person_name
     if score is not None:
         text += f"  score={score:.3f}"                       # 没有合格人脸时 score 为 None，只显示人脸状态
-    cv2.rectangle(marked_image, (10, 65), (650, 120), (32, 32, 32), -1)
-    cv2.putText(marked_image, text, (20, 105), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 176, 255), 2)
+    cv2.rectangle(marked_image, (10, 65), (650, 140), (32, 32, 32), -1)
+    cv2.putText(marked_image, text, (20, 120), cv2.FONT_HERSHEY_SIMPLEX, 1.1, (0, 176, 255), 3)
     return marked_image
 
 

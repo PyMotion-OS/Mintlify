@@ -10,7 +10,7 @@ ROI_LEFT, ROI_RIGHT = 0.15, 0.85           # 只在画面中间 70% 的宽度内
 ROI_TOP, ROI_BOTTOM = 0.15, 0.85           # 只在画面中间 70% 的高度内寻找目标
 GRAY_LIMIT = 130                           # gray 选中灰度不高于 130 的暗色区域
 KERNEL_SIZE = 3                            # 形态学核边长，单位像素
-MIN_AREA = 1500                            # 小于 1500 平方像素的轮廓作为干扰忽略
+MIN_AREA = 180                            # 小于 180 平方像素的轮廓作为干扰忽略
 
 # HSV 依次保存颜色、浓淡和明暗，每种颜色分别给出下限和上限
 COLOR_RANGES = {
@@ -20,18 +20,18 @@ COLOR_RANGES = {
 }
 
 
-# 吸收 4.4：裁剪 ROI，转成灰度图，再返回按亮暗筛选的黑白掩膜
+# 吸收例程 20：裁剪 ROI，转成灰度图，再返回按亮暗筛选的黑白掩膜
 def make_gray_mask(image, left, top, right, bottom):
-    """吸收 4.4：裁剪 ROI，转成灰度图，再返回按亮暗筛选的黑白掩膜。"""
+    """吸收例程 20：裁剪 ROI，转成灰度图，再返回按亮暗筛选的黑白掩膜。"""
     roi_image = image[top:bottom, left:right]                # 按 [上:下, 左:右] 裁剪 ROI
     gray_image = cv2.cvtColor(roi_image, cv2.COLOR_BGR2GRAY) # 把 BGR 颜色值合成一个亮度值
     _, gray_mask = cv2.threshold(gray_image, GRAY_LIMIT, 255, cv2.THRESH_BINARY_INV)
     return gray_mask
 
 
-# 吸收 4.5：裁剪 ROI，转成 HSV 图片，再返回按颜色筛选的黑白掩膜
+# 吸收例程 21：裁剪 ROI，转成 HSV 图片，再返回按颜色筛选的黑白掩膜
 def make_color_mask(image, left, top, right, bottom, target_color):
-    """吸收 4.5：裁剪 ROI，转成 HSV 图片，再返回按颜色筛选的黑白掩膜。"""
+    """吸收例程 21：裁剪 ROI，转成 HSV 图片，再返回按颜色筛选的黑白掩膜。"""
     roi_image = image[top:bottom, left:right]                # 按 [上:下, 左:右] 裁剪 ROI
     hsv_image = cv2.cvtColor(roi_image, cv2.COLOR_BGR2HSV)   # 把 BGR 转成颜色、浓淡和明暗分开的 HSV
     color_low, color_high = COLOR_RANGES[target_color]      # 根据名称取出这种颜色的 HSV 上下限

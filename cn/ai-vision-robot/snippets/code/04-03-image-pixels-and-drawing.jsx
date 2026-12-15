@@ -7,7 +7,7 @@ import cv2                                 # 继续使用 OpenCV 解码和绘制
 import numpy as np                         # 使用 NumPy 读取图片字节和定位像素
 
 
-# --- 本页可调整的参数 ---
+# --- 本例程可调整的参数 ---
 POINT_X, POINT_Y = 960, 900                # 选中像素的坐标 (x, y)，x 位于水平中心，y 位于画面下方
 
 # --- 共用配置（一般不用动）---
@@ -20,6 +20,17 @@ def load_image(path):
     """读取图片文件，再转换成 OpenCV 可以处理的 BGR 图片。"""
     image_bytes = np.fromfile(path, dtype=np.uint8)         # 把图片文件读成一组原始字节
     return cv2.imdecode(image_bytes, cv2.IMREAD_COLOR)      # 把原始字节解码成 BGR 图片
+
+
+# 显示图片，等待任意按键后关闭窗口
+def show_image(image, window_name, scale):
+    """scale 是宽高缩放比例，0.4 表示 40%；显示后等待任意按键。"""
+    display_image = cv2.resize(image, None, fx=scale, fy=scale)
+    cv2.namedWindow(window_name)
+    cv2.moveWindow(window_name, 20, 55)
+    cv2.imshow(window_name, display_image)
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
 
 
 def main():
@@ -60,14 +71,13 @@ def main():
     cv2.putText(image, "+Y", (20, 430), cv2.FONT_HERSHEY_SIMPLEX, 0.9, (0, 255, 255), 2)
 
     # 第五步：显示绘制结果，等待任意按键后关闭窗口
-    cv2.imshow("Image Pixels and Drawing - Press Any Key", image)
-    cv2.waitKey(0)
-    cv2.destroyAllWindows()
+    show_image(image, "Image Pixels and Drawing - Press Any Key", 0.4)
 
 
 if __name__ == "__main__":
     main()`,
   folds: [
     { label: "def load_image(path):", from: 16, to: 19, defaultOpen: false },
+    { label: "def show_image(image, window_name, scale):", from: 23, to: 30, defaultOpen: false },
   ],
 }

@@ -10,7 +10,7 @@ import cv2
 import numpy as np
 
 
-# --- 本页可调整的参数 ---
+# --- 本例程可调整的参数 ---
 # 置信度是模型对当前结果的评分，不是物体类别一定正确的概率
 CONFIDENCE = 0.25                          # 只保留置信度达到 0.25 的检测结果
 
@@ -86,14 +86,25 @@ def draw_detections(image, detections, detection_time):
         x1, y1, x2, y2 = round(x1), round(y1), round(x2), round(y2)
         cv2.rectangle(marked_image, (x1, y1), (x2, y2), (0, 140, 255), 3)
         text = f"{detection['label']} {detection['confidence']:.2f}"
-        cv2.putText(marked_image, text, (x1, max(25, y1 - 8)), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 140, 255), 2)
-    cv2.putText(marked_image, f"objects={len(detections)}  time={detection_time:.0f} ms", (20, 35), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 176, 255), 2)
+        cv2.putText(marked_image, text, (x1, max(34, y1 - 10)), cv2.FONT_HERSHEY_SIMPLEX, 1.0, (0, 140, 255), 3)
+    cv2.putText(marked_image, f"objects={len(detections)}  time={detection_time:.0f} ms", (20, 40), cv2.FONT_HERSHEY_SIMPLEX, 1.1, (0, 176, 255), 3)
     return marked_image
+
+
+# 按比例缩放并显示静态图片，按键后关闭窗口
+def show_image(image, window_name, scale):
+    """scale 是宽高缩放比例；显示后等待任意按键。"""
+    display_image = cv2.resize(image, None, fx=scale, fy=scale)
+    cv2.namedWindow(window_name)
+    cv2.moveWindow(window_name, 20, 55)
+    cv2.imshow(window_name, display_image)
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
 
 
 def main():
     """使用固定图片认识本地 YOLO 模型、检测字段和绘图流程。"""
-    image = load_image()                                    # 复用 4.6 的固定图片读取函数
+    image = load_image()                                    # 复用例程 22 的固定图片读取函数
     labels, model = load_yolo_resources()                   # 得到中英文标签表和可调用的模型对象
     detections, detection_time = detect_objects(model, image, CONFIDENCE, image_size=640)
 
@@ -114,9 +125,7 @@ def main():
         )
         detection_number += 1                               # 下一条检测结果使用下一个编号
 
-    cv2.imshow("YOLO image detection - press any key", draw_detections(image, detections, detection_time))
-    cv2.waitKey(0)
-    cv2.destroyAllWindows()
+    show_image(draw_detections(image, detections, detection_time), "YOLO image detection - press any key", 0.44)
 
 
 if __name__ == "__main__":
@@ -126,5 +135,6 @@ if __name__ == "__main__":
     { label: "def load_yolo_resources():", from: 27, to: 40, defaultOpen: false },
     { label: "def detect_objects(model, image, confidence, image_size=320):", from: 44, to: 74, defaultOpen: false },
     { label: "def draw_detections(image, detections, detection_time):", from: 78, to: 88, defaultOpen: false },
+    { label: "def show_image(image, window_name, scale):", from: 92, to: 99, defaultOpen: false },
   ],
 }

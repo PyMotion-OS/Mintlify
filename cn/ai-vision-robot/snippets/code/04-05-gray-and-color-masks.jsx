@@ -7,8 +7,8 @@ import cv2
 import numpy as np
 
 
-# --- 本页可调整的参数 ---
-ROI_LEFT, ROI_RIGHT = 0.15, 0.85            # 与 4.4 使用相同 ROI
+# --- 本例程可调整的参数 ---
+ROI_LEFT, ROI_RIGHT = 0.15, 0.85            # 与例程 20 使用相同 ROI
 ROI_TOP, ROI_BOTTOM = 0.15, 0.85            # 上下各忽略原图高度的 15%
 BLUE_LOW = (95, 80, 60)                    # 蓝色 HSV 范围下限
 BLUE_HIGH = (135, 255, 255)                # 蓝色 HSV 范围上限
@@ -52,6 +52,7 @@ def make_color_mask(image, left, top, right, bottom, color_low, color_high):
 def show_image(title, image, x, y, scale):
     """缩放图片副本，再在屏幕指定位置显示。"""
     display_image = cv2.resize(image, None, fx=scale, fy=scale)
+    cv2.namedWindow(title)                                # 先创建窗口，才能指定它弹出的位置
     cv2.imshow(title, display_image)
     cv2.moveWindow(title, x, y)
 
@@ -72,11 +73,11 @@ def main():
     contour_image = cv2.cvtColor(color_mask, cv2.COLOR_GRAY2BGR)  # 转成 BGR 三通道后才能画橘色轮廓
     cv2.drawContours(contour_image, contours, -1, (0, 140, 255), 4)
 
-    show_image("1 - Original Image with ROI", marked_image, 20, 20, 0.45)
-    show_image("2 - Cropped ROI", roi_image, 920, 20, 0.40)
-    show_image("3 - Selected Blue Area", selected_image, 920, 320, 0.40)
-    show_image("4 - Blue Mask", color_mask, 920, 620, 0.40)
-    show_image("5 - Blue Mask Contours", contour_image, 20, 620, 0.40)
+    show_image("1 - Original Image with ROI", marked_image, 20, 55, 0.30)
+    show_image("2 - Cropped ROI", roi_image, 410, 55, 0.30)
+    show_image("3 - Selected Blue Area", selected_image, 20, 320, 0.25)
+    show_image("4 - Blue Mask", color_mask, 280, 320, 0.25)
+    show_image("5 - Blue Mask Contours", contour_image, 540, 320, 0.25)
     cv2.waitKey(0)
     cv2.destroyAllWindows()
 
@@ -87,6 +88,6 @@ if __name__ == "__main__":
     { label: "def load_image(path):", from: 19, to: 22, defaultOpen: false },
     { label: "def draw_roi(image, left, top, right, bottom):", from: 26, to: 30, defaultOpen: false },
     { label: "def make_color_mask(image, left, top, right, bottom, color_low, color_high):", from: 34, to: 45, defaultOpen: false },
-    { label: "def show_image(title, image, x, y, scale):", from: 49, to: 53, defaultOpen: false },
+    { label: "def show_image(title, image, x, y, scale):", from: 49, to: 54, defaultOpen: false },
   ],
 }

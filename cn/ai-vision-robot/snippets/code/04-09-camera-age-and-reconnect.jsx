@@ -5,12 +5,11 @@ export const cameraAgeAndReconnect = {
 
 import cv2
 
-from camera import Camera, log_message     # 提取 4.8 的摄像头类和日志；latest() 吸收图片有效性判断
-from target_observation import draw_target_marks, find_target  # 引用 4.8 的目标观测和结果标记
+from camera import Camera, log_message     # 提取例程 24 的摄像头类和日志；latest() 返回可处理的新图片
+from target_observation import draw_target_marks, find_target  # 引用例程 24 的目标观测和结果标记
 
 
-# --- 本页可调整的参数 ---
-MAX_AGE = 0.5                              # 图片收到超过 0.5 秒就不再用于当前处理
+# --- 本例程可调整的参数 ---
 RECONNECT_SECONDS = 1.0                    # 断流后等待 1 秒再建立下一次连接
 
 
@@ -63,7 +62,7 @@ def main():
             if cv2.waitKey(20) == 27:
                 break                                       # 结束外层重连循环，随后执行 finally 关闭窗口
 
-            # 本页在主线程连接，最多等待 3 秒，期间窗口消息会暂停处理
+            # 本例程在主线程连接，最多等待 3 秒，期间窗口消息会暂停处理
             if not connect(camera):                         # 调用上面的普通函数，False 表示本次连接失败
                 set_disconnected(camera)                    # 调用上面的普通函数，记录断开并清空旧图片
                 time.sleep(RECONNECT_SECONDS)               # 等待 1 秒，避免连接失败时快速反复重试
@@ -75,12 +74,13 @@ def main():
                     if cv2.waitKey(20) == 27:
                         return                              # 结束 main()；先退出 with，再执行 finally 关闭窗口
 
-                    image = camera.latest(MAX_AGE)          # 取得有效图片；无图片或收到后超过 0.5 秒返回 None
+                    image = camera.latest()                 # 无图、过期或同一帧重复时返回 None
                     if image is None:
-                        continue                            # 跳过本次识别，重新等待后台更新图片
+                        continue                            # 没有可处理的新图片，回到循环开头
 
                     target_data = find_target(image)        # 引用 target_observation.py，得到蓝色目标中心和二维偏差
-                    cv2.imshow("Camera age and reconnect - Esc to close", draw_target_marks(image, target_data))
+                    marked_image = draw_target_marks(image, target_data)
+                    camera.show_image(marked_image, "Camera age and reconnect - Esc to close", 0.4)
 
             set_disconnected(camera)                        # with 已停止线程、释放旧连接，再清空图片信息
             time.sleep(RECONNECT_SECONDS)                   # 等待后回到外层循环，再次调用 connect(camera)
@@ -95,7 +95,7 @@ def main():
 if __name__ == "__main__":
     main()`,
   folds: [
-    { label: "def connect(camera):", from: 15, to: 36, defaultOpen: false },
-    { label: "def set_disconnected(camera):", from: 40, to: 50, defaultOpen: false },
+    { label: "def connect(camera):", from: 14, to: 35, defaultOpen: false },
+    { label: "def set_disconnected(camera):", from: 39, to: 49, defaultOpen: false },
   ],
 }

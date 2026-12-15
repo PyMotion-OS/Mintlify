@@ -7,11 +7,11 @@ import time                                # 使用单调时间计算图片收�
 
 import cv2
 
-from target_observation import draw_target_marks, find_target  # 吸收 4.7 的目标观测和结果标记函数
+from target_observation import draw_target_marks, find_target  # 吸收例程 23 的目标观测和结果标记函数
 
 
-# --- 本页可调整的参数 ---
-CAMERA_URL = "rtsp://192.168.43.226:554/11" # 填写 RTSP 摄像头地址
+# --- 本例程可调整的参数 ---
+CAMERA_URL = "rtsp://192.168.1.49:554/21"   # 填写 RTSP 摄像头地址
 MAX_AGE = 0.5                              # 图片收到后超过 0.5 秒就不再用于识别，单位秒
 
 
@@ -23,7 +23,7 @@ def log_message(level, source, message):
 
 
 class Camera:
-    """在 4.2 的基础上，使用后台线程持续更新最新图片。"""
+    """在例程 18 的基础上，使用后台线程持续更新最新图片。"""
 
     def __init__(self, camera_url):
         """保存摄像头地址，并准备最新图片、编号、接收时间和线程状态。"""
@@ -71,6 +71,13 @@ class Camera:
         """返回后台线程最近一次取得的图片、编号和接收时间。"""
         return self.frame_data.copy()                       # 复制字典；其中的图片仍是同一张图片，没有复制像素
 
+    def show_image(self, image, window_name, scale):
+        """按 scale 缩放显示副本；按键等待和关闭窗口仍由 main 控制。"""
+        display_image = cv2.resize(image, None, fx=scale, fy=scale)
+        cv2.namedWindow(window_name)
+        cv2.moveWindow(window_name, 20, 55)
+        cv2.imshow(window_name, display_image)
+
     def __exit__(self, exc_type, exc_value, traceback):
         """离开 with 时停止并等待后台线程，再释放摄像头。"""
         self.is_running = False                             # 把 update_image() 的 while 条件改为 False
@@ -102,7 +109,9 @@ def main():
 
                 last_frame_number = frame_data["frame_number"]  # 保存本次编号，下一轮用它判断图片是否更新
                 target_data = find_target(frame_data["image"])  # 引用观测函数，返回蓝色目标的中心和二维偏差
-                cv2.imshow("Live color target - Esc to close", draw_target_marks(frame_data["image"], target_data))  # 引用标记函数绘制当前观测结果
+                marked_image = draw_target_marks(frame_data["image"], target_data)  # 绘制当前观测结果
+
+                camera.show_image(marked_image, "Live color target - Esc to close", 0.4)
     except ValueError as exc:                               # 如果 Camera.__enter__() 抛出的连接错误，在这里捕获
         log_message("ERROR", "camera", str(exc))
     except KeyboardInterrupt:
@@ -119,6 +128,7 @@ if __name__ == "__main__":
     { label: "    def __enter__(self):", from: 37, to: 49, defaultOpen: false },
     { label: "    def update_image(self):", from: 51, to: 65, defaultOpen: false },
     { label: "    def latest_data(self):", from: 67, to: 69, defaultOpen: false },
-    { label: "    def __exit__(self, exc_type, exc_value, traceback):", from: 71, to: 75, defaultOpen: false },
+    { label: "    def show_image(self, image, window_name, scale):", from: 71, to: 76, defaultOpen: false },
+    { label: "    def __exit__(self, exc_type, exc_value, traceback):", from: 78, to: 82, defaultOpen: false },
   ],
 }

@@ -7,7 +7,7 @@ import cv2
 import numpy as np
 
 
-# --- 本页可调整的参数 ---
+# --- 本例程可调整的参数 ---
 ROI_LEFT, ROI_RIGHT = 0.15, 0.85            # ROI 使用原图中间 70% 的宽度
 ROI_TOP, ROI_BOTTOM = 0.15, 0.85            # ROI 使用原图中间 70% 的高度
 GRAY_LIMIT = 130                            # 灰度不高于 130 的像素在掩膜中变成白色
@@ -74,12 +74,13 @@ def main():
     # drawContours() 把 contours 画到 contour_image；-1 表示全部轮廓，后两个参数是 BGR 颜色和线宽
     cv2.drawContours(contour_image, contours, -1, (0, 140, 255), 4) # 给所有的轮廓画上颜色
 
+    # 800×600 屏幕布局：第一行显示原图和裁剪图，第二行并排显示后续三张图
     # 自制函数show_image() 的参数依次是窗口标题、图片、窗口坐标 x/y 和显示比例
-    show_image("1 - Original Image with ROI", marked_image, 20, 20, 0.45)
-    show_image("2 - Cropped ROI", roi_image, 920, 20, 0.40)
-    show_image("3 - ROI Gray Image", gray_image, 920, 320, 0.40)
-    show_image("4 - ROI Gray Mask", gray_mask, 920, 620, 0.40)
-    show_image("5 - Gray Mask Contours", contour_image, 20, 620, 0.40)
+    show_image("1 - Original Image with ROI", marked_image, 20, 55, 0.30)
+    show_image("2 - Cropped ROI", roi_image, 410, 55, 0.30)
+    show_image("3 - ROI Gray Image", gray_image, 20, 320, 0.25)
+    show_image("4 - ROI Gray Mask", gray_mask, 280, 320, 0.25)
+    show_image("5 - Gray Mask Contours", contour_image, 540, 320, 0.25)
     cv2.waitKey(0)
     cv2.destroyAllWindows()
 

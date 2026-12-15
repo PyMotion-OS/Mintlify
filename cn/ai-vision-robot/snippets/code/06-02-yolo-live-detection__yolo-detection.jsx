@@ -67,8 +67,8 @@ def draw_detections(image, detections, detection_time):
         x1, y1, x2, y2 = round(x1), round(y1), round(x2), round(y2)
         cv2.rectangle(marked_image, (x1, y1), (x2, y2), (0, 140, 255), 3)
         text = f"{detection['label']} {detection['confidence']:.2f}"
-        cv2.putText(marked_image, text, (x1, max(25, y1 - 8)), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 140, 255), 2)
-    cv2.putText(marked_image, f"objects={len(detections)}  time={detection_time:.0f} ms", (20, 35), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 176, 255), 2)
+        cv2.putText(marked_image, text, (x1, max(34, y1 - 10)), cv2.FONT_HERSHEY_SIMPLEX, 1.0, (0, 140, 255), 3)
+    cv2.putText(marked_image, f"objects={len(detections)}  time={detection_time:.0f} ms", (20, 40), cv2.FONT_HERSHEY_SIMPLEX, 1.1, (0, 176, 255), 3)
     return marked_image`,
   folds: [
     { label: "def load_yolo_resources():", from: 17, to: 30, defaultOpen: false },

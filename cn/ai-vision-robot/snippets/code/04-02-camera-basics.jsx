@@ -7,14 +7,14 @@ from pathlib import Path                   # 导入用于组合文件夹和文�
 import cv2                                 # 使用 OpenCV 连接摄像头和显示图片
 
 
-# --- 本页可调整的参数 ---
-CAMERA_URL = "rtsp://192.168.43.226:554/11" # 填写 RTSP 摄像头地址
+# --- 本例程可调整的参数 ---
+CAMERA_URL = "rtsp://192.168.1.49:554/21"   # 填写 RTSP 摄像头地址
 
 # --- 共用配置（一般不用动）---
 # __file__ 保存当前程序文件的路径文字，Path() 把它转成路径对象，parent 取得所在文件夹
 BASE_DIR = Path(__file__).parent
 # / 把 output 文件夹和图片文件名接到当前文件夹路径后面
-OUTPUT_PATH = BASE_DIR / "output/camera_image.jpg"
+OUTPUT_PATH = BASE_DIR / "output/camera_frame.jpg"
 
 
 # 按照“时间、级别、来源、说明”的本项目统一格式打印一条日志
@@ -38,7 +38,7 @@ def save_image(path, image):
     is_encoded, image_bytes = cv2.imencode(path.suffix, image)  # 按 .jpg 后缀把 BGR 图片编码成文件字节
     if not is_encoded:                                      # 编码失败时不继续写入文件
         raise ValueError("摄像头图片编码失败")
-    path.write_bytes(image_bytes.tobytes())                 # 把编码后的字节写入 camera_image.jpg
+    path.write_bytes(image_bytes.tobytes())                 # 把编码后的字节写入 camera_frame.jpg
 
 
 class Camera:
@@ -76,7 +76,7 @@ class Camera:
     def __exit__(self, exc_type, exc_value, traceback):
         """成功进入 with 后，结束或中途出错都会自动执行并释放摄像头。
 
-        exc_type、exc_value 和 traceback 是 Python 自动传入的出错信息，本页不需要使用。
+        exc_type、exc_value 和 traceback 是 Python 自动传入的出错信息，本例程不需要使用。
         """
         self.capture.release()                              # release() 关闭连接并释放摄像头资源
 
@@ -93,10 +93,15 @@ def main():
         save_image(OUTPUT_PATH, image)
         log_message("INFO", "camera", f"图片已保存: {OUTPUT_PATH}")
 
-        # imshow() 打开窗口显示图片；第一个参数是窗口标题，第二个参数是要显示的 image
-        cv2.imshow("Camera image - press any key to close", image)
-        cv2.waitKey(0)                                      # waitKey(0) 会一直等待，直到使用者按下任意键
-        cv2.destroyAllWindows()                             # 关闭 OpenCV 创建的所有图片窗口
+        # 先创建并移动窗口，再用 imshow() 显示缩放后的图片
+        display_image = cv2.resize(image, None, fx=0.4, fy=0.4)  # fx/fy 是宽、高缩放比例，0.4 表示 40%
+
+        window_name = "Camera image - press any key to close"
+        cv2.namedWindow(window_name)                             # 创建指定名称的窗口，后续移动和显示都通过这个名字找到它
+        cv2.moveWindow(window_name, 20, 55)                      # 把窗口左上角移动到屏幕坐标 (20, 55)
+        cv2.imshow(window_name, display_image)                   # 在指定窗口中显示缩放后的图片
+        cv2.waitKey(0)                                           # waitKey(0) 会一直等待，直到使用者按下任意键
+        cv2.destroyAllWindows()                                  # 关闭 OpenCV 创建的所有图片窗口
     except ValueError as exc:
         log_message("ERROR", "camera", str(exc))            # str() 把出错对象 exc 转成可以作为日志消息显示的文字
 

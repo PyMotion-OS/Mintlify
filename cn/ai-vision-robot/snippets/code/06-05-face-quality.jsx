@@ -3,11 +3,11 @@ export const faceQuality = {
   title: "face_quality.py",
   code: `import cv2
 
-# face_tools.py 吸收 6.4 已经学过的人脸检测和绘制，本文件只展开质量判断
+# face_tools.py 吸收例程 34 已经学过的人脸检测和绘制，本文件只展开质量判断
 from face_tools import create_face_detector, draw_faces, load_image, observe_faces
 
 
-# --- 本页可调整的参数 ---
+# --- 本例程可调整的参数 ---
 MIN_FACE_SIZE = 80                         # 人脸框的宽和高都至少为 80 像素
 MIN_BRIGHTNESS = 45                        # 平均亮度低于 45 时认为人脸区域过暗
 MAX_BRIGHTNESS = 210                       # 平均亮度高于 210 时认为人脸区域过亮
@@ -53,19 +53,28 @@ def check_face_quality(image, face):
     return True, brightness, sharpness, "人脸质量合格，可以进入后续特征提取"
 
 
+# 按比例缩放并显示静态图片，按键后关闭窗口
+def show_image(image, window_name, scale):
+    """scale 是宽高缩放比例；显示后等待任意按键。"""
+    display_image = cv2.resize(image, None, fx=scale, fy=scale)
+    cv2.namedWindow(window_name)
+    cv2.moveWindow(window_name, 20, 55)
+    cv2.imshow(window_name, display_image)
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
+
+
 def main():
     """检测图片中的人脸，再判断数量、完整度、尺寸、亮度和清晰度是否适合后续使用。"""
-    image = load_image()                                    # 图片路径随 6.4 的读取函数放在 face_tools.py
+    image = load_image()                                    # 图片路径随例程 34 的读取函数放在 face_tools.py
     detector = create_face_detector()
-    faces = observe_faces(detector, image)                  # 引用 6.4 的三个稳定字段
+    faces = observe_faces(detector, image)                  # 引用例程 34 的三个稳定字段
     marked_image = draw_faces(image, faces)
 
     # 后续人脸特征只能对应一个人，因此图片中必须恰好检测到一张人脸
     if len(faces) != 1:
         print(f"质量判断: 不合格，人脸数量应为 1，当前为 {len(faces)}")
-        cv2.imshow("Face quality - press any key", marked_image)
-        cv2.waitKey(0)
-        cv2.destroyAllWindows()
+        show_image(marked_image, "Face quality - press any key", 0.68)
         return                                              # 结束 main，不再检查后面的质量条件
 
     face = faces[0]                                         # 已确认只有一张人脸，第 0 项就是这张人脸
@@ -89,15 +98,14 @@ def main():
     else:
         color = (0, 0, 255)
         quality_text = "quality: retry"
-    cv2.putText(marked_image, quality_text, (20, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.8, color, 2)
-    cv2.imshow("Face quality - press any key", marked_image)
-    cv2.waitKey(0)
-    cv2.destroyAllWindows()
+    cv2.putText(marked_image, quality_text, (20, 45), cv2.FONT_HERSHEY_SIMPLEX, 1.1, color, 3)
+    show_image(marked_image, "Face quality - press any key", 0.68)
 
 
 if __name__ == "__main__":
     main()`,
   folds: [
     { label: "def check_face_quality(image, face):", from: 15, to: 50, defaultOpen: false },
+    { label: "def show_image(image, window_name, scale):", from: 54, to: 61, defaultOpen: false },
   ],
 }

@@ -1,50 +1,42 @@
 // 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const yoloDetection = {
   title: "yolo_detection.py",
-  code: `from pathlib import Path
-import json
-import os
-import time
-
-import cv2
-
-
-# --- 共用配置（一般不用动）---
-COMMON_DIR = Path(__file__).parents[1] / "common"
-LABELS_PATH = COMMON_DIR / "coco_labels.json"
-MODEL_PATH = COMMON_DIR / "yolo11n.pt"
-IMAGE_SIZE = 320                           # 输入越小通常检测越快、远处细节越少
-
-
-# 读取 common 中的类别标签和本地模型，返回标签表与模型对象
-def load_yolo_resources():
+  code: `def load_yolo_resources():
     """读取 common 中的类别标签和本地模型，返回标签表与模型对象。"""
     os.environ["YOLO_AUTOINSTALL"] = "false"                # 缺少依赖时直接报错，不在运行中自动安装
     os.environ["YOLO_OFFLINE"] = "true"                     # 只使用本地模型，不连接网络下载资源
     # ultralytics 第一次导入时读取上面两个设置，所以必须先设置再导入
     from ultralytics import YOLO
 
-    label_items = json.loads(LABELS_PATH.read_text(encoding="utf-8"))
+    label_items = json.loads((COMMON_DIR / "coco_labels.json").read_text(encoding="utf-8"))
     labels = {}
     # label_items 是按顺序保存的类别列表；改成以 id 为键后，可以直接用 class_id 查中英文名
     for item in label_items:
         labels[item["id"]] = item                           # 类别编号同时对应稳定的中英文名称
-    model = YOLO(str(MODEL_PATH))                            # 读取本地模型并得到后续检测使用的对象
+    model = YOLO(str(COMMON_DIR / "yolo11n.pt"))            # 读取本地模型并得到后续检测使用的对象
     return labels, model
 
 
-# 把模型输出整理为稳定检测字段，并返回处理毫秒数
-def detect_objects(model, image, confidence):
+def detect_objects(model, image, confidence, image_size=320):
     """把模型输出整理为稳定检测字段，并返回处理毫秒数。"""
-    start_time = time.monotonic()
+    start_time = time.monotonic()                           # 单调时钟只向前走，适合计算一段代码的耗时
+    # predict() 返回每张输入图片的 Results，下面五个参数依次说明图片、最低分数、输入尺寸、设备和日志开关
     yolo_results = model.predict(
         image,                                              # 要检测的 OpenCV BGR 图片
         conf=confidence,                                    # 丢弃低于这个置信度的检测结果
-        imgsz=IMAGE_SIZE,                                   # 使用上方固定输入尺寸处理图片
+        imgsz=image_size,                                   # 模型处理图片时使用的输入尺寸
         device="cpu",                                       # 明确使用 CPU，电脑和树莓派都能运行
         verbose=False,                                      # 不打印 Ultralytics 自带的逐张检测日志
     )
     yolo_result = yolo_results[0]                           # 本次只有一张图片，取得它对应的 Results
+
+    # cls、conf 和 xyxy 原本是张量；cpu().tolist() 把它们转成容易观察的 Python 列表
+    # 当前 Ultralytics 在 NMS 后按置信度从高到低排列，因此索引 0 是置信度最高的保留目标
+    # 三个列表的相同位置共同描述一个目标，例如索引 0 是第一个目标的类别、置信度和检测框
+    print(f"类别编号 cls: {yolo_result.boxes.cls.cpu().tolist()}")
+    print(f"置信度 conf: {yolo_result.boxes.conf.cpu().tolist()}")
+    print(f"检测框 xyxy（左上 x/y, 右下 x/y）: {yolo_result.boxes.xyxy.cpu().tolist()}")
+
     detections = []
     for box in yolo_result.boxes:
         class_id = int(box.cls.item())
@@ -58,7 +50,6 @@ def detect_objects(model, image, confidence):
     return detections, detection_time
 
 
-# 复制图片，再画出英文类别、置信度、检测框和处理耗时
 def draw_detections(image, detections, detection_time):
     """复制图片，再画出英文类别、置信度、检测框和处理耗时。"""
     marked_image = image.copy()
@@ -67,12 +58,12 @@ def draw_detections(image, detections, detection_time):
         x1, y1, x2, y2 = round(x1), round(y1), round(x2), round(y2)
         cv2.rectangle(marked_image, (x1, y1), (x2, y2), (0, 140, 255), 3)
         text = f"{detection['label']} {detection['confidence']:.2f}"
-        cv2.putText(marked_image, text, (x1, max(25, y1 - 8)), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 140, 255), 2)
-    cv2.putText(marked_image, f"objects={len(detections)}  time={detection_time:.0f} ms", (20, 35), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 176, 255), 2)
+        cv2.putText(marked_image, text, (x1, max(34, y1 - 10)), cv2.FONT_HERSHEY_SIMPLEX, 1.0, (0, 140, 255), 3)
+    cv2.putText(marked_image, f"objects={len(detections)}  time={detection_time:.0f} ms", (20, 40), cv2.FONT_HERSHEY_SIMPLEX, 1.1, (0, 176, 255), 3)
     return marked_image`,
   folds: [
-    { label: "def load_yolo_resources():", from: 17, to: 30, defaultOpen: false },
-    { label: "def detect_objects(model, image, confidence):", from: 34, to: 55, defaultOpen: false },
-    { label: "def draw_detections(image, detections, detection_time):", from: 59, to: 69, defaultOpen: false },
+    { label: "def load_yolo_resources():", from: 1, to: 14, defaultOpen: false },
+    { label: "def detect_objects(model, image, confidence, image_size=320):", from: 17, to: 47, defaultOpen: false },
+    { label: "def draw_detections(image, detections, detection_time):", from: 50, to: 60, defaultOpen: false },
   ],
 }

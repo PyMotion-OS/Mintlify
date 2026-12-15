@@ -8,7 +8,7 @@ from camera import Camera, log_message
 from yolo_detection import detect_objects, draw_target, load_yolo_resources
 
 
-# --- 本页可调整的参数 ---
+# --- 本例程可调整的参数 ---
 CONFIDENCE = 0.25                          # 检测置信度门槛
 
 
@@ -46,16 +46,15 @@ def main():
     """从实时画面选择唯一目标，显示其二维偏差和画面占比。"""
     try:
         _, model = load_yolo_resources()                    # 加载YOLO模型和标签，沿用32
-        last_state, last_image = None, None
+        last_state = None
         with Camera() as camera:
             while True:
                 if cv2.waitKey(100) == 27:                  # 每轮等待0.1秒并检查Esc，包括无图时的循环
                     break                                   # 结束取图循环，随后释放相机并关闭窗口
                 # 第一步：只处理有效的新图片
                 image = camera.latest()                     # 取得0.5秒内的有效图片，否则返回None，沿用26
-                if image is None or image is last_image:
+                if image is None:
                     continue                                # 无有效新图时跳过检测与显示，继续下一轮
-                last_image = image
 
                 # 第二步：调用本文件的选择函数，只接受唯一人物
                 detections, _ = detect_objects(model, image, CONFIDENCE)  # 检测物体，得到标准检测列表
@@ -66,7 +65,7 @@ def main():
 
                 # 第三步：绘制代码收进yolo_detection，保留原有draw_detections
                 marked_image = draw_target(image, target_data)  # 绘制参考中心、唯一目标框和观测字段
-                cv2.imshow("Unique target - Esc to close", marked_image)
+                camera.show_image(marked_image, "Unique target - Esc to close", 0.4)
     except KeyboardInterrupt:
         log_message("INFO", "target", "Ctrl+C 主动结束")
     except (OSError, ValueError, cv2.error) as exc:

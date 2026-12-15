@@ -7,14 +7,15 @@ import cv2
 import numpy as np
 
 
-# --- 本页可调整的参数 ---
+# --- 本例程可调整的参数 ---
 MIN_CONFIDENCE = 0.85                      # YuNet 只保留置信度达到 0.85 的人脸
 
 # --- 共用配置（一般不用动）---
 COMMON_DIR = Path(__file__).parents[1] / "common"
 # YuNet 是 OpenCV Zoo 提供的现成人脸检测模型；模型和 MIT 许可证都放在 common
 MODEL_PATH = COMMON_DIR / "face_detection_yunet_2023mar.onnx"
-IMAGE_PATH = Path(__file__).with_name("face_sample.png")  # 4.2 拍摄并放入本文件夹的授权肖像
+# 示例图片可替换为本人或已授权肖像
+IMAGE_PATH = Path(__file__).with_name("face_sample.png")
 
 
 # 读取图片文件，再转换成 OpenCV 可以处理的 BGR 图片
@@ -28,7 +29,7 @@ def load_image():
 def create_face_detector():
     """读取本地 YuNet 文件，并返回 OpenCV 人脸检测器。"""
     model_bytes = np.fromfile(MODEL_PATH, dtype=np.uint8)   # 模型字节写法支持 Windows 中文路径
-    # FaceDetectorYN 是 OpenCV 自带的 YuNet 使用入口；本页调用成熟模型，不展开网络结构
+    # FaceDetectorYN 是 OpenCV 自带的 YuNet 使用入口；本例程调用成熟模型，不展开网络结构
     return cv2.FaceDetectorYN.create(
         "onnx",                                             # 告诉 OpenCV 传入的是 ONNX 模型内容
         model_bytes,                                        # 从上方本地文件读取的模型内容
@@ -88,8 +89,19 @@ def draw_faces(image, faces):
         for point in face["landmarks"]:
             cv2.circle(marked_image, (round(point[0]), round(point[1])), 4, (0, 176, 255), -1)
         text = f"face {face['confidence']:.2f}"
-        cv2.putText(marked_image, text, (face_x, max(25, face_y - 8)), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 200, 0), 2)
+        cv2.putText(marked_image, text, (face_x, max(34, face_y - 10)), cv2.FONT_HERSHEY_SIMPLEX, 1.0, (0, 200, 0), 3)
     return marked_image
+
+
+# 按比例缩放并显示静态图片，按键后关闭窗口
+def show_image(image, window_name, scale):
+    """scale 是宽高缩放比例；显示后等待任意按键。"""
+    display_image = cv2.resize(image, None, fx=scale, fy=scale)
+    cv2.namedWindow(window_name)
+    cv2.moveWindow(window_name, 20, 55)
+    cv2.imshow(window_name, display_image)
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
 
 
 def main():
@@ -98,17 +110,16 @@ def main():
     detector = create_face_detector()
     faces = observe_faces(detector, image)
     print(f"人脸数量: {len(faces)}")
-    cv2.imshow("Face detection - press any key", draw_faces(image, faces))
-    cv2.waitKey(0)
-    cv2.destroyAllWindows()
+    show_image(draw_faces(image, faces), "Face detection - press any key", 0.4)
 
 
 if __name__ == "__main__":
     main()`,
   folds: [
-    { label: "def load_image():", from: 18, to: 21, defaultOpen: false },
-    { label: "def create_face_detector():", from: 25, to: 35, defaultOpen: false },
-    { label: "def observe_faces(detector, image):", from: 39, to: 74, defaultOpen: false },
-    { label: "def draw_faces(image, faces):", from: 78, to: 89, defaultOpen: false },
+    { label: "def load_image():", from: 19, to: 22, defaultOpen: false },
+    { label: "def create_face_detector():", from: 26, to: 36, defaultOpen: false },
+    { label: "def observe_faces(detector, image):", from: 40, to: 75, defaultOpen: false },
+    { label: "def draw_faces(image, faces):", from: 79, to: 90, defaultOpen: false },
+    { label: "def show_image(image, window_name, scale):", from: 94, to: 101, defaultOpen: false },
   ],
 }

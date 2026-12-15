@@ -16,12 +16,12 @@ from camera import Camera, log_message
 # identify_face：比较特征，返回匹配代号和相似度
 # draw_face_tracking：显示识别结果、安全区四角、人脸框和偏差连线
 from face_tools import create_face_detector, create_face_recognizer, draw_face_tracking, get_face_feature, get_quality_face, identify_face, load_feature_file
-from servo_control import error_to_angle, move_servos, reset_servos  # 复用26的偏差调角、角度限制和舵机执行
+from servo_control import PORT_UP_DOWN, PORT_LEFT_RIGHT, error_to_angle, move_servos, reset_servos  # 复用27的舵机控制
 
 
-# --- 本页可调整的参数 ---
+# --- 本例程可调整的参数 ---
 K = 5                                      # 偏差为1时每轮调整5°，数值越大跟随动作越强
-REQUIRED_MATCHES = 50                      # 累计识别到user01满20张新图片后点头并结束
+REQUIRED_MATCHES = 50                      # 累计识别到user01满50张新图片后点头并结束
 
 
 # 把已登记人脸的位置换成双舵机角度，发送后返回两个安全角度
@@ -63,10 +63,9 @@ def run(camera, commands, up_down_angle, left_right_angle):
     recognizer = create_face_recognizer()                   # 初始化特征识别器，用于提取和比较人脸特征
     names, features = load_feature_file()                   # 读取登记文件，得到代号和特征，沿用37
     if not names:
-        print("登记内容: 为空，请先用 6.6 准备 common/faces.npz")
+        print("登记内容: 为空，请先用例程 36 准备 common/faces.npz")
         return                                              # 结束run，外层with随后释放会话和连接
 
-    last_image = None
     count = 0                                               # 累计识别user01目标成功次数，达到 REQUIRED_MATCHES 后打招呼
     while True:
         if cv2.waitKey(100) == 27:                          # 每轮等待100毫秒并检查按键，舵机调整最多约10次/秒
@@ -74,14 +73,14 @@ def run(camera, commands, up_down_angle, left_right_angle):
 
         # 第一步：只处理新的有效图片，避免对同一张图片重复累计角度
         image = camera.latest()                             # 沿用26，图片缺失或超过0.5秒时返回None
-        if image is None or image is last_image:
+        if image is None:
             continue                                        # 无有效新图时跳过识别与调角，等待下一轮
-        last_image = image
 
         # 第二步：沿用35的质量判断和36的身份匹配，只让已登记的人脸带动镜头
         raw_face = get_quality_face(detector, image)        # 检测并筛选人脸，返回唯一合格人脸的框和关键点
         if raw_face is None:
-            draw_face_tracking(image, None, "no valid face", None)  # 显示无合格人脸的状态，保持镜头角度
+            marked_image = draw_face_tracking(image, None, "no valid face", None)
+            camera.show_image(marked_image, "Face servo tracking - Esc to close", 0.4)
             continue                                        # 无脸、多人或质量不合格时保持角度，继续等待新图
         query_feature = get_face_feature(detector, recognizer, image, raw_face=raw_face)  # 提取128个人脸特征，使用已有结果不重复检测
         person_name, score = identify_face(recognizer, query_feature, names, features)  # 比较登记特征，得到匹配代号和相似度
@@ -89,8 +88,9 @@ def run(camera, commands, up_down_angle, left_right_angle):
         # 第三步：调用本文件上方的函数，用已登记人脸的位置控制双舵机
         up_down_angle, left_right_angle = track_face(commands, raw_face, image.shape, person_name, up_down_angle, left_right_angle)  # 按人脸位置调角，返回新的上下和左右角度
 
-        # 第四步：原来的绘制与显示代码收进face_tools.draw_face_tracking
-        draw_face_tracking(image, raw_face, person_name, score)  # 显示代号、分数、安全区、人脸框和指向人脸的偏差连线
+        # 第四步：绘制交给face_tools，显示由camera统一完成
+        marked_image = draw_face_tracking(image, raw_face, person_name, score)
+        camera.show_image(marked_image, "Face servo tracking - Esc to close", 0.4)
 
         # 第五步：只有user01的新图片才计数，达到次数后围绕当前追踪角度点头
         if person_name == "user01":
@@ -104,11 +104,11 @@ def main():
     """连接相机、复位双舵机，追踪人脸并在累计识别后点头结束。"""
     try:
         with Camera() as camera:
-            with pm.lite.connect(transport="wifi", timeout=15.0) as robot:
+            with pm.lite.connect() as robot:
                 with robot.control():
                     up_down_angle, left_right_angle = reset_servos(robot)  # 沿用27，复位并取得上下、左右起始角度
                     # 打开实时控制会话
-                    with robot.realtime.open(command_targets={"pwm_position_servos": (4, 5)}) as session:
+                    with robot.realtime.open(command_targets={"pwm_position_servos": (PORT_UP_DOWN, PORT_LEFT_RIGHT)}) as session:
                         run(camera, session.commands, up_down_angle, left_right_angle)
                     reset_servos(robot)
     except KeyboardInterrupt:
