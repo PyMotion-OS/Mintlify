@@ -73,7 +73,7 @@ description: "安装 VSCode，通过 SSH 登录树莓派，运行 USB 连接课�
 7. 再次按 `Ctrl + Shift + P`，搜索并选择 `Remote-SSH: Connect to Host...`，选中刚添加的地址；系统类型选择 **Linux**，首次连接核对地址后选择 **Continue** 并输入树莓派登录密码。等待 VS Code Server 自动准备完成，左下角显示 **SSH: 实际IP** 后继续。以后连接时 IP 未变可直接选择已保存的主机，IP 改变则重新添加。
 
 <Note title="连接失败时的检查顺序">
-先确认电脑与树莓派连接同一 WiFi、使用的是树莓派当前 IP；仍无法连接时，在树莓派屏幕上点击顶部的终端图标（黑色窗口图标），输入 `systemctl is-active ssh`，输出 `active` 表示 SSH 已启动。若未启动，执行 `sudo systemctl enable --now ssh` 开启服务并设置开机启动后重新连接；要求密码时输入树莓派登录密码（初始为 `1`），输入时不显示字符，输入完成后按回车。
+当连接出现问题时才需要看下面这段，连接正常可跳过。先确认电脑与树莓派连接同一 WiFi、使用的是树莓派当前 IP；仍无法连接时，在树莓派屏幕上点击顶部的终端图标（黑色窗口图标），输入 `systemctl is-active ssh`，输出 `active` 表示 SSH 已启动。若未启动，执行 `sudo systemctl enable --now ssh` 开启服务并设置开机启动后重新连接；要求密码时输入树莓派登录密码（初始为 `1`），输入时不显示字符，输入完成后按回车。
 </Note>
 
 ### 打开课程
