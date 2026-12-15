@@ -11,15 +11,21 @@ description: "安装 VSCode，通过 SSH 登录树莓派，运行 USB 连接课�
 
 树莓派与 PyMotion Lite 控制器出厂已通过 USB 连接，课程、SDK 和 Python 运行环境也已预置。电脑通过 SSH 访问树莓派，打开远程终端即可运行课程，无需另外配置环境或 Token。
 
-```text
-Windows 电脑上的 VSCode
-        │ 同一 WiFi 网络中的 SSH 连接
-        ▼
-树莓派：运行课程和 SDK
-        │ USB（出厂已连接）
-        ▼
-PyMotion Lite 控制器
-```
+连接关系如下：
+
+<CardGroup cols={3}>
+  <Card title="Windows 电脑" icon="laptop-code">
+    运行 VSCode，通过同一 WiFi 网络的 SSH 连接树莓派。
+  </Card>
+
+  <Card title="树莓派" icon="microchip">
+    运行课程与 SDK，出厂已通过 USB 连接控制器。
+  </Card>
+
+  <Card title="PyMotion Lite 控制器" icon="microchip">
+    接收树莓派指令，执行运动并返回设备信息。
+  </Card>
+</CardGroup>
 
 ## 操作步骤
 
@@ -37,22 +43,29 @@ PyMotion Lite 控制器
 
 1. 按 `Ctrl + Shift + X`，搜索 **Chinese**。
 2. 选择 **Microsoft** 发布的 **Chinese (Simplified)（简体中文） Language Pack for Visual Studio Code**，点击 **Install**。
-
 3. 安装后点击 **Change Language and Restart**。若未出现提示，按 `Ctrl + Shift + P`，搜索 **Configure Display Language**，选择中文并重启。
 
-<img src="/cn/ai-vision-robot/assets/remote-ssh-usb/chinese-language-pack.jpg" alt="Microsoft 简体中文语言包及 Install 按钮" style={{ display: 'block', width: '100%', maxWidth: '800px', height: 'auto', margin: '1rem auto' }} />
+<Frame caption="安装 Microsoft 简体中文语言包，点击 Install">
+  <img src="/cn/ai-vision-robot/assets/remote-ssh-usb/chinese-language-pack.jpg" alt="Microsoft 简体中文语言包及 Install 按钮" style={{ width: '100%', height: 'auto' }} />
+</Frame>
 
 重启后，再按 `Ctrl + Shift + X`，搜索 **Remote - SSH**，选择 **Microsoft** 发布的版本，点击 **安装**。
 
-<img src="/cn/ai-vision-robot/assets/remote-ssh-usb/remote-ssh-extension.jpg" alt="Microsoft Remote - SSH 扩展及安装按钮" style={{ display: 'block', width: '100%', maxWidth: '800px', height: 'auto', margin: '1rem auto' }} />
+<Frame caption="安装 Microsoft 发布的 Remote - SSH 扩展">
+  <img src="/cn/ai-vision-robot/assets/remote-ssh-usb/remote-ssh-extension.jpg" alt="Microsoft Remote - SSH 扩展及安装按钮" style={{ width: '100%', height: 'auto' }} />
+</Frame>
 
 ### 3. 记录 IP 与远程登录
 
+<Note title="默认登录信息">
 树莓派初始用户名为 `pymotion`，初始密码为 `1`；若用户有修改则以新信息为准。
+</Note>
 
 开机联网后，可从屏幕上的网络连接弹窗查看 IP，**建议拍照记录**，供后续连接使用。
 
-<img src="/cn/ai-vision-robot/assets/remote-ssh-usb/wifi-ip-notification.jpg" alt="树莓派联网弹窗中的 IP 地址，图中地址仅为示例" style={{ display: 'block', width: '100%', maxWidth: '800px', height: 'auto', margin: '1rem auto' }} />
+<Frame caption="树莓派联网弹窗中的 IP 地址，图中地址仅为示例">
+  <img src="/cn/ai-vision-robot/assets/remote-ssh-usb/wifi-ip-notification.jpg" alt="树莓派联网弹窗中的 IP 地址，图中地址仅为示例" style={{ width: '100%', height: 'auto' }} />
+</Frame>
 
 也可在树莓派本机终端执行：
 
@@ -60,7 +73,9 @@ PyMotion Lite 控制器
 hostname -I
 ```
 
+<Warning title="更换网络后请重新确认 IP">
 记录与电脑所在 WiFi 对应的 IPv4 地址。换网络、重新开机或更换 Robot 后，应重新确认当前 IP，不能直接沿用截图或上次连接的地址。
+</Warning>
 
 在 Windows VSCode 中，按 `Ctrl + Shift + P`，搜索并选择：
 
@@ -88,7 +103,9 @@ Remote-SSH: Connect to Host...
 
 以后连接时，IP 未变可直接选择已保存的主机；IP 改变则重新添加当前地址。
 
+<Note title="连接失败时的检查顺序">
 如果提示无法连接，先确认电脑与树莓派连接同一 WiFi，且使用的是树莓派当前 IP；仍无法连接时，再检查树莓派的 SSH 服务是否已启动。
+</Note>
 
 在树莓派屏幕上点击顶部的终端图标（黑色窗口图标），输入：
 
@@ -116,7 +133,9 @@ sudo systemctl enable --now ssh
 
 随后在左侧展开 `lessons`，即可看到 `01_python_basics` 等课程目录。如果修改过用户名，路径中的 `pymotion` 也应相应替换。
 
-<img src="/cn/ai-vision-robot/assets/remote-ssh-usb/remote-course-folder.jpg" alt="VSCode 远程窗口中的课程目录和左下角 SSH 连接状态" style={{ display: 'block', width: '100%', maxWidth: '800px', height: 'auto', margin: '1rem auto' }} />
+<Frame caption="VSCode 远程窗口中的课程目录，左下角显示 SSH 连接状态">
+  <img src="/cn/ai-vision-robot/assets/remote-ssh-usb/remote-course-folder.jpg" alt="VSCode 远程窗口中的课程目录和左下角 SSH 连接状态" style={{ width: '100%', height: 'auto' }} />
+</Frame>
 
 出厂已将该目录设为终端默认工作目录，打开终端后无需再切换路径。
 
@@ -140,7 +159,9 @@ python 01_python_basics/01_connect_usb.py
 
 VSCode 左下角显示 **SSH: 实际IP**。01 输出 Python、SDK 和设备信息，Python 路径指向 `robot/.venv/bin/python`，传输方式为 `usb`：
 
-<img src="/cn/ai-vision-robot/assets/remote-ssh-usb/usb-connection-result.png" alt="01 通过 USB 连接成功的实测输出，包含 Python 路径、SDK 版本和设备 ID" style={{ display: 'block', width: '100%', maxWidth: '800px', height: 'auto', margin: '1rem auto' }} />
+<Frame caption="01 通过 USB 连接成功的实测输出，包含 Python 路径、SDK 版本和设备 ID">
+  <img src="/cn/ai-vision-robot/assets/remote-ssh-usb/usb-connection-result.png" alt="01 通过 USB 连接成功的实测输出，包含 Python 路径、SDK 版本和设备 ID" style={{ width: '100%', height: 'auto' }} />
+</Frame>
 
 设备 ID 以当前 Robot 的实际输出为准。
 
