@@ -39,7 +39,7 @@ import { fanControl } from "/cn/ai-vision-robot/snippets/code/07-01-fan-control.
   </Tab>
   <Tab title="结果预览">
 
-**普通运行（只读查看）**：只打印当前状态，最后一行提示需要 `sudo` 才能做手动测试：
+**普通运行（只读查看）**：
 
     ```text
     当前风扇: PWM=80/255，2600 RPM
@@ -47,7 +47,7 @@ import { fanControl } from "/cn/ai-vision-robot/snippets/code/07-01-fan-control.
     当前为只读查看；需要手动测试时，请用 sudo 运行本文件。
     ```
 
-**`sudo` 运行（短时测试）**：同样先打印状态，再执行 5 秒测试，结束后写回测试前的 PWM：
+**`sudo` 运行（短时测试）**：
 
     ```text
     当前风扇: PWM=80/255，2600 RPM
@@ -61,13 +61,13 @@ import { fanControl } from "/cn/ai-vision-robot/snippets/code/07-01-fan-control.
 
 ### 运行方式
 
-**只想看看风扇现在什么状态**时，用普通命令。这种方式只读，不写入任何值，也不需要特殊权限，适合日常排查「风扇是不是没转」：
+**只想看看风扇现在什么状态**时，用普通命令。适合日常排查「风扇是不是没转」：
 
 ```bash
 python 07_raspberry_pi/43_fan_control/43_fan_control.py
 ```
 
-**想手动测一下风扇转速能不能被控制**时，用 `sudo`。这种方式需要 root 权限，会按 `FAN_PWM` 短时驱动风扇，到 `TEST_SECONDS` 秒后写回测试前的 PWM：
+**想手动测一下风扇转速能不能被控制**时，用 `sudo`：
 
 ```bash
 sudo python 07_raspberry_pi/43_fan_control/43_fan_control.py
