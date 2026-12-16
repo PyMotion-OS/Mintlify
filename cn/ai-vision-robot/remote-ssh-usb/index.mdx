@@ -66,19 +66,37 @@ description: "安装 VSCode，通过 SSH 查看和修改课程代码，在树莓
 换网络、重新开机或更换 Robot 后，应重新确认当前 IP，不能直接沿用截图或上次连接的地址。
 </Warning>
 
-- 在 Windows VSCode 中按 `Ctrl + Shift + P`，搜索并选择 `Remote-SSH: Add New SSH Host...`，输入连接命令并将示例 IP 替换为上方记录的当前地址。
+- 按 `Ctrl + Shift + P` 搜索并选择 `Remote-SSH: Add New SSH Host...`：
 
-   用户名有修改时也需相应替换，保存位置选择 Windows 当前用户目录下的 `.ssh/config`。
+   <Frame caption="命令面板中选择 Remote-SSH: Add New SSH Host...">
+     <img src="/cn/ai-vision-robot/assets/remote-ssh-usb/ssh-add-host.jpg" alt="命令面板中选择 Remote-SSH: Add New SSH Host..." style={{ width: '100%', height: 'auto' }} />
+   </Frame>
+
+   输入连接命令，把示例 IP 换成刚记录的当前地址；用户名有修改也要替换：
 
    ```text
    ssh pymotion@192.168.1.78
    ```
 
-- 再次按 `Ctrl + Shift + P`，搜索并选择 `Remote-SSH: Connect to Host...`，选中刚添加的地址；系统类型选择 **Linux**，首次连接核对地址后选择 **Continue** 并输入树莓派登录密码。
+   保存位置选择 Windows 当前用户目录下的 `.ssh/config`：
 
-   等待 VS Code Server 自动准备完成，左下角显示 **SSH: 实际IP** 后继续。
+   <Frame caption="选择 Windows 当前用户目录下的 .ssh/config 保存连接配置">
+     <img src="/cn/ai-vision-robot/assets/remote-ssh-usb/ssh-config-file.jpg" alt="选择 .ssh/config 保存 SSH 连接配置" style={{ width: '100%', height: 'auto' }} />
+   </Frame>
 
-   以后连接时 IP 未变可直接选择已保存的主机，IP 改变则重新添加。
+- 再次按 `Ctrl + Shift + P` 输入 `connect`，选择 `Remote-SSH: Connect Current Window to Host...`，选中刚添加的地址：
+
+   <Frame caption="命令面板中选择 Remote-SSH: Connect Current Window to Host...">
+     <img src="/cn/ai-vision-robot/assets/remote-ssh-usb/ssh-connect-host.jpg" alt="命令面板中选择 Remote-SSH: Connect Current Window to Host..." style={{ width: '100%', height: 'auto' }} />
+   </Frame>
+
+   系统类型选择 **Linux**，首次连接核对地址后选择 **Continue**，按提示输入树莓派登录密码（初始为 `1`，输入时不显示字符，输完按回车）：
+
+   <Frame caption="输入树莓派登录密码，图中地址仅为示例">
+     <img src="/cn/ai-vision-robot/assets/remote-ssh-usb/ssh-password.jpg" alt="VSCode 弹出的 SSH 登录密码输入框" style={{ width: '100%', height: 'auto' }} />
+   </Frame>
+
+   等待 VS Code Server 自动准备完成，左下角显示 **SSH: 实际IP** 后继续。以后连接时 IP 未变可直接选择已保存的主机，IP 改变则重新添加。
 
 <Note title="连接失败时的检查顺序">
 **当连接出现问题时：** 先确认电脑与树莓派连接同一 WiFi、使用的是树莓派当前 IP；仍无法连接时，在树莓派屏幕上点击顶部的终端图标（黑色窗口图标），输入 `systemctl is-active ssh`，输出 `active` 表示 SSH 已启动。若未启动，执行 `sudo systemctl enable --now ssh` 开启服务并设置开机启动后重新连接；要求密码时输入树莓派登录密码（初始为 `1`），输入时不显示字符，输入完成后按回车。
@@ -86,13 +104,23 @@ description: "安装 VSCode，通过 SSH 查看和修改课程代码，在树莓
 
 ### 4. 打开课程
 
-- 在 VSCode 远程窗口中，点击左侧活动栏第一个图标（两个重叠的文件图标，即**资源管理器**），再点击 **打开文件夹**；也可以从顶部菜单选择 **文件 → 打开文件夹**，输入：
+- 连接成功后，在 VSCode 左侧资源管理器点击 **Open Folder（打开文件夹）**：
+
+   <Frame caption="远程连接成功后，在资源管理器点击 Open Folder">
+     <img src="/cn/ai-vision-robot/assets/remote-ssh-usb/vscode-open-folder-button.jpg" alt="VSCode 资源管理器中的 Open Folder 按钮" style={{ width: '100%', height: 'auto' }} />
+   </Frame>
+
+   在路径栏输入 `/home/pymotion/Desktop/robot`，点击 OK：
 
    ```text
    /home/pymotion/Desktop/robot
    ```
 
-   确认打开文件夹后，按提示再次输入树莓派登录密码。初始密码为 `1`；如果已修改，输入修改后的密码。如果修改过用户名，路径中的 `pymotion` 也应相应替换。
+   <Frame caption="打开文件夹对话框中输入 /home/pymotion/Desktop/robot，下方可见 lessons 等目录">
+     <img src="/cn/ai-vision-robot/assets/remote-ssh-usb/vscode-open-folder-path.jpg" alt="VSCode 打开文件夹对话框中输入 /home/pymotion/Desktop/robot" style={{ width: '100%', height: 'auto' }} />
+   </Frame>
+
+   确认后按提示输入树莓派登录密码（初始为 `1`；若已修改则输入新密码）。用户名改过的话，路径中的 `pymotion` 也要相应替换。
 
 - 在左侧展开 `lessons`，即可看到 `01_python_basics` 等课程目录。出厂已将该目录设为终端默认工作目录，打开终端后无需再切换路径。
 
