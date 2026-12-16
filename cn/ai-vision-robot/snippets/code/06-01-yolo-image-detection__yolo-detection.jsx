@@ -1,7 +1,19 @@
 // 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const yoloDetection = {
   title: "yolo_detection.py",
-  code: `def load_yolo_resources():
+  code: `from pathlib import Path
+import json
+import os
+import time
+
+import cv2
+
+
+# --- 共用配置（一般不用动）---
+COMMON_DIR = Path(__file__).parents[1] / "common"
+
+
+def load_yolo_resources():
     """读取 common 中的类别标签和本地模型，返回标签表与模型对象。"""
     os.environ["YOLO_AUTOINSTALL"] = "false"                # 缺少依赖时直接报错，不在运行中自动安装
     os.environ["YOLO_OFFLINE"] = "true"                     # 只使用本地模型，不连接网络下载资源
@@ -62,8 +74,8 @@ def draw_detections(image, detections, detection_time):
     cv2.putText(marked_image, f"objects={len(detections)}  time={detection_time:.0f} ms", (20, 40), cv2.FONT_HERSHEY_SIMPLEX, 1.1, (0, 176, 255), 3)
     return marked_image`,
   folds: [
-    { label: "def load_yolo_resources():", from: 1, to: 14, defaultOpen: false },
-    { label: "def detect_objects(model, image, confidence, image_size=320):", from: 17, to: 47, defaultOpen: false },
-    { label: "def draw_detections(image, detections, detection_time):", from: 50, to: 60, defaultOpen: false },
+    { label: "def load_yolo_resources():", from: 13, to: 26, defaultOpen: false },
+    { label: "def detect_objects(model, image, confidence, image_size=320):", from: 29, to: 59, defaultOpen: false },
+    { label: "def draw_detections(image, detections, detection_time):", from: 62, to: 72, defaultOpen: false },
   ],
 }

@@ -68,10 +68,11 @@ python 03_ultrasonic_line_following/15_line_classification_and_motion/15_line_cl
 
 ## 本页产出 · line_control.py
 
-本页把循迹分类与运动计算整理成一个可复用文件：包含 `classify_pattern()`、`line_tracker_to_vw()` 两个纯函数——输入五路状态，输出图案分类和循迹用的 V/W。不含 `main`、不连设备，只有分类与换算逻辑，供需要循迹的页面直接 import。3.4 与 3.5 都用它。
+本页把循迹分类与运动计算整理成一个可复用文件：包含 `find_invalid_pattern()`、`classify_pattern()`、`line_tracker_to_vw()` 三个纯函数——输入五路状态，先过滤无效图案，再输出图案分类和循迹用的 V/W。不含 `main`、不连设备，只有分类与换算逻辑，供需要循迹的页面直接 import。3.4 与 3.5 都用它。
 
 <CodeFold
   docs={[
+    { label: "find_invalid_pattern", doc: "过滤丢线、多段和过宽图案；正常单线返回 None" },
     { label: "classify_pattern", doc: "检查五路状态，找出探测位置，再返回图案分类和循迹线偏差" },
     { label: "line_tracker_to_vw", doc: "传入五路状态、基础 V 和增益 K，返回 V、W 和图案分类" },
   ]}

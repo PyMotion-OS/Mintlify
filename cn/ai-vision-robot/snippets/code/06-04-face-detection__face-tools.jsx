@@ -1,7 +1,24 @@
 // 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const faceTools = {
   title: "face_tools.py",
-  code: `def load_image():
+  code: `from pathlib import Path
+
+import cv2
+import numpy as np
+
+
+# --- 本例程可调整的参数 ---
+MIN_CONFIDENCE = 0.85                      # YuNet 只保留置信度达到 0.85 的人脸
+
+# --- 共用配置（一般不用动）---
+COMMON_DIR = Path(__file__).parents[1] / "common"
+# YuNet 是 OpenCV Zoo 提供的现成人脸检测模型；模型和 MIT 许可证都放在 common
+MODEL_PATH = COMMON_DIR / "face_detection_yunet_2023mar.onnx"
+# 示例图片可替换为本人或已授权肖像
+IMAGE_PATH = Path(__file__).with_name("face_sample.png")
+
+
+def load_image():
     """读取图片文件，再转换成 OpenCV 可以处理的 BGR 图片。"""
     image_bytes = np.fromfile(IMAGE_PATH, dtype=np.uint8)
     return cv2.imdecode(image_bytes, cv2.IMREAD_COLOR)
@@ -71,9 +88,9 @@ def draw_faces(image, faces):
         cv2.putText(marked_image, text, (face_x, max(34, face_y - 10)), cv2.FONT_HERSHEY_SIMPLEX, 1.0, (0, 200, 0), 3)
     return marked_image`,
   folds: [
-    { label: "def load_image():", from: 1, to: 4, defaultOpen: false },
-    { label: "def create_face_detector():", from: 7, to: 17, defaultOpen: false },
-    { label: "def observe_faces(detector, image):", from: 20, to: 55, defaultOpen: false },
-    { label: "def draw_faces(image, faces):", from: 58, to: 69, defaultOpen: false },
+    { label: "def load_image():", from: 18, to: 21, defaultOpen: false },
+    { label: "def create_face_detector():", from: 24, to: 34, defaultOpen: false },
+    { label: "def observe_faces(detector, image):", from: 37, to: 72, defaultOpen: false },
+    { label: "def draw_faces(image, faces):", from: 75, to: 86, defaultOpen: false },
   ],
 }
