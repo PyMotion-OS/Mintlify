@@ -8,7 +8,7 @@ import { checkPi } from "/cn/ai-vision-robot/snippets/code/07-02-check-pi.jsx"
 
 ## 前置条件
 
-- 树莓派已刷好系统、能 SSH 或接显示器登录
+- 树莓派已刷好系统，接好配套的显示器、键盘和鼠标
 - 本页在树莓派上运行，不连接机器人
 
 ## 关键函数
@@ -20,7 +20,7 @@ import { checkPi } from "/cn/ai-vision-robot/snippets/code/07-02-check-pi.jsx"
 | `throttled_text(value)` | 把状态位低 4 位（当前）与高 4 位（本次开机曾发生）翻译成中文 |
 | `read_memory()` | 从 `/proc/meminfo` 读总内存、可用内存和交换分区剩余 |
 | `read_uptime()` | 从 `/proc/uptime` 算出开机时长 |
-| `read_ip_addresses()` | 用 `hostname -I` 列出本机 IP，用于确认 SSH 与局域网连接 |
+| `read_ip_addresses()` | 用 `hostname -I` 列出本机 IP，用于确认局域网连接 |
 | `shutil.disk_usage(...)` | 查询例程所在磁盘的剩余空间 |
 
 ## 完整示例

@@ -8,7 +8,7 @@ import { connectWifi } from "/cn/ai-vision-robot/snippets/code/01-01-connect-wif
 
 ## 前置条件
 
-- 已完成 <a href="../../remote-ssh-usb/index" target="_blank">USB 模式远程连接树莓派</a>，课程文件、SDK 与 Python 运行环境出厂已预置，登录后新建终端即可运行。
+- 已完成 <a href="../../remote-ssh-usb/index" target="_blank">快速上手</a>，课程文件、SDK 与 Python 运行环境出厂已预置，用配套键鼠打开终端即可运行。
 
 ## 关键函数
 
@@ -49,7 +49,7 @@ import { connectWifi } from "/cn/ai-vision-robot/snippets/code/01-01-connect-wif
 
 ### 运行方式
 
-课程文件出厂已预置在树莓派 `~/Desktop/robot/lessons`，SSH 登录后新建终端，在该目录直接运行即可；路径可用 `Tab` 逐步补全：
+课程文件出厂已预置在树莓派 `~/Desktop/robot/lessons`，用配套键鼠在树莓派屏幕上打开终端，在该目录直接运行即可；路径可用 `Tab` 逐步补全：
 
 ```bash
 python 01_python_basics/01_connect_pymotion.py
@@ -62,4 +62,4 @@ python 01_python_basics/01_connect_pymotion.py
 | `robot.connection.device_id` | str | 由设备决定 | 设备唯一编号，多台设备同时连接时靠它区分 |
 | `robot.connection.transport` | str | `"usb"` | 实际生效的连接方式，以输出结果为准 |
 
-树莓派与控制器出厂已通过 USB 连接，无需配置环境或 Token。
+树莓派与控制器出厂已完成连接，无需配置环境或 Token。
