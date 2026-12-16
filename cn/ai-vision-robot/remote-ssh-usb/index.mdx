@@ -13,20 +13,20 @@ description: "安装 VSCode，通过 SSH 查看和修改课程代码，在树莓
 设备连接关系如下：
 
 <CardGroup cols={3}>
-  <Card title="查看与修改课程程序" icon="laptop-code">
-    **Windows 电脑**
+  <Card title="Windows 电脑" icon="laptop-code">
+    **查看与修改课程程序**
 
     与树莓派接入同一 WiFi，在 VSCode 中远程查看、修改课程代码。
   </Card>
 
-  <Card title="运行课程程序" icon="microchip">
-    **树莓派**
+  <Card title="树莓派" icon="microchip">
+    **运行课程程序**
 
     用配套键鼠在屏幕上打开终端运行课程与 SDK，出厂已连接控制器。
   </Card>
 
-  <Card title="执行动作" icon="microchip">
-    **PyMotion Lite 控制器**
+  <Card title="PyMotion Lite 控制器" icon="microchip">
+    **执行动作**
 
     接收树莓派指令，执行运动并返回设备信息。
   </Card>
@@ -40,7 +40,9 @@ description: "安装 VSCode，通过 SSH 查看和修改课程代码，在树莓
 
 ### 2. 安装 VSCode 与扩展
 
-- 在 Windows 电脑打开 <a href="https://code.visualstudio.com/Download" target="_blank">VSCode 下载页面</a>，普通 Intel / AMD 64 位电脑选择 **Windows → User Installer → x64**，下载后按默认选项完成安装。已按 PyMotion Lite 使用手册的 <a href="../../py-motion-lite/2/01-development-environment" target="_blank">2.1</a> 安装 VSCode 的用户，可直接安装下方扩展。
+- 在 Windows 电脑打开 <a href="https://code.visualstudio.com/Download" target="_blank">VSCode 下载页面</a>，普通 Intel / AMD 64 位电脑选择 **Windows → User Installer → x64**，下载后按默认选项完成安装。
+
+   已按 PyMotion Lite 使用手册的 <a href="../../py-motion-lite/2/01-development-environment" target="_blank">2.1</a> 安装 VSCode 的用户，可直接安装下方扩展。
 
 - 在 VSCode 中按 `Ctrl + Shift + X` 搜索 **Remote - SSH**，选择 **Microsoft** 发布的版本，点击 **安装**。
 
@@ -64,13 +66,19 @@ description: "安装 VSCode，通过 SSH 查看和修改课程代码，在树莓
 换网络、重新开机或更换 Robot 后，应重新确认当前 IP，不能直接沿用截图或上次连接的地址。
 </Warning>
 
-- 在 Windows VSCode 中按 `Ctrl + Shift + P`，搜索并选择 `Remote-SSH: Add New SSH Host...`，输入连接命令并将示例 IP 替换为上方记录的当前地址，用户名有修改时也需相应替换，保存位置选择 Windows 当前用户目录下的 `.ssh/config`。
+- 在 Windows VSCode 中按 `Ctrl + Shift + P`，搜索并选择 `Remote-SSH: Add New SSH Host...`，输入连接命令并将示例 IP 替换为上方记录的当前地址。
+
+   用户名有修改时也需相应替换，保存位置选择 Windows 当前用户目录下的 `.ssh/config`。
 
    ```text
    ssh pymotion@192.168.1.78
    ```
 
-- 再次按 `Ctrl + Shift + P`，搜索并选择 `Remote-SSH: Connect to Host...`，选中刚添加的地址；系统类型选择 **Linux**，首次连接核对地址后选择 **Continue** 并输入树莓派登录密码。等待 VS Code Server 自动准备完成，左下角显示 **SSH: 实际IP** 后继续。以后连接时 IP 未变可直接选择已保存的主机，IP 改变则重新添加。
+- 再次按 `Ctrl + Shift + P`，搜索并选择 `Remote-SSH: Connect to Host...`，选中刚添加的地址；系统类型选择 **Linux**，首次连接核对地址后选择 **Continue** 并输入树莓派登录密码。
+
+   等待 VS Code Server 自动准备完成，左下角显示 **SSH: 实际IP** 后继续。
+
+   以后连接时 IP 未变可直接选择已保存的主机，IP 改变则重新添加。
 
 <Note title="连接失败时的检查顺序">
 **当连接出现问题时：** 先确认电脑与树莓派连接同一 WiFi、使用的是树莓派当前 IP；仍无法连接时，在树莓派屏幕上点击顶部的终端图标（黑色窗口图标），输入 `systemctl is-active ssh`，输出 `active` 表示 SSH 已启动。若未启动，执行 `sudo systemctl enable --now ssh` 开启服务并设置开机启动后重新连接；要求密码时输入树莓派登录密码（初始为 `1`），输入时不显示字符，输入完成后按回车。
@@ -94,7 +102,9 @@ description: "安装 VSCode，通过 SSH 查看和修改课程代码，在树莓
 
 ### 5. 修改代码与运行程序
 
-- 在 VSCode 远程窗口中可直接查看、修改课程代码，按 `Ctrl + S` 保存到树莓派；点击 **终端 → 新建终端** 打开远程终端，也可在其中用命令行编辑文件。**SSH 只用于查看和修改代码，例程不在远程终端里运行。**
+- 在 VSCode 远程窗口中可直接查看、修改课程代码，按 `Ctrl + S` 保存到树莓派；点击 **终端 → 新建终端** 打开远程终端，也可在其中用命令行编辑文件。
+
+   **SSH 只用于查看和修改代码，例程不在远程终端里运行。**
 
 - 用配套键鼠在树莓派屏幕上点击顶部的终端图标（黑色窗口图标）打开终端，也可以按 `Ctrl + Alt + T` 用键盘打开，终端默认位于 `lessons` 目录，提示符显示为：
 
@@ -102,20 +112,20 @@ description: "安装 VSCode，通过 SSH 查看和修改课程代码，在树莓
     pymotion@pymotion:~/Desktop/robot/lessons $
     ```
 
-- 无需激活环境或设置 Token，直接输入课程路径并按回车：
+- 无需激活环境或设置 Token，直接输入课程路径并按回车。文件名不必完整输入，输入前面的数字再按 `Tab` 就能补全：
 
     ```bash
     python 01_python_basics/01_connect_pymotion.py
     ```
 
-文件名不必完整输入，用 `Tab` 补全即可：输入 `python 01` 后按 `Tab`，终端补出 `01_python_basics/`；再输入 `0` 按 `Tab`，补出 `01_connect_pymotion.py`，然后按回车运行。有多个匹配项时，连续按 `Tab` 可在候选项中切换。
+   输入 `python 01` 按 `Tab` 补出 `01_python_basics/`，再输入 `0` 按 `Tab` 补出 `01_connect_pymotion.py`，然后按回车运行。有多个匹配项时，连续按 `Tab` 可在候选项中切换。
 
 ## 预期结果
 
-终端输出 Python、SDK 和设备信息，Python 路径指向 `robot/.venv/bin/python`：
+在树莓派终端输出 Python、SDK 和设备信息，Python 路径指向 `robot/.venv/bin/python`：
 
-<Frame caption="01 连接成功的实测输出，包含 Python 路径、SDK 版本和设备 ID">
-  <img src="/cn/ai-vision-robot/assets/remote-ssh-usb/usb-connection-result.png" alt="01 连接成功的实测输出，包含 Python 路径、SDK 版本和设备 ID" style={{ width: '100%', height: 'auto' }} />
+<Frame caption="01 在树莓派终端运行成功的实测输出，包含 Python 路径、SDK 版本和设备 ID">
+  <img src="/cn/ai-vision-robot/assets/remote-ssh-usb/pi-terminal-result.png" alt="01 在树莓派终端运行成功的实测输出，包含 Python 路径、SDK 版本和设备 ID" style={{ width: '100%', height: 'auto' }} />
 </Frame>
 
 设备 ID 以当前 Robot 的实际输出为准。
