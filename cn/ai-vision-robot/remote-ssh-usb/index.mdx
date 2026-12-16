@@ -13,19 +13,19 @@ description: "安装 VSCode，通过 SSH 查看和修改课程代码，在树莓
 设备连接关系如下：
 
 <CardGroup cols={3}>
-  <Card title="Windows 电脑" icon="laptop-code">
+  <Card title="Windows 电脑">
     **查看与修改课程程序**
 
     与树莓派接入同一 WiFi，在 VSCode 中远程查看、修改课程代码。
   </Card>
 
-  <Card title="树莓派" icon="microchip">
+  <Card title="树莓派">
     **运行课程程序**
 
     用配套键鼠在屏幕上打开终端运行课程与 SDK，出厂已连接控制器。
   </Card>
 
-  <Card title="PyMotion Lite 控制器" icon="microchip">
+  <Card title="PyMotion Lite 控制器">
     **执行动作**
 
     接收树莓派指令，执行运动并返回设备信息。
@@ -50,13 +50,13 @@ description: "安装 VSCode，通过 SSH 查看和修改课程代码，在树莓
      <img src="/cn/ai-vision-robot/assets/remote-ssh-usb/remote-ssh-extension.jpg" alt="Microsoft Remote - SSH 扩展及安装按钮" style={{ width: '100%', height: 'auto' }} />
    </Frame>
 
-### 3. 记录 IP 与远程登录
+### 3. 记录IP与VSCode连接
 
 <Note title="默认登录信息">
 树莓派初始用户名为 `pymotion`，初始密码为 `1`；若用户有修改则以新信息为准。
 </Note>
 
-- 开机联网后，从屏幕上的网络连接弹窗查看 IP，**建议拍照记录**；也可在树莓派本机终端执行 `hostname -I`，记录与电脑所在 WiFi 对应的 IPv4 地址。
+- 开机联网后，从屏幕上的网络连接弹窗查看 IP，**建议拍照记录**；也可按 `Ctrl + Alt + T` 打开终端，执行 `hostname -I` 记录与电脑所在 WiFi 对应的 IPv4 地址。
 
    <Frame caption="树莓派联网弹窗中的 IP 地址，图中地址仅为示例">
      <img src="/cn/ai-vision-robot/assets/remote-ssh-usb/wifi-ip-notification.jpg" alt="树莓派联网弹窗中的 IP 地址，图中地址仅为示例" style={{ width: '100%', height: 'auto' }} />
