@@ -29,6 +29,7 @@ class Camera:
             "received_at": None,                            # 收到最新图片的单调时间
         }
         self.is_running = False                             # True 让后台线程继续取图，False 让线程结束
+        self.last_frame_number = 0                          # 已经交付的帧号，避免同一帧重复处理
         self.capture = None                                 # 保存当前 VideoCapture，退出时需要释放
         self.thread = None                                  # 保存后台线程，退出时需要等待它结束
 
@@ -95,11 +96,11 @@ class Camera:
             self.capture = None`,
   folds: [
     { label: "def log_message(level, source, message):", from: 9, to: 12, defaultOpen: false },
-    { label: "    def __init__(self):", from: 20, to: 30, defaultOpen: false },
-    { label: "    def __enter__(self):", from: 32, to: 38, defaultOpen: false },
-    { label: "    def update_image(self):", from: 40, to: 61, defaultOpen: false },
-    { label: "    def latest(self, max_age=0.5):", from: 63, to: 77, defaultOpen: false },
-    { label: "    def show_image(self, image, window_name, scale):", from: 79, to: 84, defaultOpen: false },
-    { label: "    def __exit__(self, exc_type, exc_value, traceback):", from: 86, to: 92, defaultOpen: false },
+    { label: "    def __init__(self):", from: 20, to: 31, defaultOpen: false },
+    { label: "    def __enter__(self):", from: 33, to: 39, defaultOpen: false },
+    { label: "    def update_image(self):", from: 41, to: 62, defaultOpen: false },
+    { label: "    def latest(self, max_age=0.5):", from: 64, to: 78, defaultOpen: false },
+    { label: "    def show_image(self, image, window_name, scale):", from: 80, to: 85, defaultOpen: false },
+    { label: "    def __exit__(self, exc_type, exc_value, traceback):", from: 87, to: 93, defaultOpen: false },
   ],
 }
