@@ -1,0 +1,326 @@
+---
+title: "4.2 实时命令"
+---
+
+实时命令按已声明的 PWM 端口或 TTL ID 刷新位置和速度目标。会话建立后，调用 write() 才提交目标。
+
+舵机实时命令在 mini.control() 中执行。frequency 用于数据订阅，SDK 发送最新目标的最高频率约为 20 Hz。板卡按约 10 Hz 更新 TTL 实时目标。
+
+### 4.2.1 支持类型
+
+实时命令同样通过 mini.realtime.open() 创建会话，所有参数的完整说明见表 4-2。下文将 mini.realtime.open() 返回的 RealtimeSession 实例简写作 session。
+
+只发送实时命令时可保留 data_sources=()，用 command_targets 声明需要控制的舵机。
+
+command_targets 按名称声明命令通道。PWM 用端口号序列，TTL 用已声明模式的舵机对象序列。
+
+<div style={{margin: '1.5rem 0', overflowX: 'auto', width: '100%'}}>
+  <div style={{color: '#475569', fontSize: '0.92rem', fontWeight: 600, marginBottom: '0.15rem', textAlign: 'center'}}>表 4-9 实时命令通道</div>
+
+  <table width="100%" style={{borderCollapse: 'collapse', margin: '0 auto', width: '100%', minWidth: '100%', textAlign: 'left'}}>
+    <thead>
+      <tr>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>命令通道</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>端口或对象</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>输入范围</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>pwm_continuous_servos</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>PWM 端口 1～16</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>-100～100%</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>pwm_position_servos</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>PWM 端口 1～16</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>0～该端口 max_angle</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>ttl_position_servos</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>已配置的位置式 TTL 对象</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>0～该舵机 max_angle</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>ttl_speed_servos</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>已配置的速度式 TTL 对象</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>-100～100%</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+同一 PWM 端口或 TTL ID 只能登记在对应模式的一个通道内。PWM 两组总计最多 16 路，TTL 两组总计最多 16 只。每次 write() 填写对应通道已登记的目标。
+
+<div style={{margin: '1.5rem 0', overflowX: 'auto', width: '100%'}}>
+  <div style={{color: '#475569', fontSize: '0.92rem', fontWeight: 600, marginBottom: '0.15rem', textAlign: 'center'}}>表 4-10 实时命令通道对象 API 说明</div>
+
+  <table width="100%" style={{borderCollapse: 'collapse', margin: '0 auto', width: '100%', minWidth: '100%', textAlign: 'left'}}>
+    <thead>
+      <tr>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>API 或属性</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>输入参数</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>适用通道</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>说明</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>session.commands.\<channel></td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>无</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>已声明的通道</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>获取通道对象</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>channel.ports / channel.ids</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>无</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>PWM / TTL</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>读取配置的端口号或舵机 ID</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>channel.write(mapping, \*, valid_for)</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>mapping、valid_for</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>全部</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>提交一组最新目标。PWM 通道须填写 valid_for，TTL 通道默认 0.3 秒。</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>channel.stop()</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>无</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>全部</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>取消待发目标并停止该通道</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>channel.stats()</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>无</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>全部</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>读取累计 sent 和 replaced</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+也可以直接在 session 上按通道查询所登记的端口或 ID：
+
+<div style={{background: '#eff6ff', border: '1px solid #93c5fd', borderRadius: '4px', color: '#1d4ed8', display: 'inline-block', fontWeight: 700, fontSize: '0.78rem', lineHeight: 1.2, margin: '0.7rem 0 0.25rem', padding: '0.22rem 0.45rem'}}>API 签名</div>
+
+```python
+session.command_ports("pwm_position_servos")
+```
+
+通用方法，传入通道名进行查询，返回 tuple[int, ...]；通道未声明时返回空元组 ()。
+
+以下示例展示 command_targets 的典型声明方式：
+
+<div style={{background: '#f5f3ff', border: '1px solid #c4b5fd', borderRadius: '4px', color: '#5b21b6', display: 'inline-block', fontWeight: 700, fontSize: '0.78rem', lineHeight: 1.2, margin: '0.7rem 0 0.25rem', padding: '0.22rem 0.45rem'}}>会话内片段 · Python</div>
+
+```python
+ttl = mini.ttl_servo(1, mode="speed")
+command_targets = {
+    "pwm_position_servos": (3, 4),
+    "ttl_speed_servos": (ttl,),
+}
+```
+
+示例将板上编号 3、4 配置为位置式 PWM 通道，TTL ID 1 为速度通道。TTL 对象须在已取得控制权的区块内创建。
+
+### 4.2.2 TTL 舵机实时命令
+
+STS3215 支持位置和速度实时命令。先配置各舵机的工作模式，再通过对应通道刷新目标：
+
+<div style={{background: '#eff6ff', border: '1px solid #93c5fd', borderRadius: '4px', color: '#1d4ed8', display: 'inline-block', fontWeight: 700, fontSize: '0.78rem', lineHeight: 1.2, margin: '0.7rem 0 0.25rem', padding: '0.22rem 0.45rem'}}>API 签名</div>
+
+```python
+session.commands.ttl_position_servos.write(mapping, *, valid_for=0.3)
+session.commands.ttl_speed_servos.write(mapping, *, valid_for=0.3)
+```
+
+停止当前实时命令通道中已声明的 TTL 舵机时使用以下 API：
+
+<div style={{background: '#eff6ff', border: '1px solid #93c5fd', borderRadius: '4px', color: '#1d4ed8', display: 'inline-block', fontWeight: 700, fontSize: '0.78rem', lineHeight: 1.2, margin: '0.7rem 0 0.25rem', padding: '0.22rem 0.45rem'}}>API 签名</div>
+
+```python
+channel.stop()
+```
+
+mapping 与 valid_for 的完整说明见 4.2.4 节“write 通用参数”。
+
+<div style={{background: '#f0fdf4', border: '1px solid #86efac', borderRadius: '4px', color: '#166534', display: 'inline-block', fontWeight: 700, fontSize: '0.78rem', lineHeight: 1.2, margin: '0.7rem 0 0.25rem', padding: '0.22rem 0.45rem'}}>完整例程 · Python</div>
+
+```python
+import time
+import pymotion as pm
+
+with pm.lite_mini.connect(transport="usb") as mini:
+    with mini.control():
+        ttl = mini.ttl_servo(1, mode="speed")
+        with mini.realtime.open(
+            command_targets={"ttl_speed_servos": (ttl,)},
+        ) as session:
+            channel = session.commands.ttl_speed_servos
+            for _ in range(10):
+                channel.write({1: 30}, valid_for=0.3)
+                time.sleep(0.1)
+            channel.stop()
+```
+
+示例通过 USB 对 TTL ID 1 刷新 30% 速度目标，再停止。持续动作需要在有效期内刷新。
+
+### 4.2.3 PWM 舵机实时命令
+
+打开实时会话前，先用 mini.pwm_servo() 设置端口的工作模式。位置模式的 max_angle 应大于 0° 且不超过 360°，默认为 180°。打开会话后，通过以下 API 持续刷新目标角度或速度。
+
+<div style={{background: '#eff6ff', border: '1px solid #93c5fd', borderRadius: '4px', color: '#1d4ed8', display: 'inline-block', fontWeight: 700, fontSize: '0.78rem', lineHeight: 1.2, margin: '0.7rem 0 0.25rem', padding: '0.22rem 0.45rem'}}>API 签名</div>
+
+```python
+session.commands.pwm_continuous_servos.write(mapping, *, valid_for)
+session.commands.pwm_position_servos.write(mapping, *, valid_for)
+```
+
+mapping 与 valid_for 的完整说明见 4.2.4 节“write 通用参数”。
+
+<div style={{background: '#f0fdf4', border: '1px solid #86efac', borderRadius: '4px', color: '#166534', display: 'inline-block', fontWeight: 700, fontSize: '0.78rem', lineHeight: 1.2, margin: '0.7rem 0 0.25rem', padding: '0.22rem 0.45rem'}}>完整例程 · Python</div>
+
+```python
+import time
+import pymotion as pm
+
+# 打开实时命令会话
+with pm.lite_mini.connect(transport="usb") as mini:
+    with mini.control():
+        mini.pwm_servo(3, mode="position", max_angle=270)
+        mini.pwm_servo(4, mode="position", max_angle=180)
+        with mini.realtime.open(
+            command_targets={"pwm_position_servos": (3, 4)},
+        ) as session:
+            channel = session.commands.pwm_position_servos
+            channel.write({3: 60, 4: 120}, valid_for=1.2)
+            time.sleep(1.0)
+            channel.stop()
+```
+
+### 4.2.4 write 通用参数
+
+write() 提交目标字典和有效期。PWM 通道的 valid_for 为必填项。TTL 通道省略时采用 0.3 秒。
+
+<div style={{margin: '1.5rem 0', overflowX: 'auto', width: '100%'}}>
+  <div style={{color: '#475569', fontSize: '0.92rem', fontWeight: 600, marginBottom: '0.15rem', textAlign: 'center'}}>表 4-11 write 通用参数说明</div>
+
+  <table width="100%" style={{borderCollapse: 'collapse', margin: '0 auto', width: '100%', minWidth: '100%', textAlign: 'left'}}>
+    <thead>
+      <tr>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>参数</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>类型</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>范围</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>说明</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>mapping</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>dict\[int, number]</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>位置：0～max_angle；速度：-100～100%</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>按 PWM 端口号或 TTL ID 填写该通道的全部目标</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>valid_for</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>float</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>PWM：0.05～2.0 秒；TTL：0.1～1.0 秒（USB、Wi-Fi 通用）</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>目标有效时间。PWM 必填，TTL 默认 0.3 秒。持续运动时应在有效期内刷新目标。</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+write() 提交最新目标后返回 None。Wi-Fi 通过 UDP 发送 PWM 和 TTL 实时目标，TTL 总线端由板卡降频更新。
+
+### 4.2.5 命令统计
+
+可调用以下 API 读取实时命令通道的发送统计：
+
+<div style={{background: '#eff6ff', border: '1px solid #93c5fd', borderRadius: '4px', color: '#1d4ed8', display: 'inline-block', fontWeight: 700, fontSize: '0.78rem', lineHeight: 1.2, margin: '0.7rem 0 0.25rem', padding: '0.22rem 0.45rem'}}>API 签名</div>
+
+```python
+channel.stats()
+```
+
+stats() 返回 RealtimeCommandStats，记录本次会话的累计统计。
+
+<div style={{margin: '1.5rem 0', overflowX: 'auto', width: '100%'}}>
+  <div style={{color: '#475569', fontSize: '0.92rem', fontWeight: 600, marginBottom: '0.15rem', textAlign: 'center'}}>表 4-12 命令统计对象字段说明</div>
+
+  <table width="100%" style={{borderCollapse: 'collapse', margin: '0 auto', width: '100%', minWidth: '100%', textAlign: 'left'}}>
+    <thead>
+      <tr>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>字段</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>说明</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>sent</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>已发送命令数</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>replaced</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>被更新目标替换的待发送命令数</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+在已经打开的实时命令会话中，可按以下方式读取发送统计：
+
+<div style={{background: '#f5f3ff', border: '1px solid #c4b5fd', borderRadius: '4px', color: '#5b21b6', display: 'inline-block', fontWeight: 700, fontSize: '0.78rem', lineHeight: 1.2, margin: '0.7rem 0 0.25rem', padding: '0.22rem 0.45rem'}}>会话内片段 · Python</div>
+
+```python
+stats = session.commands.pwm_position_servos.stats()
+print(stats.sent)      # 已发送数量
+print(stats.replaced)  # 被新目标替换的数量
+```
+
+该示例读取命令统计，并输出已发送命令数和被新目标替换的命令数。
+
+### 4.2.6 数据与命令会话
+
+同一个实时会话可以同时订阅数据并声明命令通道。参数含义分别见 4.1.2 和 4.2.1，下面是使用示例。
+
+<div style={{background: '#f0fdf4', border: '1px solid #86efac', borderRadius: '4px', color: '#166534', display: 'inline-block', fontWeight: 700, fontSize: '0.78rem', lineHeight: 1.2, margin: '0.7rem 0 0.25rem', padding: '0.22rem 0.45rem'}}>完整例程 · Python</div>
+
+```python
+import pymotion as pm
+
+with pm.lite_mini.connect(transport="usb") as mini:
+    with mini.control():
+        with mini.realtime.open(
+            data_sources=("ultrasonic",),
+            command_targets={"pwm_position_servos": (1,)},
+            frequency="high",
+        ) as session:
+            channel = session.commands.pwm_position_servos
+            try:
+                for _ in range(100):
+                    event = session.data.read(timeout=0.1)
+                    if (event is None or not event.data.valid
+                            or event.age is None or event.age > 0.2):
+                        channel.stop()
+                        continue
+                    angle = 45 if event.data.distance < 200 else 90
+                    channel.write({1: angle}, valid_for=0.3)
+            finally:
+                channel.stop()
+```
+
+示例根据超声波距离，将编号 1 的 PWM 舵机目标在 45° 与 90° 之间切换。样本无效或过期时关闭该通道输出。

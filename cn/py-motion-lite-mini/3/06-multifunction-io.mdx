@@ -1,0 +1,87 @@
+---
+title: "3.6 多功能 IO 端口"
+---
+
+用 mini.gpio() 配置端口。板上丝印 NIO1～NIO4 与 port 编号 1～4 一一对应。mode 必填，调用后返回 GpioPort 对象。
+
+<div style={{background: '#eff6ff', border: '1px solid #93c5fd', borderRadius: '4px', color: '#1d4ed8', display: 'inline-block', fontWeight: 700, fontSize: '0.78rem', lineHeight: 1.2, margin: '0.7rem 0 0.25rem', padding: '0.22rem 0.45rem'}}>API 签名</div>
+
+```python
+mini.gpio(port, *, mode)
+```
+
+输出模式由板卡主动驱动引脚，可连接 3.3 V 逻辑输入或串有限流电阻的 LED。输入模式由板卡读取外部信号，信号电压应在 0～3.3 V 范围内，外部电路与板卡共地。配置端口和写入电平都在 with mini.control(): 内执行。
+
+<div style={{background: '#eff6ff', border: '1px solid #93c5fd', borderRadius: '4px', color: '#1d4ed8', display: 'inline-block', fontWeight: 700, fontSize: '0.78rem', lineHeight: 1.2, margin: '0.7rem 0 0.25rem', padding: '0.22rem 0.45rem'}}>API 签名</div>
+
+```python
+gpio.write(True)   # 高电平，等同于 gpio.on()
+gpio.write(False)  # 低电平，等同于 gpio.off()
+gpio.read()  # 布尔值
+gpio.read()   # 电压，单位 V
+```
+
+<div style={{margin: '1.5rem 0', overflowX: 'auto', width: '100%'}}>
+  <div style={{color: '#475569', fontSize: '0.92rem', fontWeight: 600, marginBottom: '0.15rem', textAlign: 'center'}}>表 3-29 多功能 IO 端口工作模式</div>
+
+  <table width="100%" style={{borderCollapse: 'collapse', margin: '0 auto', width: '100%', minWidth: '100%', textAlign: 'left'}}>
+    <thead>
+      <tr>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>mode</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>端口</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>信号行为</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>使用方式</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>output</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>1～4</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>主动输出 3.3 V 逻辑电平</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>配置后为低电平，用 write() 或 on() / off() 设置电平，停止后切回高阻态</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>input</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>1～4</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>内部下拉，读取高低电平</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>read() 返回布尔值，悬空时默认读到低电平</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>analog</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>1、2</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>测量 0～3.3 V 电压</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>read() 返回浮点数，单位 V，首次读取自动校准 ADC</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>disabled</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>1～4</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>高阻态</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>释放引脚</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div style={{background: '#f0fdf4', border: '1px solid #86efac', borderRadius: '4px', color: '#166534', display: 'inline-block', fontWeight: 700, fontSize: '0.78rem', lineHeight: 1.2, margin: '0.7rem 0 0.25rem', padding: '0.22rem 0.45rem'}}>完整例程 · Python</div>
+
+```python
+import time
+import pymotion as pm
+
+with pm.lite_mini.connect(transport="usb") as mini:
+    with mini.control():
+        output = mini.gpio(3, mode="output")
+        digital_input = mini.gpio(4, mode="input")
+        analog_input = mini.gpio(1, mode="analog")
+        try:
+            output.write(True)
+            time.sleep(1.0)
+        finally:
+            output.off()
+        print("数字输入", digital_input.read())
+        print(f"模拟输入 {analog_input.read():.3f} V")
+```

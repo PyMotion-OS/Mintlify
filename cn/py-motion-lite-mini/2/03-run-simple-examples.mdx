@@ -1,0 +1,123 @@
+---
+title: "2.3 简单例程运行"
+---
+
+本节通过 Quick Start 例程验证连接及位置式 PWM 舵机控制。之后可按第 3 章接入其他舵机或传感器。
+
+### 2.3.1 确认连接
+
+在 VS Code 中打开 Mini 快速上手目录的 02-connection.py，或在 Windows 的 SDK 工程根目录执行以下命令。
+
+<div style={{background: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: '4px', color: '#334155', display: 'inline-block', fontWeight: 700, fontSize: '0.78rem', lineHeight: 1.2, margin: '0.7rem 0 0.25rem', padding: '0.22rem 0.45rem'}}>终端命令</div>
+
+```cmd
+python examples\quick-start\02-connection.py
+```
+
+在 Ubuntu 或树莓派的 SDK 工程根目录执行以下命令。
+
+<div style={{background: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: '4px', color: '#334155', display: 'inline-block', fontWeight: 700, fontSize: '0.78rem', lineHeight: 1.2, margin: '0.7rem 0 0.25rem', padding: '0.22rem 0.45rem'}}>终端命令</div>
+
+```bash
+python examples/mini-quick-start/02-connection.py
+```
+
+注意：运行本例程前，请确认已按 2.1 节完成 SDK 安装、已设置 PYMOTION_AUTH_TOKEN 环境变量、USB 线已连接设备与电脑，并且设备已上电。
+
+<div style={{margin: '1.5rem 0', overflowX: 'auto', width: '100%'}}>
+  <div style={{color: '#475569', fontSize: '0.92rem', fontWeight: 600, marginBottom: '0.15rem', textAlign: 'center'}}>表 2-5 连接结果字段</div>
+
+  <table width="100%" style={{borderCollapse: 'collapse', margin: '0 auto', width: '100%', minWidth: '100%', textAlign: 'left'}}>
+    <thead>
+      <tr>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>字段</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>说明</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>PyMotion Lite Mini SDK</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>当前加载的 Mini SDK 版本。</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>Connecting to PyMotion Lite Mini over USB...</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>正在尝试通过 USB 建立连接。</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>Connected device</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>已连接板卡的 12 位设备 ID。</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>Transport</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>本次连接方式。运行本例时显示 usb。</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>Connection closed.</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>例程已正常关闭连接。</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div style={{margin: '1.5rem 0', overflowX: 'auto', width: '100%'}}>
+  <div style={{color: '#475569', fontSize: '0.92rem', fontWeight: 600, marginBottom: '0.15rem', textAlign: 'center'}}>表 2-6 连接常见错误</div>
+
+  <table width="100%" style={{borderCollapse: 'collapse', margin: '0 auto', width: '100%', minWidth: '100%', textAlign: 'left'}}>
+    <thead>
+      <tr>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>报错</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>可能原因</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>解决方法</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>AuthenticationError</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>Token 不匹配</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>检查 Token 是否与设备配置一致</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>DeviceNotFoundError</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>设备未找到</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>检查 USB 线是否支持数据传输</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>MultipleDevicesFoundError</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>发现多台设备</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>指定 device_id 参数，见 2.2 节</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### 2.3.2 第一次控制 PWM 舵机
+
+断电后，将一只 0～180° 位置式 PWM 舵机接到板上编号 1 的 PWM 接口。按舵机规格核对信号、供电和地的线序。
+
+在 VS Code 中打开 Mini 快速上手目录的 03-pwm-servo.py，或在 SDK 工程根目录按系统执行以下命令。
+
+<div style={{background: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: '4px', color: '#334155', display: 'inline-block', fontWeight: 700, fontSize: '0.78rem', lineHeight: 1.2, margin: '0.7rem 0 0.25rem', padding: '0.22rem 0.45rem'}}>Windows 终端命令</div>
+
+```cmd
+python examples\quick-start\03-pwm-servo.py
+```
+
+<div style={{background: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: '4px', color: '#334155', display: 'inline-block', fontWeight: 700, fontSize: '0.78rem', lineHeight: 1.2, margin: '0.7rem 0 0.25rem', padding: '0.22rem 0.45rem'}}>Ubuntu 或树莓派终端命令</div>
+
+```bash
+python examples/mini-quick-start/03-pwm-servo.py
+```
+
+运行前固定板卡和舵机，卸下负载，清空运动范围，确认可随时切断执行器电源。
+
+舵机先转到 45°，再转到 135°。程序下发每个目标后等待约 1.5 秒，最后关闭 PWM 输出。
+
+终端依次显示“Moving S1 to 45 degrees...”“Moving S1 to 135 degrees...”和“PWM output disabled on S1.”。

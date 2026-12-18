@@ -1,0 +1,524 @@
+---
+title: "3.3 传感器"
+---
+
+IMU、环境光、颜色模块和 OLED 共用板卡 I²C 总线。断电后按丝印接线。3V3 接模块的 3.3 V 电源端，SCL 接时钟端，SDA 接数据端，GND 接地端。
+
+### 3.3.1 综合读取与单项读取
+
+一次读取常用传感器时使用以下综合接口：
+
+<div style={{background: '#eff6ff', border: '1px solid #93c5fd', borderRadius: '4px', color: '#1d4ed8', display: 'inline-block', fontWeight: 700, fontSize: '0.78rem', lineHeight: 1.2, margin: '0.7rem 0 0.25rem', padding: '0.22rem 0.45rem'}}>API 签名</div>
+
+```python
+mini.sensors(*, max_age=0.5)
+```
+
+只需要某一类数据时，可调用以下单项读取 API。它们使用相同的 max_age 参数，因此集中列出：
+
+<div style={{background: '#eff6ff', border: '1px solid #93c5fd', borderRadius: '4px', color: '#1d4ed8', display: 'inline-block', fontWeight: 700, fontSize: '0.78rem', lineHeight: 1.2, margin: '0.7rem 0 0.25rem', padding: '0.22rem 0.45rem'}}>API 签名</div>
+
+```python
+mini.imu(*, max_age=0.5)
+mini.ultrasonic(*, max_age=0.5)
+mini.ambient_light(*, max_age=0.5)
+mini.color(*, max_age=0.5)
+```
+
+<div style={{margin: '1.5rem 0', overflowX: 'auto', width: '100%'}}>
+  <div style={{color: '#475569', fontSize: '0.92rem', fontWeight: 600, marginBottom: '0.15rem', textAlign: 'center'}}>表 3-14 传感器读取 API 参数说明</div>
+
+  <table width="100%" style={{borderCollapse: 'collapse', margin: '0 auto', width: '100%', minWidth: '100%', textAlign: 'left'}}>
+    <thead>
+      <tr>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>参数</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>类型</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>默认值或范围</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>说明</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>max_age</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>float</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>0.5；0～10 秒</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>允许的最大数据年龄</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+sensors() 返回 SensorObservation，包含 IMU、超声波、环境光和颜色读数。也可以通过各单项接口分别读取。
+
+<div style={{background: '#f0fdf4', border: '1px solid #86efac', borderRadius: '4px', color: '#166534', display: 'inline-block', fontWeight: 700, fontSize: '0.78rem', lineHeight: 1.2, margin: '0.7rem 0 0.25rem', padding: '0.22rem 0.45rem'}}>完整例程 · Python</div>
+
+```python
+import pymotion as pm
+
+with pm.lite_mini.connect(transport="usb") as mini:
+    data = mini.sensors()
+    print(data.imu)
+    print(data.ultrasonic)
+    print(data.ambient_light)
+    print(data.color)
+```
+
+### 3.3.2 有效性
+
+使用数值前，先检查 valid；再结合 state 和 age 判断数据状态及新鲜程度。未接入、失效或过期的数据不能当作 0，也不能当作正常测量值参与控制。max_age 是程序允许的数据年龄上限，不是传感器采样周期。读取或通信异常应按第 5 章处理。
+
+<div style={{margin: '1.5rem 0', overflowX: 'auto', width: '100%'}}>
+  <div style={{color: '#475569', fontSize: '0.92rem', fontWeight: 600, marginBottom: '0.15rem', textAlign: 'center'}}>表 3-15 传感器有效性字段</div>
+
+  <table width="100%" style={{borderCollapse: 'collapse', margin: '0 auto', width: '100%', minWidth: '100%', textAlign: 'left'}}>
+    <thead>
+      <tr>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>字段</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>说明</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>valid</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>读数是否可用</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>state</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>读数状态</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>age</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>数据年龄，单位秒</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div style={{background: '#f0fdf4', border: '1px solid #86efac', borderRadius: '4px', color: '#166534', display: 'inline-block', fontWeight: 700, fontSize: '0.78rem', lineHeight: 1.2, margin: '0.7rem 0 0.25rem', padding: '0.22rem 0.45rem'}}>完整例程 · Python</div>
+
+```python
+import pymotion as pm
+
+with pm.lite_mini.connect(transport="usb") as mini:
+    reading = mini.ultrasonic()
+    if reading.valid:
+        print(reading.distance)  # 仅在有效时使用数值
+```
+
+### 3.3.3 IMU
+
+配套 IMU 通过 I²C 接入。板卡的 3V3 接模块的 3.3 V 电源端，SCL、SDA、GND 分别接模块的时钟、数据和地。
+
+<img
+  src="/PyMotionLiteMini_UserManual_Image/Image-3-3.jpeg"
+  alt="图 3-3 IMU 模块连接示意图"
+  style={{display: 'block', margin: '0 auto', maxWidth: 'min(100%, 850px)', height: 'auto'}}
+  className="mx-auto"
+/>
+
+<div style={{color: '#475569', fontSize: '0.92rem', margin: '0.35rem 0 1rem', textAlign: 'center'}}>图 3-3 IMU 模块连接示意图</div>
+
+可调用以下 API 读取六轴 IMU 数据：
+
+<div style={{background: '#eff6ff', border: '1px solid #93c5fd', borderRadius: '4px', color: '#1d4ed8', display: 'inline-block', fontWeight: 700, fontSize: '0.78rem', lineHeight: 1.2, margin: '0.7rem 0 0.25rem', padding: '0.22rem 0.45rem'}}>API 签名</div>
+
+```python
+mini.imu(*, max_age=0.5)
+```
+
+<div style={{margin: '1.5rem 0', overflowX: 'auto', width: '100%'}}>
+  <div style={{color: '#475569', fontSize: '0.92rem', fontWeight: 600, marginBottom: '0.15rem', textAlign: 'center'}}>表 3-16 imu() 参数说明</div>
+
+  <table width="100%" style={{borderCollapse: 'collapse', margin: '0 auto', width: '100%', minWidth: '100%', textAlign: 'left'}}>
+    <thead>
+      <tr>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>参数</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>类型</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>默认值或范围</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>说明</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>max_age</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>float</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>0.5；0～10 秒</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>允许的最大数据年龄</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+imu() 返回 ImuReading 对象。
+
+<div style={{margin: '1.5rem 0', overflowX: 'auto', width: '100%'}}>
+  <div style={{color: '#475569', fontSize: '0.92rem', fontWeight: 600, marginBottom: '0.15rem', textAlign: 'center'}}>表 3-17 IMU 数据字段说明</div>
+
+  <table width="100%" style={{borderCollapse: 'collapse', margin: '0 auto', width: '100%', minWidth: '100%', textAlign: 'left'}}>
+    <thead>
+      <tr>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>字段</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>说明</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>acceleration</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>x、y、z 加速度，单位 mm/s²</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>angular_velocity</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>x、y、z 角速度，单位 rad/s</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>orientation</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>roll 和 pitch，单位度</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>valid</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>读数是否有效；仅 True 时数据字段可用于控制</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>state</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>"valid"、"stale"、"unavailable" 或 "error"</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>age</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>样本年龄，单位秒；未知时为 None</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div style={{background: '#f0fdf4', border: '1px solid #86efac', borderRadius: '4px', color: '#166534', display: 'inline-block', fontWeight: 700, fontSize: '0.78rem', lineHeight: 1.2, margin: '0.7rem 0 0.25rem', padding: '0.22rem 0.45rem'}}>完整例程 · Python</div>
+
+```python
+import pymotion as pm
+
+with pm.lite_mini.connect(transport="usb") as mini:
+    imu = mini.imu()
+    if imu.valid:
+        print(imu.acceleration.x)      # X 轴加速度
+        print(imu.orientation.roll)    # 横滚角
+```
+
+### 3.3.4 超声波
+
+超声波模块使用 3.3 V 供电并与板卡共地。TRIG 接 IO8，ECHO 接 IO5。
+
+<img
+  src="/PyMotionLiteMini_UserManual_Image/Image-3-4.jpeg"
+  alt="图 3-4 超声波模块接线示意图"
+  style={{display: 'block', margin: '0 auto', maxWidth: 'min(100%, 850px)', height: 'auto'}}
+  className="mx-auto"
+/>
+
+<div style={{color: '#475569', fontSize: '0.92rem', margin: '0.35rem 0 1rem', textAlign: 'center'}}>图 3-4 超声波模块接线示意图</div>
+
+可调用以下 API 读取超声波传感器测得的距离：
+
+<div style={{background: '#eff6ff', border: '1px solid #93c5fd', borderRadius: '4px', color: '#1d4ed8', display: 'inline-block', fontWeight: 700, fontSize: '0.78rem', lineHeight: 1.2, margin: '0.7rem 0 0.25rem', padding: '0.22rem 0.45rem'}}>API 签名</div>
+
+```python
+mini.ultrasonic(*, max_age=0.5)
+```
+
+<div style={{margin: '1.5rem 0', overflowX: 'auto', width: '100%'}}>
+  <div style={{color: '#475569', fontSize: '0.92rem', fontWeight: 600, marginBottom: '0.15rem', textAlign: 'center'}}>表 3-18 ultrasonic() 参数说明</div>
+
+  <table width="100%" style={{borderCollapse: 'collapse', margin: '0 auto', width: '100%', minWidth: '100%', textAlign: 'left'}}>
+    <thead>
+      <tr>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>参数</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>类型</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>默认值或范围</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>说明</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>max_age</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>float</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>0.5；0～10 秒</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>允许的最大数据年龄</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+ultrasonic() 返回 UltrasonicReading 对象。
+
+<div style={{margin: '1.5rem 0', overflowX: 'auto', width: '100%'}}>
+  <div style={{color: '#475569', fontSize: '0.92rem', fontWeight: 600, marginBottom: '0.15rem', textAlign: 'center'}}>表 3-19 超声波数据字段说明</div>
+
+  <table width="100%" style={{borderCollapse: 'collapse', margin: '0 auto', width: '100%', minWidth: '100%', textAlign: 'left'}}>
+    <thead>
+      <tr>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>字段</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>说明</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>distance</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>距离，单位 mm</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>valid</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>读数是否有效；仅 True 时数据字段可用于控制</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>state</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>"valid"、"no_echo"、"stale"、"unavailable" 或 "error"；"no_echo" 表示未收到有效回波</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>age</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>样本年龄，单位秒；未知时为 None</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div style={{background: '#f0fdf4', border: '1px solid #86efac', borderRadius: '4px', color: '#166534', display: 'inline-block', fontWeight: 700, fontSize: '0.78rem', lineHeight: 1.2, margin: '0.7rem 0 0.25rem', padding: '0.22rem 0.45rem'}}>完整例程 · Python</div>
+
+```python
+import pymotion as pm
+
+with pm.lite_mini.connect(transport="usb") as mini:
+    reading = mini.ultrasonic()
+    if reading.valid:
+        print(reading.distance, "mm")  # 输出距离
+```
+
+### 3.3.5 环境光与颜色
+
+环境光模块和颜色模块共用板卡 I²C 接口。3V3 接模块的 3.3 V 电源端，SCL、SDA、GND 分别接模块的时钟、数据和地。
+
+<img
+  src="/PyMotionLiteMini_UserManual_Image/Image-3-5.jpeg"
+  alt="图 3-5 环境光传感模块接线示意图"
+  style={{display: 'block', margin: '0 auto', maxWidth: 'min(100%, 850px)', height: 'auto'}}
+  className="mx-auto"
+/>
+
+<div style={{color: '#475569', fontSize: '0.92rem', margin: '0.35rem 0 1rem', textAlign: 'center'}}>图 3-5 环境光传感模块接线示意图</div>
+
+<img
+  src="/PyMotionLiteMini_UserManual_Image/Image-3-6.jpeg"
+  alt="图 3-6 颜色传感器接线示意图"
+  style={{display: 'block', margin: '0 auto', maxWidth: 'min(100%, 850px)', height: 'auto'}}
+  className="mx-auto"
+/>
+
+<div style={{color: '#475569', fontSize: '0.92rem', margin: '0.35rem 0 1rem', textAlign: 'center'}}>图 3-6 颜色传感器接线示意图</div>
+
+<div style={{background: '#eff6ff', border: '1px solid #93c5fd', borderRadius: '4px', color: '#1d4ed8', display: 'inline-block', fontWeight: 700, fontSize: '0.78rem', lineHeight: 1.2, margin: '0.7rem 0 0.25rem', padding: '0.22rem 0.45rem'}}>API 签名</div>
+
+```python
+mini.ambient_light(*, max_age=0.5)
+mini.color(*, max_age=0.5)
+```
+
+<div style={{margin: '1.5rem 0', overflowX: 'auto', width: '100%'}}>
+  <div style={{color: '#475569', fontSize: '0.92rem', fontWeight: 600, marginBottom: '0.15rem', textAlign: 'center'}}>表 3-20 环境光与颜色传感器 API 参数说明</div>
+
+  <table width="100%" style={{borderCollapse: 'collapse', margin: '0 auto', width: '100%', minWidth: '100%', textAlign: 'left'}}>
+    <thead>
+      <tr>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>参数</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>类型</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>默认值或范围</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>说明</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>max_age</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>float</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>0.5；0～10 秒</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>允许的最大数据年龄</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+ambient_light() 返回 AmbientLightReading 对象；color() 返回 ColorReading 对象。
+
+<div style={{margin: '1.5rem 0', overflowX: 'auto', width: '100%'}}>
+  <div style={{color: '#475569', fontSize: '0.92rem', fontWeight: 600, marginBottom: '0.15rem', textAlign: 'center'}}>环境光传感器 AmbientLightReading 返回字段</div>
+
+  <table width="100%" style={{borderCollapse: 'collapse', margin: '0 auto', width: '100%', minWidth: '100%', textAlign: 'left'}}>
+    <thead>
+      <tr>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>字段</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>说明</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>illuminance</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>照度，单位 lux</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>valid</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>读数是否有效；仅 True 时数据字段可用于控制</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>state</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>"valid"、"stale"、"unavailable" 或 "error"</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>age</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>样本年龄，单位秒；未知时为 None</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div style={{margin: '1.5rem 0', overflowX: 'auto', width: '100%'}}>
+  <div style={{color: '#475569', fontSize: '0.92rem', fontWeight: 600, marginBottom: '0.15rem', textAlign: 'center'}}>颜色传感器 ColorReading 返回字段</div>
+
+  <table width="100%" style={{borderCollapse: 'collapse', margin: '0 auto', width: '100%', minWidth: '100%', textAlign: 'left'}}>
+    <thead>
+      <tr>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>字段</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>说明</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>clear</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>无滤色通道原始值</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>red / green / blue</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>颜色通道原始值</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>valid</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>读数是否有效；仅 True 时数据字段可用于控制</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>state</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>"valid"、"stale"、"unavailable" 或 "error"</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>age</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>样本年龄，单位秒；未知时为 None</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div style={{background: '#f0fdf4', border: '1px solid #86efac', borderRadius: '4px', color: '#166534', display: 'inline-block', fontWeight: 700, fontSize: '0.78rem', lineHeight: 1.2, margin: '0.7rem 0 0.25rem', padding: '0.22rem 0.45rem'}}>完整例程 · Python</div>
+
+```python
+import pymotion as pm
+
+# 读取环境光与颜色数据
+with pm.lite_mini.connect(transport="usb") as mini:
+    light = mini.ambient_light()
+    color = mini.color()
+    if light.valid:
+        print(light.illuminance, "lux")
+    if color.valid:
+        print(color.red, color.green, color.blue)
+```
+
+### 3.3.6 电源测量
+
+使用以下 API 读取输入电压和整板供电电流：
+
+<div style={{background: '#eff6ff', border: '1px solid #93c5fd', borderRadius: '4px', color: '#1d4ed8', display: 'inline-block', fontWeight: 700, fontSize: '0.78rem', lineHeight: 1.2, margin: '0.7rem 0 0.25rem', padding: '0.22rem 0.45rem'}}>API 签名</div>
+
+```python
+mini.power(*, max_age=1.0)
+```
+
+<div style={{margin: '1.5rem 0', overflowX: 'auto', width: '100%'}}>
+  <div style={{color: '#475569', fontSize: '0.92rem', fontWeight: 600, marginBottom: '0.15rem', textAlign: 'center'}}>表 3-21 电源测量 API 参数说明</div>
+
+  <table width="100%" style={{borderCollapse: 'collapse', margin: '0 auto', width: '100%', minWidth: '100%', textAlign: 'left'}}>
+    <thead>
+      <tr>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>参数</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>类型</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>默认值或范围</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>说明</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>max_age</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>float</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>1.0；0～10 秒</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>允许的最大数据年龄</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div style={{margin: '1.5rem 0', overflowX: 'auto', width: '100%'}}>
+  <div style={{color: '#475569', fontSize: '0.92rem', fontWeight: 600, marginBottom: '0.15rem', textAlign: 'center'}}>表 3-22 电源数据字段说明</div>
+
+  <table width="100%" style={{borderCollapse: 'collapse', margin: '0 auto', width: '100%', minWidth: '100%', textAlign: 'left'}}>
+    <thead>
+      <tr>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>字段</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>说明</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>voltage</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>板卡输入电压，单位 V。无有效数据时为 None。</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>current</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>整板供电电流，单位 A；无有效数据时为 None</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div style={{background: '#f0fdf4', border: '1px solid #86efac', borderRadius: '4px', color: '#166534', display: 'inline-block', fontWeight: 700, fontSize: '0.78rem', lineHeight: 1.2, margin: '0.7rem 0 0.25rem', padding: '0.22rem 0.45rem'}}>完整例程 · Python</div>
+
+```python
+import pymotion as pm
+
+with pm.lite_mini.connect(transport="usb") as mini:
+    power = mini.power()
+    if power.voltage is not None:
+        print(power.voltage, "V")
+    if power.current is not None:
+        print(power.current, "A")
+```
