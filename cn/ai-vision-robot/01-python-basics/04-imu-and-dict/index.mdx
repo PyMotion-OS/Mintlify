@@ -1,0 +1,71 @@
+---
+title: "1.4 IMU 与字典"
+description: "读一次 IMU，把加速度、角速度和姿态装进同一个字典，再按名字逐项打印"
+---
+
+import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
+import { imuAndDict } from "/cn/ai-vision-robot/snippets/code/01-04-imu-and-dict.jsx"
+
+## 前置条件
+
+- Robot 通信正常（参考 <a href="../01-connect-wifi/index" target="_blank">1.1</a>，能打印出设备 ID）
+- 连接方式沿用 1.1：用配套键鼠在树莓派屏幕上打开终端运行。
+
+## 关键函数
+
+| 函数 / 语法 | 说明 |
+| --- | --- |
+| `robot.imu(max_age=0.5)` | 读一次 IMU（惯性测量单元），一次取回加速度、角速度和姿态；只读传感器，不用先拿控制权 |
+| `{键: 值, ...}` | 字典：用键名把同一来源、不同含义的三组数据装在一起，取的时候按名字取 |
+| `imu_data.items()` | 一次取出字典里的每个「键 + 值」，配合 `for` 逐个打印 |
+
+IMU 的英文全称是 Inertial Measurement Unit，即惯性测量单元：靠加速度计和陀螺仪感知机器人自身的姿态变化。
+
+## 完整示例
+
+代码比较长，可以按住 Ctrl 滚动鼠标滚轮左右查看。
+
+<Tabs>
+  <Tab title="代码">
+
+    <CodeFold
+      docs={[
+      { label: "main", doc: "连接后读一次 IMU\n把加速度、角速度、姿态装进字典\n再按名字逐项打印" },
+      { label: "robot.imu", doc: "读一次 IMU 数据\n返回加速度、角速度和姿态\n只读，不用拿控制权" },
+      { label: "imu_data", doc: "用字典把三组数据装在一起\n键是名字，值是数据\n取的时候按名字取" },
+      { label: "items", doc: "遍历字典\n每次拿到键和值\n值是 None 时提示不可用" },
+      ]}
+      {...imuAndDict}
+    />
+
+  </Tab>
+  <Tab title="结果预览">
+
+    ```text
+    acceleration: (x=0.02, y=-0.01, z=9.81)
+    angular_velocity: (x=0.00, y=0.00, z=0.01)
+    orientation: (roll=0.10, pitch=-0.05)
+    ```
+
+    数值为示例，以实际姿态为准；某项读不到时该行显示 `unavailable`。
+
+  </Tab>
+</Tabs>
+
+### 运行方式
+
+```bash
+python 01_python_basics/04_imu_and_dict.py
+```
+
+## 参数说明
+
+| 名称 | 类型 | 默认值或范围 | 作用 |
+| --- | --- | --- | --- |
+| `max_age` | float | 默认 0.5，范围 0～10 秒 | 允许的最大数据年龄，超过就重新读 |
+| `imu.acceleration` | x、y、z | mm/s² | 三轴加速度 |
+| `imu.angular_velocity` | x、y、z | rad/s | 三轴角速度 |
+| `imu.orientation` | roll、pitch | 度 | 横滚角与俯仰角 |
+| `imu.valid` | bool | `True` / `False` | 读数是否有效，仅 `True` 时数据可用于控制 |
+| `imu.state` | str | `valid` / `stale` / `unavailable` / `error` | 数据状态 |
+| `imu.age` | float / None | 秒 | 数据有多旧，未知时为 `None` |

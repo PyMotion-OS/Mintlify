@@ -11,7 +11,7 @@ import { CopySkill } from "/cn/ai-vision-robot/components/copy-skill.jsx"
 
 - 连接 Robot，读取它的设备信息
 - 认识 Robot 的硬件模块：超声波、循迹、电池、电机、舵机
-- 读取传感器数据（超声波、循迹、电池电压）
+- 读取传感器数据（超声波、循迹、电池电压、IMU 姿态）
 - 控制电机前进、后退，控制舵机转到指定角度
 - 用循环持续采样、用函数封装判断逻辑、用 `with` 保证异常时设备被正确释放
 
@@ -24,16 +24,17 @@ import { CopySkill } from "/cn/ai-vision-robot/components/copy-skill.jsx"
 | <a href="./01-connect-wifi/index" target="_blank">1.1 连接 Robot</a> | `connect()`、设备信息 | 连接 Robot，确认环境和设备都正常 |
 | <a href="./02-variables-and-conditions/index" target="_blank">1.2 超声波测距</a> | 读超声波 + `if/elif/else` 判断 | 把前方距离分成"过近/正常"，无效读数单独处理 |
 | <a href="./03-loops-and-lists/index" target="_blank">1.3 循迹与循环</a> | `for` 循环持续采样五路循迹 | 攒一段循迹数据看趋势 |
-| <a href="./04-functions-and-parameters/index" target="_blank">1.4 电压与函数</a> | 读电池电压 + 封装判断函数 | 把判断逻辑写成一个可复用的函数 |
-| <a href="./05-exceptions-and-cleanup/index" target="_blank">1.5 状态与异常清理</a> | `try/except/finally` 读状态包 | 通信中断、Ctrl-C 都能干净退出 |
-| <a href="./06-class-and-with/index" target="_blank">1.6 电机与类</a> | `class` 封装电机启停 | 让电机前进、后退，进出自动停机 |
-| <a href="./07-servo-move/index" target="_blank">1.7 舵机移动</a> | PWM 舵机转角度 + `time.monotonic()` | 控制两个舵机转到指定角度，并测出动作耗时 |
+| <a href="./04-imu-and-dict/index" target="_blank">1.4 IMU 与字典</a> | `robot.imu()` + 字典整理三组数据 | 读出加速度、角速度和姿态，按键名存取 |
+| <a href="./05-functions-and-parameters/index" target="_blank">1.5 电压与函数</a> | 读电池电压 + 封装判断函数 | 把判断逻辑写成一个可复用的函数 |
+| <a href="./06-exceptions-and-cleanup/index" target="_blank">1.6 状态与异常清理</a> | `try/except/finally` 读状态包 | 通信中断、Ctrl-C 都能干净退出 |
+| <a href="./07-class-and-with/index" target="_blank">1.7 电机与类</a> | `class` 封装电机启停 | 让电机前进、后退，进出自动停机 |
+| <a href="./08-servo-move/index" target="_blank">1.8 舵机移动</a> | PWM 舵机转角度 + `time.monotonic()` | 控制两个舵机转到指定角度，并测出动作耗时 |
 
 ## 学习建议
 
 1. 从 1.1 起，用配套键鼠在树莓派屏幕上打开终端，在出厂预置的 `lessons` 目录中运行课程文件
 2. 每个例程先跑通再改参数，改完再运行一次，观察输出变化
-3. 建议按顺序完成，不要跳过——1.3 的列表、1.4 的函数、1.6 的控制权会在后续模块大量复用
+3. 建议按顺序完成，不要跳过——1.3 的列表、1.5 的函数、1.7 的控制权会在后续模块大量复用
 
 ## 让 AI 帮你操作 Robot
 

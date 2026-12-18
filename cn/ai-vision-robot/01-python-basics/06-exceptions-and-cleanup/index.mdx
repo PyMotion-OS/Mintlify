@@ -1,10 +1,10 @@
 ---
-title: "1.5 状态与异常清理"
+title: "1.6 状态与异常清理"
 description: "每秒打印一次机器人状态包；中途按 Ctrl-C 或连接断开，程序都说一句发生了什么，然后干净退出"
 ---
 
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
-import { exceptionsAndCleanup } from "/cn/ai-vision-robot/snippets/code/01-05-exceptions-and-cleanup.jsx"
+import { exceptionsAndCleanup } from "/cn/ai-vision-robot/snippets/code/01-06-exceptions-and-cleanup.jsx"
 
 ## 前置条件
 
@@ -20,7 +20,7 @@ import { exceptionsAndCleanup } from "/cn/ai-vision-robot/snippets/code/01-05-ex
 | `try / except / finally` | 三种收尾：出错接住、最后一定执行 |
 | `except KeyboardInterrupt` | Ctrl-C 也是一种异常，可以接住 |
 
-这里故意不用 `with`（1.1 那种自动收尾写法），改成手动 `try/finally`——为了看见 `finally` 存在的理由：不管程序怎么结束（跑完、被打断、出错），`finally` 里的代码一定会执行。`with` 的机制 1.6 讲。
+这里故意不用 `with`（1.1 那种自动收尾写法），改成手动 `try/finally`——为了看见 `finally` 存在的理由：不管程序怎么结束（跑完、被打断、出错），`finally` 里的代码一定会执行。`with` 的机制 1.7 讲。
 
 ## 完整示例
 
@@ -62,7 +62,7 @@ import { exceptionsAndCleanup } from "/cn/ai-vision-robot/snippets/code/01-05-ex
 ### 运行方式
 
 ```bash
-python 01_python_basics/05_exceptions_and_cleanup.py
+python 01_python_basics/06_exceptions_and_cleanup.py
 ```
 
 ## 参数说明
@@ -71,7 +71,7 @@ python 01_python_basics/05_exceptions_and_cleanup.py
 | --- | --- | --- | --- |
 | `status.device_id` | str | 由设备决定 | 设备唯一编号 |
 | `status.state` | str | `IDLE` / 其他 | 设备当前状态 |
-| `status.lease_active` | bool | `True` / `False` | 是否持有控制权，1.6 会用到 |
+| `status.lease_active` | bool | `True` / `False` | 是否持有控制权，1.7 会用到 |
 | `status.estop_latched` | bool | `True` / `False` | 急停是否锁存，按下会一直锁着 |
 | `status.estop_reason` | str | 空串 / 原因 | 急停原因，没触发是空字符串 |
 | `status.fault_latched` | bool | `True` / `False` | 故障是否锁存 |

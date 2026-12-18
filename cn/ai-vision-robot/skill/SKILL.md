@@ -60,17 +60,18 @@ with pm.lite.connect(transport="usb", timeout=15.0) as robot:
 
 ## 例程清单（模块一）
 
-模块一是「Robot 与 Python 基础」，7 个例程，每个学一个 Python 概念 + 一个 Robot 能力：
+模块一是「Robot 与 Python 基础」，8 个例程，每个学一个 Python 概念 + 一个 Robot 能力：
 
 | 例程 | 主题 | 学到的 Python | 学到的 Robot 能力 |
 | --- | --- | --- | --- |
 | 1.1 | 连接 Robot | `import`、`with`、`print`、`try/except` | `connect()`、读设备 ID 和传输方式 |
 | 1.2 | 超声波测距 | 变量、`if/elif/else` 判断 | `robot.ultrasonic()` 读前方距离 |
 | 1.3 | 循迹与循环 | `for` 循环、`list`、`time.sleep` | 五路循迹传感器持续采样 |
-| 1.4 | 电压与函数 | `def` 自定义函数 | `robot.battery()` 读电池电压 |
-| 1.5 | 状态与异常清理 | `try/except/finally` | 读设备状态包 |
-| 1.6 | 电机与类 | `class`、`with` 上下文管理器 | 电机前进、后退，进出自动停机 |
-| 1.7 | 双舵机与计时 | `time.monotonic()` 计时 | PWM 舵机转到指定角度 |
+| 1.4 | IMU 与字典 | `dict` 键值存取、`.items()` 遍历 | `robot.imu()` 读加速度、角速度和姿态 |
+| 1.5 | 电压与函数 | `def` 自定义函数 | `robot.battery()` 读电池电压 |
+| 1.6 | 状态与异常清理 | `try/except/finally` | 读设备状态包 |
+| 1.7 | 电机与类 | `class`、`with` 上下文管理器 | 电机前进、后退，进出自动停机 |
+| 1.8 | 双舵机与计时 | `time.monotonic()` 计时 | PWM 舵机转到指定角度 |
 
 **每个例程的完整代码**：AI 需要具体例程代码时，去查 Robot 手册对应页面（`.../cn/ai-vision-robot/01-python-basics/0X-.../index`），以页面里的 `hello_robot.py` / `check_distance.py` 等完整示例为准，不要凭记忆编。
 
