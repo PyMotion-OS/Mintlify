@@ -172,6 +172,12 @@
                     ]
                   }
                 ]
+              },
+              {
+                "group": "PyMotion Lite Mini使用手册",
+                "pages": [
+                  "py-motion-lite-mini"
+                ]
               }
             ]
           }
