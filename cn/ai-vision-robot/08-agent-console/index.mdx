@@ -12,27 +12,40 @@ description: "下载安装 AI Vision Robot 桌面应用，连接同一 WiFi 下�
 
 1. 下载安装包：通过网盘分享的文件 `AI-Vision-Robot-Windows-x64.zip`，链接 <a href="https://pan.baidu.com/s/11aDhONHXTZX5ntmkLGqywA?pwd=lite" target="_blank">https://pan.baidu.com/s/11aDhONHXTZX5ntmkLGqywA?pwd=lite</a>，提取码 `lite`。
 2. 下载完成后解压到任意本地文件夹，双击 **AI Vision Robot 黑色图标** 打开桌面应用，无需另配 Python 环境。
+
+   <img src="/cn/ai-vision-robot/assets/agent-console/01-app-icon.jpg" width="480" alt="解压目录中的 AI Vision Robot 黑色图标" />
+
 3. 打开后顶部状态显示「未连接」，接下来依次连接同一 WiFi 下的 Robot 和摄像头。
+
+   <img src="/cn/ai-vision-robot/assets/agent-console/02-main-disconnected.png" width="720" alt="应用首次打开、顶部显示未连接的主界面" />
 
 ## 连接同一 WiFi 下的设备与摄像头
 
 ### 连接 Robot
 
 1. 点击顶部「搜索设备」，应用通过局域网广播自动搜索同一 WiFi 下的 AI Vision Robot，在结果里选择要连接的地址；也可点击「连接设置」，直接填入 Robot 的 IP 地址（只填 IP 时默认使用 8787 端口，例如 `192.168.1.62`），再点「连接设备」。
+
+   <img src="/cn/ai-vision-robot/assets/agent-console/03-connect-robot.png" width="360" alt="连接设置弹窗，填写设备 IP 或自动搜索" />
+
 2. 连接成功后，顶部状态显示「已连接」与设备地址，应用同时建立设备控制通道与 MCP 工具通道，并自动读取一次设备状态。
 3. 主界面左侧显示设备状态、电压、超声波距离、IMU 姿态、真实电机状态表与五路循迹指示；运行期间持续刷新状态、任务进度与摄像头画面。
 
 ### 连接摄像头
 
 1. 在「视觉演示」卡片右上角点击「摄像头地址」，填写同一 WiFi 下摄像头的 IP 或 RTSP 地址（只填 IP 时自动使用 `rtsp://IP:554/21`），再点「连接摄像头」。
+
+   <img src="/cn/ai-vision-robot/assets/agent-console/04-camera-config.png" width="360" alt="摄像头配置弹窗，填写摄像头 IP 或 RTSP 地址" />
+
 2. 提示「配置已保存，等待画面」后，「视觉演示」区显示实时画面；未填写时画面区保持「等待摄像头画面」。
+
+   <img src="/cn/ai-vision-robot/assets/agent-console/05-connected-and-camera.png" width="720" alt="连接成功后的主界面，显示已连接地址、实时摄像头画面与传感器状态" />
 
 ## 接入模型
 
 1. 到所选模型服务平台的控制台获取一个专属的 API Key。
 2. 点击顶部「模型设置」，选择供应商并填入 API Key；按所选服务的要求填写 Base URL 与 Model ID。
 
-   <!-- 模型设置配置页截图待插入 -->
+   <img src="/cn/ai-vision-robot/assets/agent-console/06-model-config.png" width="360" alt="模型配置弹窗，填写供应商、Base URL、Model ID 与 API Key" />
 
 3. 点击「验证 API 与工具调用」，确认模型连通且不触发设备动作；通过后点「保存配置」，API Key 由系统加密保存在本机，后续启动自动载入，设备地址与聊天记录同样保存在本机。
 
