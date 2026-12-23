@@ -1,34 +1,45 @@
 ---
-title: "8.1 AI Agent 控制台"
-description: "连接 Robot、配置模型、使用视觉与运动面板，用自然语言组合真实设备任务"
+title: "8.1 桌面应用安装与快速上手"
+description: "下载安装 AI Vision Robot 桌面应用，连接同一 WiFi 下的 Robot 与摄像头，配置模型并开始使用"
 ---
 
 ## 前置条件
 
-- Windows 电脑上已安装并打开 **AI Vision Robot** 桌面应用
-- Robot 已上电，与 Windows 电脑接入同一 WiFi
+- Windows 电脑与 Robot 接入**同一 WiFi**，Robot 已上电
 - 已备好一个模型服务的 Base URL、Model ID 与 API Key（支持火山方舟、阿里云百炼 Qwen、DeepSeek、智谱 GLM、硅基流动、月之暗面 Kimi、OpenAI 及自定义 OpenAI 兼容服务）
-- 若使用摄像头画面，先按 <a href="../04-opencv-and-camera/connect-camera/index" target="_blank">4.1 连接摄像头</a> 配好摄像头并取得 IP 或 RTSP 地址；若需确认 Robot 的局域网 IP，可参考 <a href="../07-raspberry-pi/44-check-pi/index" target="_blank">7.2 环境检查</a>
+- 若需确认 Robot 的局域网 IP，可参考 <a href="../07-raspberry-pi/44-check-pi/index" target="_blank">7.2 环境检查</a>；若摄像头尚未配置，先按 <a href="../04-opencv-and-camera/connect-camera/index" target="_blank">4.1 连接摄像头</a> 配好摄像头服务
 
-## 连接与配置
+## 安装与启动
 
-### 连接设备
+1. 下载安装包：通过网盘分享的文件 `AI-Vision-Robot-Windows-x64.zip`，链接 <a href="https://pan.baidu.com/s/11aDhONHXTZX5ntmkLGqywA?pwd=lite" target="_blank">https://pan.baidu.com/s/11aDhONHXTZX5ntmkLGqywA?pwd=lite</a>，提取码 `lite`。
+2. 下载完成后解压到任意本地文件夹，双击 **AI Vision Robot 黑色图标** 打开桌面应用，无需另配 Python 环境。
+3. 打开后顶部状态显示「未连接」，接下来依次连接同一 WiFi 下的 Robot 和摄像头。
 
-1. 点击顶部「搜索设备」，应用通过局域网广播自动发现 AI Vision Robot，选择发现的地址；也可点「连接设置」，直接输入 Robot 的 IP 地址（只填 IP 时默认使用 8787 端口，例如 `192.168.1.62`），再点「连接设备」。
+## 连接同一 WiFi 下的设备与摄像头
+
+### 连接 Robot
+
+1. 点击顶部「搜索设备」，应用通过局域网广播自动搜索同一 WiFi 下的 AI Vision Robot，在结果里选择要连接的地址；也可点击「连接设置」，直接填入 Robot 的 IP 地址（只填 IP 时默认使用 8787 端口，例如 `192.168.1.62`），再点「连接设备」。
 2. 连接成功后，顶部状态显示「已连接」与设备地址，应用同时建立设备控制通道与 MCP 工具通道，并自动读取一次设备状态。
 3. 主界面左侧显示设备状态、电压、超声波距离、IMU 姿态、真实电机状态表与五路循迹指示；运行期间持续刷新状态、任务进度与摄像头画面。
 
-### 配置模型
+### 连接摄像头
+
+1. 在「视觉演示」卡片右上角点击「摄像头地址」，填写同一 WiFi 下摄像头的 IP 或 RTSP 地址（只填 IP 时自动使用 `rtsp://IP:554/21`），再点「连接摄像头」。
+2. 提示「配置已保存，等待画面」后，「视觉演示」区显示实时画面；未填写时画面区保持「等待摄像头画面」。
+
+## 配置模型并开始使用
 
 1. 点击顶部「模型设置」，选择供应商，填入 Base URL、Model ID 与 API Key。默认供应商为「火山方舟 · Agent Plan」。
-2. 点击「验证 API 与工具调用」，应用只调用一个只读验证工具检查模型连通、工具参数与结果回填，不触发设备动作。
-3. 点击「保存配置」，API Key 由系统加密后保存在本机，后续启动自动载入；设备地址与聊天记录同样保存在本机。
+2. 点击「验证 API 与工具调用」，应用只调用一个只读验证工具检查模型连通、工具参数与结果回填，不触发设备动作；通过后点「保存配置」，API Key 由系统加密保存在本机，后续启动自动载入，设备地址与聊天记录同样保存在本机。
+3. 在右下输入框输入 `查询当前设备状态，不运动。` 并按 Enter 发送，对话区出现工具调用与设备回执，即完成第一次使用。
+4. 再点示例 `原地左转90度，30 RPM。` 试一次真实动作：默认「逐次确认」会先展示工具名与完整参数，点「确认执行」后 Robot 才动作；也可用 `WASD` / 方向键直接遥控，松开按键或窗口失焦即停止。
 
 ## 界面与功能
 
 ### 视觉演示
 
-填写摄像头 IP 或 RTSP 地址后点击「连接摄像头」，只填 IP 时自动使用 `rtsp://IP:554/21`。画面按四种模式切换：
+摄像头连接成功后，画面按四种模式切换：
 
 | 模式 | 作用 |
 | --- | --- |
