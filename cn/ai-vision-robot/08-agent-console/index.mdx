@@ -6,7 +6,8 @@ description: "下载安装 AI Vision Robot 桌面应用，连接同一 WiFi 下�
 ## 前置条件
 
 - Windows 电脑与 Robot 接入**同一 WiFi**，Robot 已上电。
-- 若需确认 Robot 的局域网 IP，可参考 <a href="../07-raspberry-pi/44-check-pi/index" target="_blank">7.2 环境检查</a>；若摄像头尚未配置，先按 <a href="../04-opencv-and-camera/connect-camera/index" target="_blank">4.1 连接摄像头</a> 配好摄像头服务。
+- 若需确认 Robot 的局域网 IP，可参考 <a href="../07-raspberry-pi/44-check-pi/index" target="_blank">7.2 环境检查</a>。
+- 若摄像头尚未配置，先按 <a href="../04-opencv-and-camera/connect-camera/index" target="_blank">4.1 连接摄像头</a> 配好摄像头服务。
 
 ## 操作步骤
 
@@ -17,13 +18,13 @@ description: "下载安装 AI Vision Robot 桌面应用，连接同一 WiFi 下�
 - 下载完成后解压到任意本地文件夹，双击 **AI Vision Robot 黑色图标** 打开桌面应用，无需另配 Python 环境。
 
   <Frame caption="解压目录中的 AI Vision Robot 黑色图标">
-    <img src="/cn/ai-vision-robot/assets/agent-console/01-app-icon.jpg" alt="解压目录中的 AI Vision Robot 黑色图标" width="480" />
+    <img src="/cn/ai-vision-robot/assets/agent-console/01-app-icon.jpg" alt="解压目录中的 AI Vision Robot 黑色图标" />
   </Frame>
 
 - 打开后顶部状态显示「未连接」，接下来依次连接同一 WiFi 下的 Robot 和摄像头。
 
   <Frame caption="应用首次打开，顶部显示未连接的主界面">
-    <img src="/cn/ai-vision-robot/assets/agent-console/02-main-disconnected.png" alt="应用首次打开、顶部显示未连接的主界面" width="480" />
+    <img src="/cn/ai-vision-robot/assets/agent-console/02-main-disconnected.png" alt="应用首次打开、顶部显示未连接的主界面" />
   </Frame>
 
 ### 2. 连接 Robot
@@ -33,17 +34,17 @@ description: "下载安装 AI Vision Robot 桌面应用，连接同一 WiFi 下�
 - 也可点击「连接设置」，直接填入 Robot 的 IP 地址（只填 IP 时默认使用 8787 端口，例如 `192.168.1.62`），再点「连接设备」。
 
   <Frame caption="连接设置弹窗，填写设备 IP 或自动搜索">
-    <img src="/cn/ai-vision-robot/assets/agent-console/03-connect-robot.png" alt="连接设置弹窗，填写设备 IP 或自动搜索" width="480" />
+    <img src="/cn/ai-vision-robot/assets/agent-console/03-connect-robot.png" alt="连接设置弹窗，填写设备 IP 或自动搜索" />
   </Frame>
 
 - 连接成功后，顶部状态显示「已连接」与设备地址，应用同时建立设备控制通道与 MCP 工具通道，并自动读取一次设备状态。
 
 ### 3. 连接摄像头
 
-- 在「视觉演示」卡片右上角点击「摄像头地址」，填写同一 WiFi 下摄像头的 IP 或 RTSP 地址（只填 IP 时自动使用 `rtsp://IP:554/21`），再点「连接摄像头」。
+- 在「视觉演示」卡片右上角点击「摄像头地址」，填写同一 WiFi 下摄像头的 IP 或 RTSP 地址，再点「连接摄像头」。
 
   <Frame caption="摄像头配置弹窗，填写摄像头 IP 或 RTSP 地址">
-    <img src="/cn/ai-vision-robot/assets/agent-console/04-camera-config.png" alt="摄像头配置弹窗，填写摄像头 IP 或 RTSP 地址" width="480" />
+    <img src="/cn/ai-vision-robot/assets/agent-console/04-camera-config.png" alt="摄像头配置弹窗，填写摄像头 IP 或 RTSP 地址" />
   </Frame>
 
 - 提示「配置已保存，等待画面」后，「视觉演示」区显示实时画面；未填写时画面区保持「等待摄像头画面」。
@@ -55,7 +56,7 @@ description: "下载安装 AI Vision Robot 桌面应用，连接同一 WiFi 下�
 - 点击顶部「模型设置」，选择供应商并填入 API Key；按所选服务的要求填写 Base URL 与 Model ID。
 
   <Frame caption="模型配置弹窗，填写供应商、Base URL、Model ID 与 API Key">
-    <img src="/cn/ai-vision-robot/assets/agent-console/06-model-config.png" alt="模型配置弹窗，填写供应商、Base URL、Model ID 与 API Key" width="480" />
+    <img src="/cn/ai-vision-robot/assets/agent-console/06-model-config.png" alt="模型配置弹窗，填写供应商、Base URL、Model ID 与 API Key" />
   </Frame>
 
 - 点击「验证 API 与工具调用」，确认模型连通且不触发设备动作；通过后点「保存配置」，API Key 由系统加密保存在本机，后续启动自动载入，设备地址与聊天记录同样保存在本机。
@@ -63,7 +64,7 @@ description: "下载安装 AI Vision Robot 桌面应用，连接同一 WiFi 下�
 设备、摄像头与模型全部接通后，界面如下：
 
 <Frame caption="连接成功后的主界面，显示已连接地址、实时摄像头画面与传感器状态">
-  <img src="/cn/ai-vision-robot/assets/agent-console/05-connected-and-camera.png" alt="连接成功后的主界面，显示已连接地址、实时摄像头画面与传感器状态" width="480" />
+  <img src="/cn/ai-vision-robot/assets/agent-console/05-connected-and-camera.png" alt="连接成功后的主界面，显示已连接地址、实时摄像头画面与传感器状态" />
 </Frame>
 
 ### 5. 开始使用
@@ -76,30 +77,15 @@ description: "下载安装 AI Vision Robot 桌面应用，连接同一 WiFi 下�
 
 ## 界面与功能
 
-### 视觉演示
+### Agent 以外的部分（前面课程已实现）
 
-摄像头连接成功后，画面按四种模式切换：
+桌面应用把前面 1~7 章课程里做过的能力集中到了同一个界面，这里只做简单回顾：
 
-| 模式 | 作用 |
-| --- | --- |
-| 原始画面 | 实时预览，视觉处理在设备端运行 |
-| 颜色阈值 | 选红、绿、蓝、黄预设，或自定义 HSV 的 H/S/V 上下限，应用阈值后显示颜色覆盖面积 |
-| 二维码 | 显示当前识别到的二维码结果 |
-| 人脸管理 | 填写名称后登记人脸特征，查看已登记名单并逐条删除 |
+- **视觉演示**：摄像头画面支持原始画面、颜色阈值、二维码、人脸管理四种模式，视觉处理在设备端运行，对应前面摄像头与视觉识别相关课程。
+- **运动与传感器**：状态区实时显示电压、超声波距离、IMU 的 roll / pitch 姿态、五路循迹检测状态，以及各电机端口的目标转速、反馈转速与运行状态；支持 `WASD`、方向键与界面方向键遥控，轮速滑杆 16~60 RPM、默认 30 RPM，支持组合按键（如 `W+A`、`↑+←`），按住持续运行，松开按键或窗口失焦即停止，AI Agent 执行期间键盘遥控自动禁用。
+- **运动任务与安全停止**：「运动任务」卡片显示当前任务名称、控制权归属（AI / 键盘 / 空闲）、进度条与实测反馈：距离任务显示 `实测距离 / 目标距离 mm`，旋转任务显示 `实测角度 / 目标角度°`，其余任务显示运行进度或耗时；顶部「■ 停止」会中止当前轮次并立即向设备发送停止请求，按空格或 Esc 也会触发停止。
 
-### 运动与传感器
-
-- 状态区实时显示电压、超声波距离、IMU 的 roll / pitch 姿态、五路循迹检测状态，以及各电机端口的目标转速、反馈转速与运行状态。
-- 键盘遥控支持 `WASD` 与方向键，也可按住界面上的方向键；轮速滑杆范围 16~60 RPM，默认 30 RPM，支持组合按键（如 `W+A`、`↑+←`）。按住持续运行，松开按键或窗口失焦即停止；AI Agent 执行期间键盘遥控自动禁用。
-- 「运动任务」卡片显示当前任务名称、控制权归属（AI / 键盘 / 空闲）、进度条与实测反馈：距离任务显示 `实测距离 / 目标距离 mm`，旋转任务显示 `实测角度 / 目标角度°`，其余任务显示运行进度或耗时。
-
-### 停止与会话
-
-- 顶部「■ 停止」会中止当前 Agent 轮次并立即向设备发送停止请求；按空格或 Esc 也会触发停止。
-- 聊天记录、工具参数与设备回执自动保存在本机；对话变长时，较早历史会被压缩成中文摘要作为背景，不执行或续接其中的旧指令。
-- 点击 AI Agent 区域的「清空」，会删除当前聊天记录、历史摘要与本地上下文，且无法恢复。
-
-## 用 AI Agent 组合任务
+### AI Agent：怎么用、可以实现什么
 
 在右侧输入框用中文描述需求，按 Enter 发送（Shift + Enter 换行，单条最多 64000 字符）。应用按「模型 → MCP 工具 → 设备实时控制」的顺序执行：模型根据工具列表自主选择并组合工具，每轮最多 12 步工具调用，动作结果以真实设备回执为准。
 
@@ -121,7 +107,7 @@ description: "下载安装 AI Vision Robot 桌面应用，连接同一 WiFi 下�
 
 也可输入「前进」「原地转一圈」「查看摄像头识别结果」等快捷指令。Agent 只在用户明确要求实际动作时执行；解释、查询、历史摘要和工具回执都不会授权新的动作，用户拒绝或停止后不会自行重试。
 
-## 可以实现的功能
+可以实现的功能一览：
 
 | 功能 | 操作或指令示例 | 依托能力 |
 | --- | --- | --- |
@@ -133,5 +119,7 @@ description: "下载安装 AI Vision Robot 桌面应用，连接同一 WiFi 下�
 | 实时视觉识别 | 切换原始画面、颜色阈值、二维码、人脸管理 | 设备端视觉处理与摄像头实时画面 |
 | 手动键盘遥控 | `WASD` / 方向键 / 界面方向键 + 轮速滑杆 | 键盘控制通道，组合按键与失焦自动停止 |
 | 随时急停与接管 | 顶部「■ 停止」/ 空格 / Esc / 松开按键 | 停止请求与控制权切换 |
+
+聊天记录、工具参数与设备回执自动保存在本机；对话变长时，较早历史会被压缩成中文摘要作为背景，不执行或续接其中的旧指令。点击 AI Agent 区域的「清空」，会删除当前聊天记录、历史摘要与本地上下文，且无法恢复。
 
 > 轮速与时长运动只表示速度指令；角度来自 IMU 估算，距离任务使用板卡里程计反馈。对准目标、贴近障碍物或需要精细操作时，保持逐次确认，并让 Robot 处于可控场地内。
