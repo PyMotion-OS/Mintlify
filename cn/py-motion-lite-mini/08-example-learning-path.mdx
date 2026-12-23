@@ -1,0 +1,161 @@
+---
+title: "6 例程学习路线"
+---
+
+SDK 开发目录 pymotion_SDK_dev 下提供 Mini 快速上手和学习课程。先验证安装与连接，再按实际外设选择例程。
+
+<div style={{margin: '1.5rem 0', overflowX: 'auto', width: '100%'}}>
+  <div style={{color: '#475569', fontSize: '0.92rem', fontWeight: 600, marginBottom: '0.15rem', textAlign: 'center'}}>表 6-1 例程学习路线</div>
+
+  <table width="100%" style={{borderCollapse: 'collapse', margin: '0 auto', width: '100%', minWidth: '100%', textAlign: 'left'}}>
+    <thead>
+      <tr>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>学习阶段</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>推荐例程</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>学习目标</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>建立连接</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>Mini 快速上手目录中的 02-connection.py（目录见第 2.3 节）</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>验证默认 USB 连接</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>第一次控制</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>Mini 快速上手目录中的 03-pwm-servo.py（目录见第 2.3 节）</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>控制板上编号 1 的位置式 PWM 舵机</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>传感与显示</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>Mini 快速上手目录中的 04-ultrasonic-oled.py（目录见第 2.3 节）</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>读取超声波并在 OLED 上显示</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>单项功能</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>pymotion_lite_mini/02-lite-mini-learning-course/code/03-multifunction-io.py，以及第 4～16 课</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>学习多功能 IO、PWM、TTL、传感器和设备状态</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>安全和多设备</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>pymotion_lite_mini/02-lite-mini-learning-course/code/17～19</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>查看多设备、连接生命周期、控制权和停止</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>实时功能</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>pymotion_lite_mini/02-lite-mini-learning-course/code/20～24</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>学习实时数据、PWM 与 TTL 控制、舵机状态和 OLED 仪表盘</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+运行运动例程前固定机构、清空运动范围，并确保能立即断电。查看脚本开头的说明，按实际接线配置 PWM 端口、角度范围或 TTL ID。
+
+<span id="6-1"></span>
+
+## 6.1 从单项功能到完整任务
+
+按“连接 → 读取 → 单路动作 → 组合任务 → 数据验证”的顺序学习。每一步满足验证条件后再进入下一步，避免在硬件或连接尚未确认时调试复杂算法。
+
+<div style={{margin: '1.5rem 0', overflowX: 'auto', width: '100%'}}>
+  <div style={{color: '#475569', fontSize: '0.92rem', fontWeight: 600, marginBottom: '0.15rem', textAlign: 'center'}}>表 6-2 分阶段学习任务</div>
+
+  <table width="100%" style={{borderCollapse: 'collapse', margin: '0 auto', width: '100%', minWidth: '100%', textAlign: 'left'}}>
+    <thead>
+      <tr>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>阶段</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>完成任务</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>进入下一阶段的条件</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>1 连接</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>安装 SDK，使用 USB 读取设备 ID 和连接方式。</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>可重复连接和正常关闭；Token 与环境设置正确。</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>2 读取</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>连接一种传感器，读取数值及 valid、state、age。</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>能识别有效、失效和过期数据，不把失效值当作 0。</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>3 单路动作</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>固定机构，以低输出、短时长验证一只舵机。</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>方向、端口、模式和停止行为均符合预期。</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>4 组合任务</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>把有效读数用于判断，再执行动作或更新 OLED。</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>数据失效、通信异常或程序退出时，不会继续发出危险目标。</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>5 数据验证</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>记录目标、反馈和实验条件，比较多次运行。</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>能解释误差与停止原因；修改参数后可以重复验证。</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### 组合程序的基本顺序
+
+<img
+  src="/PyMotionLiteMini_UserManual_Image/Image-6-1.png"
+  alt="图 6-1 数据驱动控制的基本顺序"
+  style={{display: 'block', margin: '0 auto', maxWidth: 'min(100%, 850px)', height: 'auto'}}
+/>
+
+<div style={{color: '#475569', fontSize: '0.92rem', margin: '0.35rem 0 1rem', textAlign: 'center'}}>图 6-1 数据驱动控制的基本顺序</div>
+
+仅在数据有效且满足任务条件时生成运动目标。数据不可用、过期或读取异常时，不继续沿用旧目标，应停止受影响的运动。具体停止方式见第 1.4 节；实时命令还须设置并持续更新 valid_for。
+
+### 每次调试只改变一个条件
+
+先固定硬件、供电和连接方式，再调整速度、角度或阈值。更换舵机，或改变传感器安装位置后，重新核对方向、零位和安全行程。
+
+<span id="6-2"></span>
+
+## 6.2 典型应用与开发边界
+
+<div style={{margin: '1.5rem 0', overflowX: 'auto', width: '100%'}}>
+  <div style={{color: '#475569', fontSize: '0.92rem', fontWeight: 600, marginBottom: '0.15rem', textAlign: 'center'}}>表 6-3 典型应用与开发分工</div>
+
+  <table width="100%" style={{borderCollapse: 'collapse', margin: '0 auto', width: '100%', minWidth: '100%', textAlign: 'left'}}>
+    <thead>
+      <tr>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>应用方向</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>Mini 侧使用的能力</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>上位机程序需要完成</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>机械臂与云台</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>PWM 或配套 TTL 舵机控制。</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>完成关节映射、零位标定、行程约束和动作规划；不用 PWM 目标冒充实际反馈。</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>测距与状态显示</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>传感器读取、OLED 显示与执行器输出。</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>设置判断阈值、有效性检查、停止条件及显示内容。</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+应用构型不是额外的单一控制 API。按本手册已列出的接口组合程序；视觉识别、路径规划和其他应用算法由上位机程序负责。配件数量与接口能力不能直接推导整机载重、续航或定位精度。

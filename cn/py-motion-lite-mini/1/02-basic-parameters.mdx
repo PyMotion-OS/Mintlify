@@ -1,0 +1,136 @@
+---
+title: "1.2 基础参数与接口说明"
+---
+
+<div style={{margin: '1.5rem 0', overflowX: 'auto', width: '100%'}}>
+  <div style={{color: '#475569', fontSize: '0.92rem', fontWeight: 600, marginBottom: '0.15rem', textAlign: 'center'}}>表 1-1 PyMotion Lite Mini 基础参数</div>
+
+  <table width="100%" style={{borderCollapse: 'collapse', margin: '0 auto', width: '100%', minWidth: '100%', textAlign: 'left'}}>
+    <thead>
+      <tr>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>项目</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>参数</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>主控</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>ESP32-S3 + N32G430</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>通信</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>USB、Wi-Fi（2.4 GHz）</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>PWM 舵机</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>16 路，板上编号 1～16</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>TTL 总线舵机</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>1 路总线，2 个并联接口，最多同时控制 16 只</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>多功能 IO 端口</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>4 路，丝印 NIO1～NIO4。均支持数字输入、数字输出和高阻态，NIO1、NIO2 支持 0～3.3 V 模拟输入。</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>传感器</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>超声波、LD14P 雷达、 IMU、环境光及颜色</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>显示</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>OLED</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>电源输入</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>额定输入 7.4 V 直流。正常工作范围为 6.5～8.4 V，最大输入耐压为 9 V。</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>电源输出</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>1 个 5 V USB 供电输出口。排针的 3.3 V 和 5 V 供电引脚各 2 个，另有 4 个 GND 接地引脚。</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>安全</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>硬件急停按键</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>Python</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>Windows、Ubuntu 使用 CPython 3.12。树莓派使用 CPython 3.13。</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>支持平台</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>Windows 10/11 x64；Ubuntu 24.04 LTS amd64；Raspberry Pi 5（Debian 13 ARM64）</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div style={{margin: '1.5rem 0', overflowX: 'auto', width: '100%'}}>
+  <div style={{color: '#475569', fontSize: '0.92rem', fontWeight: 600, marginBottom: '0.15rem', textAlign: 'center'}}>表 1-2 接口编号说明</div>
+
+  <table width="100%" style={{borderCollapse: 'collapse', margin: '0 auto', width: '100%', minWidth: '100%', textAlign: 'left'}}>
+    <thead>
+      <tr>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>接口</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>程序中的编号</th>
+        <th style={{background: '#e2e8f0', border: '1px solid #cbd5e1', padding: '0.55rem 0.7rem'}}>硬件标记或信号</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>PWM 舵机</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>1～16</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>板上丝印为数字 1～16</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>TTL 舵机</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>舵机 ID 1～253</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>1 路 TTL 总线，2 个并联接口</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>多功能 IO 端口</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>1～4</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>板上丝印为 NIO1～NIO4，与程序端口号 1～4 一一对应</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>超声波</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>—</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>IO8 → TRIG，ECHO → IO5，3.3 V 供电</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>LD14P 雷达</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>—</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>IO6 → 雷达 RX，雷达 TX → IO7，5 V 供电</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>I²C</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>—</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>3V3、SCL、SDA、GND，供 IMU、环境光、颜色和 OLED 共用</td>
+      </tr>
+
+      <tr>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>配网按键</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>—</td>
+        <td style={{border: '1px solid #cbd5e1', padding: '0.5rem 0.7rem', verticalAlign: 'top'}}>板上丝印为 CFG</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
