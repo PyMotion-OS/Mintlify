@@ -101,7 +101,11 @@ python 04_opencv_and_camera/26_visual_observation/26_visual_observation.py
 
 ## 本页产出 · camera.py 与 target_observation.py
 
-本页给出第四模块两个最终完善版可复用文件。`camera.py` 结合 4.2 的 `Camera` 类与日志、4.8 的后台取图、4.9 的图片时效与断流重连，并吸收 4.8 的显示流程，把连接、重连、有效图判断和显示集中到一个文件；每次调用 `camera.py` 时都要检查文件里的摄像头 IP 是否已改成当前设备的实际 IP，否则无法正常使用摄像头。`target_observation.py` 结合 4.4 与 4.5 的掩膜、4.6 的形态学清理与轮廓筛选、4.7 的中心偏差与标记绘制，并沿用 4.9 的 `build_target_data()`，输出结构化目标观测字典。两者都不含 `main`，供后面的视觉控制页面直接 import。
+本页给出第四模块两个最终完善版可复用文件。
+
+### camera.py
+
+`camera.py` 结合 4.2 的 `Camera` 类与日志、4.8 的后台取图、4.9 的图片时效与断流重连，并吸收 4.8 的显示流程，把连接、重连、有效图判断和显示集中到一个文件；每次调用 `camera.py` 时都要检查文件里的摄像头 IP 是否已改成当前设备的实际 IP，否则无法正常使用摄像头。不含 `main`，供后面的视觉控制页面直接 import。
 
 <CodeFold
           docs={[
@@ -117,6 +121,10 @@ python 04_opencv_and_camera/26_visual_observation/26_visual_observation.py
           ]}
           {...camera}
         />
+
+### target_observation.py
+
+`target_observation.py` 结合 4.4 与 4.5 的掩膜、4.6 的形态学清理与轮廓筛选、4.7 的中心偏差与标记绘制，并沿用 4.9 的 `build_target_data()`，输出结构化目标观测字典。不含 `main`，供后面的视觉控制页面直接 import。
 
 <CodeFold
           docs={[
