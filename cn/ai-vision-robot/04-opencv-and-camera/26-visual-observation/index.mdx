@@ -99,4 +99,6 @@ python 04_opencv_and_camera/26_visual_observation/26_visual_observation.py
 | `target_data["state"]` | str | target/lost | 目标状态 |
 | `error_x / error_y` | float | -1~+1 | 二维偏差 |
 
-> 本页不产出新文件——`camera.py` 与 `target_observation.py` 组合出稳定的实时观测。
+## 本页产出
+
+本页不产出新文件——直接复用 `camera.py` 与 `target_observation.py`，组合出稳定的实时目标观测。每次调用 `camera.py` 时都要检查文件里的摄像头 IP 是否已改成当前设备的实际 IP，否则无法正常使用摄像头。

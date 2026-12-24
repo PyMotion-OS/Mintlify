@@ -82,4 +82,6 @@ python 04_opencv_and_camera/23_color_target_observation/23_color_target_observat
 | `error_x / error_y` | float | -1~+1 | 归一化偏差，左/上为负 |
 | `target_data` | dict | 8 个字段 | state/center/area/error_x/error_y/mask/contour/roi |
 
-> 本页产出 `target_contours.py`。
+## 本页产出 · target_contours.py
+
+本页把统一掩膜、形态学清理与轮廓筛选整理成一个可复用文件：包含 `make_gray_mask()`、`make_color_mask()`、`find_target_contours()` 三个函数——输入图片与目标类型，返回清理后的掩膜、有效轮廓与 ROI。不含 `main`、不取图，供后面的目标观测页面直接 import。

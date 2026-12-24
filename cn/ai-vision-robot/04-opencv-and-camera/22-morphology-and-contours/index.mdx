@@ -75,4 +75,6 @@ python 04_opencv_and_camera/22_morphology_and_contours/22_morphology_and_contour
 | `KERNEL_SIZE` | int | 3 | 形态学核边长，越大清理越强 |
 | `MIN_AREA` | int | 500 | 有效轮廓最小面积 |
 
-> 本页产出 `target_mask.py`（统一掩膜函数）。
+## 本页产出 · target_mask.py
+
+本页把灰度掩膜和颜色掩膜整理成一个可复用文件：包含 `make_gray_mask()`、`make_color_mask()`、`make_target_mask()` 三个函数——输入图片、ROI 与目标类型，输出对应的黑白掩膜。不含 `main`、不取图，只有掩膜生成逻辑，供后面的图像处理页面直接 import。

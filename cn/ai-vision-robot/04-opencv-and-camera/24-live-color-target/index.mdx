@@ -79,4 +79,6 @@ python 04_opencv_and_camera/24_live_color_target/24_live_color_target.py
 | `frame_number` | int | 只增 | 判断是否重复处理 |
 | `received_at` | float | 单调时间 | 算年龄 |
 
-> 本页产出 `target_observation.py`（实时目标观测）。
+## 本页产出 · target_observation.py
+
+本页把目标观测与标记整理成一个可复用文件：包含 `make_gray_mask()`、`make_color_mask()`、`find_target_contours()`、`center_to_error()`、`find_target()`、`draw_target_marks()` 六个函数——输入图片与目标类型，返回含状态、中心、面积和二维偏差的目标观测字典，并在图片副本上画出标记。不含 `main`、不连设备，供后面的实时观测页面直接 import。

@@ -68,4 +68,6 @@ python 04_opencv_and_camera/18_camera_basics/18_camera_basics.py
 | `CAMERA_URL` | str | `rtsp://...` | RTSP 摄像头地址，改成你自己的 |
 | `OUTPUT_PATH` | Path | `output/camera_image.jpg` | 保存位置，自动建 `output` 目录 |
 
-> 本页产出 `Camera` 类和 `log_message()`。
+## 本页产出 · Camera 类与日志函数
+
+本页把 RTSP 连接、读取一帧和资源释放封装成 `Camera` 类，配合 `log_message()` 统一日志格式、`save_image()` 编码写文件：输入摄像头地址或图片路径，输出单帧图像和本地 JPEG 文件，不含识别与运动控制。本页的连接与取图能力后续整理成可复用文件 `camera.py`，每次调用 `camera.py` 时都要检查文件里的摄像头 IP 是否已改成当前设备的实际 IP，否则无法正常使用摄像头。
