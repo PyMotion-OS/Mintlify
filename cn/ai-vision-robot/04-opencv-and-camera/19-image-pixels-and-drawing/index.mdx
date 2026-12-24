@@ -60,7 +60,3 @@ python 04_opencv_and_camera/19_image_pixels_and_drawing/19_image_pixels_and_draw
 | `POINT_X, POINT_Y` | int | 960, 900 | 选中像素坐标，X 水平、Y 垂直 |
 | `pixel` | list | `[B, G, R]` | 该像素的 BGR 值 |
 | `image.shape` | tuple | (高, 宽, 通道) | NumPy 数组形状 |
-
-## 本页产出 · load_image()
-
-本页把兼容中文路径的图片读取整理成 `load_image()` 函数：输入图片路径，返回 OpenCV 可以直接处理的 BGR 图片；`show_image()` 负责缩放显示。不含摄像头连接与 `main`，供后面的图像处理页面直接复用。

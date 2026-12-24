@@ -99,6 +99,33 @@ python 04_opencv_and_camera/26_visual_observation/26_visual_observation.py
 | `target_data["state"]` | str | target/lost | 目标状态 |
 | `error_x / error_y` | float | -1~+1 | 二维偏差 |
 
-## 本页产出
+## 本页产出 · camera.py 与 target_observation.py
 
-本页不产出新文件——直接复用 `camera.py` 与 `target_observation.py`，组合出稳定的实时目标观测。每次调用 `camera.py` 时都要检查文件里的摄像头 IP 是否已改成当前设备的实际 IP，否则无法正常使用摄像头。
+本页给出第四模块两个最终完善版可复用文件。`camera.py` 结合 4.2 的 `Camera` 类与日志、4.8 的后台取图、4.9 的图片时效与断流重连，并吸收 4.8 的显示流程，把连接、重连、有效图判断和显示集中到一个文件；每次调用 `camera.py` 时都要检查文件里的摄像头 IP 是否已改成当前设备的实际 IP，否则无法正常使用摄像头。`target_observation.py` 结合 4.4 与 4.5 的掩膜、4.6 的形态学清理与轮廓筛选、4.7 的中心偏差与标记绘制，并沿用 4.9 的 `build_target_data()`，输出结构化目标观测字典。两者都不含 `main`，供后面的视觉控制页面直接 import。
+
+<CodeFold
+          docs={[
+          { label: "log_message", doc: "按照时间、级别、来源和说明打印一条规范化日志" },
+          { label: "__init__", doc: "保存摄像头地址与连接参数，初始化图片状态字段" },
+          { label: "__enter__", doc: "启动后台线程，由线程自动连接、取图和重新连接。" },
+          { label: "connect", doc: "尝试连接摄像头，成功时清空旧图片并开始一个新会话。" },
+          { label: "set_disconnected", doc: "清空旧图片并把连接状态改为 disconnected。" },
+          { label: "update_image", doc: "持续更新图片；连续五次失败后释放旧连接并重新连接。" },
+          { label: "latest", doc: "返回有效且未处理过的新图片；无图、过期或重复时返回 None。" },
+          { label: "show_image", doc: "吸收 4.8 的显示流程，只缩放并显示当前图片。" },
+          { label: "__exit__", doc: "停止后台线程并释放当前摄像头连接。" },
+          ]}
+          {...camera}
+        />
+
+<CodeFold
+          docs={[
+          { label: "make_gray_mask", doc: "裁剪 ROI，转成灰度图，再返回按亮暗筛选的黑白掩膜" },
+          { label: "make_color_mask", doc: "裁剪 ROI，转成 HSV 图片，再返回按颜色筛选的黑白掩膜" },
+          { label: "center_to_error", doc: "吸收 4.7：计算目标中心相对画面指定位置的横向和纵向偏差" },
+          { label: "build_target_data", doc: "清理黑白掩膜，选择最大目标，再返回观测数据" },
+          { label: "find_target", doc: "选择灰度或 HSV 目标，返回状态、中心、面积和二维偏差" },
+          { label: "draw_target_marks", doc: "复制原图，再绘制 ROI、中心准心、目标轮廓、中心、二维偏差和状态" },
+          ]}
+          {...targetObservation}
+        />

@@ -98,7 +98,3 @@ python 04_opencv_and_camera/25_camera_age_and_reconnect/25_camera_age_and_reconn
 | `RECONNECT_SECONDS` | float | 1.0 秒 | 断流后重连间隔 |
 | `CAP_PROP_OPEN_TIMEOUT_MSEC` | int | 3000 | 打开超时毫秒 |
 | `CAP_PROP_READ_TIMEOUT_MSEC` | int | 1000 | 取图超时毫秒 |
-
-## 本页产出 · camera.py
-
-本页把摄像头连接、后台取图、图片年龄判断和断流重连整理成最终版可复用文件：包含 `log_message()` 与 `Camera` 类——`with Camera() as camera` 进入后持续取图，`camera.latest()` 返回 0.5 秒内的有效图或 `None`。不含 `main`、不做目标识别，供后面的视觉观测与视觉控制页面直接 import。每次调用 `camera.py` 时都要检查文件里的摄像头 IP 是否已改成当前设备的实际 IP，否则无法正常使用摄像头。

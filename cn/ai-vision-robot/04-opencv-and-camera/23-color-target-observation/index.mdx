@@ -84,4 +84,13 @@ python 04_opencv_and_camera/23_color_target_observation/23_color_target_observat
 
 ## 本页产出 · target_contours.py
 
-本页把统一掩膜、形态学清理与轮廓筛选整理成一个可复用文件：包含 `make_gray_mask()`、`make_color_mask()`、`find_target_contours()` 三个函数——输入图片与目标类型，返回清理后的掩膜、有效轮廓与 ROI。不含 `main`、不取图，供后面的目标观测页面直接 import。
+本页把掩膜、形态学清理与轮廓筛选整理成一个可复用文件：沿用 4.6 的 `make_gray_mask()`、`make_color_mask()`，补上 `find_target_contours()`——输入图片与目标类型，完成开闭运算后返回清理掩膜、有效轮廓与 ROI。不含 `main`、不取图，供 4.8 的目标观测页面直接 import。
+
+<CodeFold
+          docs={[
+            { label: "make_gray_mask", doc: "吸收 4.4：裁剪 ROI，转成灰度图，再返回按亮暗筛选的黑白掩膜" },
+            { label: "make_color_mask", doc: "吸收 4.5：裁剪 ROI，转成 HSV 图片，再返回按颜色筛选的黑白掩膜" },
+            { label: "find_target_contours", doc: "按目标类型生成掩膜，完成开闭运算，再返回清理后掩膜、有效轮廓和 ROI" },
+          ]}
+          {...targetContours}
+        />

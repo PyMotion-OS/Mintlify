@@ -77,4 +77,13 @@ python 04_opencv_and_camera/22_morphology_and_contours/22_morphology_and_contour
 
 ## 本页产出 · target_mask.py
 
-本页把灰度掩膜和颜色掩膜整理成一个可复用文件：包含 `make_gray_mask()`、`make_color_mask()`、`make_target_mask()` 三个函数——输入图片、ROI 与目标类型，输出对应的黑白掩膜。不含 `main`、不取图，只有掩膜生成逻辑，供后面的图像处理页面直接 import。
+本页把灰度掩膜与颜色掩膜整理成一个可复用文件：吸收 4.4 的 `make_gray_mask()` 与 4.5 的 `make_color_mask()`，再补上按目标类型选择的 `make_target_mask()`——输入图片、ROI 与目标类型，输出对应的黑白掩膜。不含 `main`、不取图，供后面的图像处理页面直接 import。
+
+<CodeFold
+          docs={[
+            { label: "make_gray_mask", doc: "吸收 4.4：裁剪 ROI，转成灰度图，再返回按亮暗筛选的黑白掩膜" },
+            { label: "make_color_mask", doc: "吸收 4.5：裁剪 ROI，转成 HSV 图片，再返回按颜色筛选的黑白掩膜" },
+            { label: "make_target_mask", doc: "按目标类型返回灰度或 HSV 方式得到的黑白掩膜" },
+          ]}
+          {...targetMask}
+        />
