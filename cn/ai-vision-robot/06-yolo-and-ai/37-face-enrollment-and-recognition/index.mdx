@@ -11,7 +11,7 @@ import { faceTools } from "/cn/ai-vision-robot/snippets/code/06-07-face-enrollme
 ## 前置条件
 
 - 先完成 <a href="../../04-opencv-and-camera/connect-camera/index" target="_blank">4.1 连接摄像头</a>
-- 本节复用 4.1 的 `camera.py`、6.4～6.6 的 `face_tools.py`
+- 本节复用 4.1 的 `camera.py`、6.4～6.6 的人脸检测、质量与特征函数
 - 本节用到 `camera.py`，记得将摄像头 IP 地址改成当前设备的实际地址
 
 ## 关键函数
@@ -40,7 +40,7 @@ import { faceTools } from "/cn/ai-vision-robot/snippets/code/06-07-face-enrollme
   </Tab>
   <Tab title="face_tools.py">
 
-    本节复用 6.4～6.6 的 `face_tools.py`（含检测、质量、特征）。
+    本节复用 6.4～6.6 的人脸检测、质量与特征函数。
 
         <CodeFold
           docs={[
@@ -101,4 +101,3 @@ python 06_yolo_and_ai/38_face_enrollment_and_recognition/38_face_enrollment_and_
 | `MATCH_THRESHOLD` | float | 0.50 | 不足此值显示 `unknown` |
 | `allow_pickle` | bool | `False` | 只读文字和数字数组 |
 
-> 本页产出 `load_feature_file()`、`identify_face()`。

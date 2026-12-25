@@ -13,16 +13,16 @@ import { followingObservation } from "/cn/ai-vision-robot/snippets/code/06-12-fo
 ## 前置条件
 
 - 先完成 <a href="../../04-opencv-and-camera/connect-camera/index" target="_blank">4.1 连接摄像头</a>
-- 本节复用 4.1 的 `camera.py`、6.1 的 `yolo_detection.py`、6.9 的 `target_selection.py`
+- 本节复用 4.1 的 `camera.py`、6.1 的 YOLO 检测与绘制函数、6.9 的主目标筛选函数、6.11 的跟随距离策略，产出 `yolo_detection.py` 与 `target_selection.py`
 - 本节用到 `camera.py`，记得将摄像头 IP 地址改成当前设备的实际地址
 
 ## 关键函数
 
 | 函数 / 语法 | 说明 |
 | --- | --- |
-| `track_objects(...)` | 6.3 产出，模型自带编号跟踪 |
+| `track_objects(...)` | 6.3 的目标跟踪，模型自带编号跟踪 |
 | `choose_target(tracks, selected_id, label)` | 首次只接受唯一人物，之后只找同一编号 |
-| `choose_follow_motion(...)` | 6.11 产出，观测换 V/W 意图 |
+| `choose_follow_motion(...)` | 6.11 的跟随距离策略，观测换 V/W 意图 |
 
 ## 完整示例
 
@@ -128,3 +128,32 @@ python 06_yolo_and_ai/43_following_observation/43_following_observation.py
 | `selected_id` | int / None | 首次 None | 锁定的跟踪编号 |
 
 > 本页是模块六收口，把跟踪、选主、距离策略合成完整跟随观测。
+
+## 本页产出 · yolo_detection.py 与 target_selection.py
+
+本节复用 6.1 的 YOLO 检测与绘制函数、6.3 的目标跟踪、6.9 的主目标筛选、6.10 的舵机跟踪绘制、6.11 的跟随距离策略，产出 `yolo_detection.py`：包含资源加载、目标检测、编号跟踪、检测框绘制、目标标记、双舵机跟踪绘制、跟随意图绘制与跟随观测绘制八个函数。不含 `main`、不取图，供后面的页面直接 import。
+
+<CodeFold
+          docs={[
+          { label: "load_yolo_resources", doc: "读取 common 中的类别标签和本地模型，返回标签表与模型对象" },
+          { label: "detect_objects", doc: "把模型输出整理为稳定检测字段，并返回处理毫秒数" },
+          { label: "track_objects", doc: "调用模型自带的跟踪能力，在稳定检测字段中增加持续编号" },
+          { label: "draw_detections", doc: "复制图片，再画出英文类别、置信度、检测框和处理耗时" },
+          { label: "draw_target", doc: "复制图片，标出参考中心、唯一目标和筛选状态" },
+          { label: "draw_servo_tracking", doc: "标记唯一目标、参考中心和两个舵机角度，返回新图片" },
+          { label: "draw_follow_motion", doc: "标记目标观测、运动状态和V/W，返回新图片" },
+          { label: "draw_follow_tracking", doc: "标记跟随意图和选中编号，返回新图片" },
+          ]}
+  {...yoloDetection}
+        />
+
+本节复用 6.9 的主目标筛选函数与 6.11 的跟随距离策略，产出 `target_selection.py`：包含唯一主目标筛选、面积分档速度与观测转 V/W 意图三个函数。不含 `main`、不连设备，供后面的页面直接 import。
+
+<CodeFold
+          docs={[
+          { label: "find_unique_target", doc: "筛选指定类别，返回唯一目标的状态、二维偏差、占比和检测框" },
+          { label: "choose_follow_motion", doc: "吸收 6.11 的远近策略和 5.3 的比例对准策略，供主文件直接使用" },
+          { label: "target_area_to_v", doc: "完整保留 6.11 的远近分档方法，供上方策略调用" },
+          ]}
+  {...targetSelection}
+        />

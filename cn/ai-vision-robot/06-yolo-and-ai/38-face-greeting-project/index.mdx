@@ -13,7 +13,7 @@ import { faceGreetingProject } from "/cn/ai-vision-robot/snippets/code/06-08-fac
 
 - Robot 通信正常（参考 [1.1 WIFI模式连接](../../01-python-basics/01-connect-wifi/index)，能打印出设备 ID）
 - 先完成 <a href="../../04-opencv-and-camera/connect-camera/index" target="_blank">4.1 连接摄像头</a>
-- 本节复用 4.1 的 `camera.py`、6.4 的 `face_tools.py`、2.2 的 `servo_control.py`
+- 本节复用 4.1 的 `camera.py`、5.3 的 `servo_control.py`、6.4～6.7 的人脸检测、质量、特征与识别函数，产出 `face_tools.py`
 - 本节用到 `camera.py`，记得将摄像头 IP 地址改成当前设备的实际地址
 
 ## 关键函数
@@ -21,7 +21,7 @@ import { faceGreetingProject } from "/cn/ai-vision-robot/snippets/code/06-08-fac
 | 函数 / 语法 | 说明 |
 | --- | --- |
 | `track_face(...)` | 把已登记人脸的位置换成双舵机角度并发送 |
-| `error_to_angle(error, angle, K)` | 5.1 产出，偏差换角度 |
+| `error_to_angle(error, angle, K)` | 5.3 产出，偏差换角度 |
 | `nod_camera(...)` | 围绕当前角度点头两次再回位 |
 | `get_face_feature(..., raw_face=raw_face)` | 复用已检测结果，不重复检测 |
 
@@ -119,3 +119,23 @@ python 06_yolo_and_ai/39_face_greeting_project/39_face_greeting_project.py
 | `REQUIRED_MATCHES` | int | 50 | 累计识别 user01 满此数后点头 |
 
 > 本页是人脸链路的收口，串起 YuNet 检测、SFace 特征和双舵机执行。
+
+## 本页产出 · face_tools.py
+
+本节复用 6.4 的人脸检测与绘制、6.5 的质量评估、6.6 的特征比对、6.7 的登记识别函数，产出完善版 `face_tools.py`：包含人脸检测与绘制、质量评估与筛选、特征提取与比对、跟踪标记、登记文件读写与身份识别十个函数。不含 `main`、不连设备，供后面的人脸应用直接 import。
+
+<CodeFold
+          docs={[
+          { label: "create_face_detector", doc: "读取本地 YuNet 文件，并返回 OpenCV 人脸检测器" },
+          { label: "check_face_quality", doc: "依次检查人脸完整度、尺寸、亮度和清晰度，再返回是否合格和原因" },
+          { label: "get_quality_face", doc: "返回合格人脸的 YuNet 原始数据；实时画面不合格时返回 None" },
+          { label: "create_face_recognizer", doc: "读取本地 SFace 文件，并返回 OpenCV 人脸特征模型" },
+          { label: "get_face_feature", doc: "提取合格人脸的 128 个特征；没有合格人脸时返回 None" },
+          { label: "compare_face_features", doc: "用 SFace 比较两组人脸特征，返回余弦相似度" },
+          { label: "draw_faces", doc: "沿用 6.7 的识别结果绘制能力" },
+          { label: "draw_face_tracking", doc: "复制图片并画出识别结果、安全区四角、人脸框和偏差连线" },
+          { label: "load_feature_file", doc: "读取本地 NPZ 中的匿名代号和人脸特征；文件不存在时返回空列表" },
+          { label: "identify_face", doc: "逐一比较查询特征与已登记特征，返回最高分代号和相似度" },
+          ]}
+  {...faceTools}
+        />
