@@ -14,14 +14,15 @@ import { qrObservation } from "/cn/ai-vision-robot/snippets/code/05-03-qr-center
 
 - Robot 通信正常（参考 [1.1 WIFI模式连接](../../01-python-basics/01-connect-wifi/index)，能打印出设备 ID）
 - 先完成 <a href="../../04-opencv-and-camera/connect-camera/index" target="_blank">4.1 连接摄像头</a>
-- 本节复用 4.1 的 `camera.py`、5.2 的 `qr_observation.py`、2.4 的 `differential_drive.py`、2.2 的 `servo_control.py`
+- 本节复用 4.1 的 `camera.py`、5.2 的 `qr_observation.py`、2.4 的 `differential_drive.py`
+- 本节复用 2.2 的复位与限幅发送，补上偏差转角度，产出 `servo_control.py`
 - 本节用到 `camera.py`，记得将摄像头 IP 地址改成当前设备的实际地址
 
 ## 关键函数
 
 | 函数 / 语法 | 说明 |
 | --- | --- |
-| `check_qr_state(qr_data, target_text, last, lost_seconds)` | 连续检查二维码，区分 detected/missing/lost |
+| `check_qr_state(qr_data, target_text, missing_count, lost_frames)` | 连续检查二维码，返回识别状态和连续未识别次数 |
 | `vw_to_rpm(0, -error_x * W)` | 横向偏差转双轮原地转动 |
 | `error_to_angle(error_y, up, SERVO_K)` | 上下偏差只调 S4 |
 
@@ -34,7 +35,7 @@ import { qrObservation } from "/cn/ai-vision-robot/snippets/code/05-03-qr-center
 
         <CodeFold
           docs={[
-            { label: "check_qr_state", doc: "连续检查指定二维码，返回识别状态和最近一次识别时刻" },
+            { label: "check_qr_state", doc: "连续检查指定二维码，返回识别状态和连续未识别次数" },
             { label: "run", doc: "横向用双轮对准二维码，纵向用S4对准二维码" },
           ]}
   {...qrCentering}
@@ -126,22 +127,9 @@ python 05_visual_control/30_qr_centering/30_qr_centering.py
 | `W` | int | 80 | 横向转动强度 |
 | `SERVO_K` | int | 5 | 纵向偏差增益 |
 
-## 本页产出 · qr_observation.py 与 servo_control.py
+## 本页产出 · servo_control.py
 
-本页给出第五模块两个完善版可复用文件。
-
-`qr_observation.py` 把 5.2 的二维码生成、识别与标记函数整理成一个可复用文件：包含 `create_qr()`、`find_qr()`、`draw_qr_marks()` 三个函数——输入文字或图片，输出二维码图片或文字、四角、中心、面积比例与二维偏差。不含 `main`、不连设备，供后面的页面直接 import。
-
-<CodeFold
-          docs={[
-            { label: "create_qr", doc: "把文字生成二维码并保存为图片" },
-            { label: "find_qr", doc: "识别一个二维码，返回文字、四角、中心、面积比例和二维偏差" },
-            { label: "draw_qr_marks", doc: "复制原图，再标出二维码边框、中心和二维偏差" },
-          ]}
-  {...qrObservation}
-        />
-
-`servo_control.py` 在 2.2 的复位与限幅发送基础上补上 `error_to_angle()`：输入归一化偏差、当前角度与增益，输出新的舵机角度。不含 `main`、不连设备，供需要双舵机角度控制的页面直接 import。
+本节复用 2.2 的复位与限幅发送，补上 `error_to_angle()`：输入归一化偏差、当前角度与增益，输出新的舵机角度，给出完善版 `servo_control.py`。不含 `main`、不连设备，供需要双舵机角度控制的页面直接 import。
 
 <CodeFold
           docs={[
