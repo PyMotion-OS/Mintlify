@@ -1,12 +1,12 @@
-// 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const objectTracking = {
   title: "object_tracking.py",
   code: `import time
 
 import cv2
 
-from camera import Camera, log_message     # 沿用例程 32 的实时摄像头输入
-from yolo_detection import IMAGE_SIZE, load_yolo_resources  # 沿用例程 32 的模型、标签和输入尺寸
+from camera import Camera, log_message     # 沿用例程 33 的实时摄像头输入
+from yolo_detection import IMAGE_SIZE, load_yolo_resources  # 沿用例程 33 的模型、标签和输入尺寸
 
 
 # --- 本例程可调整的参数 ---
@@ -26,7 +26,7 @@ def track_objects(model, image, confidence):
         # bytetrack.yaml 随 Ultralytics 安装，保存跟踪器类型和匹配阈值，不是本例程的材料文件
         tracker="bytetrack.yaml",                           # 读取内置配置，使用 ByteTrack 关联前后图片中的目标
         conf=confidence,                                    # 丢弃低于这个置信度的跟踪结果
-        imgsz=IMAGE_SIZE,                                   # 沿用例程 32 的固定输入尺寸
+        imgsz=IMAGE_SIZE,                                   # 沿用例程 33 的固定输入尺寸
         device="cpu",                                       # 明确使用 CPU，电脑和树莓派都能运行
         verbose=False,                                      # 不打印 Ultralytics 自带的逐张日志
     )
@@ -39,7 +39,7 @@ def track_objects(model, image, confidence):
             class_id = int(box.cls.item())
             tracks.append({
                 "track_id": int(box.id.item()),             # 同一个目标在连续图片中的持续编号
-                "class_id": class_id,                       # 沿用例程 32 的稳定类别编号
+                "class_id": class_id,                       # 沿用例程 33 的稳定类别编号
                 "label": yolo_result.names[class_id],       # 沿用模型内部的英文规范名
                 "confidence": float(box.conf.item()),       # 0 到 1 的跟踪置信度
                 "box": box.xyxy[0].cpu().tolist(),          # 左上角 x/y 和右下角 x/y
@@ -100,7 +100,7 @@ def draw_tracks(image, tracks, selected_id, target_label, tracking_time):
 
 def main():
     """实时跟踪摄像头中的人物，并持续锁定第一次选择的编号。"""
-    _, model = load_yolo_resources()                        # 沿用例程 32 的本地模型设置
+    _, model = load_yolo_resources()                        # 沿用例程 33 的本地模型设置
     selected_id = None                                      # None 表示还没有选定要持续跟踪的编号
     last_state = None                                       # 只在状态或编号改变时输出一行日志
     try:

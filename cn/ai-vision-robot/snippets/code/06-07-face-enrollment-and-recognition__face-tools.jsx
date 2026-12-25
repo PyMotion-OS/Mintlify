@@ -1,4 +1,4 @@
-// 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const faceTools = {
   title: "face_tools.py",
   code: `from pathlib import Path
@@ -92,7 +92,7 @@ def create_face_recognizer():
 # 提取合格人脸的 128 个特征；没有合格人脸时返回 None
 def get_face_feature(detector, recognizer, image):
     """提取合格人脸的 128 个特征；没有合格人脸时返回 None。"""
-    raw_face = get_quality_face(detector, image)            # 吸收例程 35，返回 SFace 需要的 YuNet 原始数据
+    raw_face = get_quality_face(detector, image)            # 吸收例程 36，返回 SFace 需要的 YuNet 原始数据
     if raw_face is None:
         return None                                         # 36 起实时识别用返回值跳过普通无效画面
     aligned_face = recognizer.alignCrop(image, raw_face)    # alignCrop() 根据五个关键点摆正并裁剪人脸

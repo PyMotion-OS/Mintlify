@@ -1,4 +1,4 @@
-// 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const grayAndColorMasks = {
   title: "gray_and_color_masks.py",
   code: `from pathlib import Path
@@ -8,7 +8,7 @@ import numpy as np
 
 
 # --- 本例程可调整的参数 ---
-ROI_LEFT, ROI_RIGHT = 0.15, 0.85            # 与例程 20 使用相同 ROI
+ROI_LEFT, ROI_RIGHT = 0.15, 0.85            # 与例程 21 使用相同 ROI
 ROI_TOP, ROI_BOTTOM = 0.15, 0.85            # 上下各忽略原图高度的 15%
 BLUE_LOW = (95, 80, 60)                    # 蓝色 HSV 范围下限
 BLUE_HIGH = (135, 255, 255)                # 蓝色 HSV 范围上限

@@ -1,9 +1,9 @@
-// 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const lineControl = {
   title: "line_control.py",
   code: `MAX_LINE_SENSORS = 3                       # 正常循迹线最多连续触发三个探头
 SENSOR_POSITIONS = (-2, -1, 0, 1, 2)       # 五个探头从左到右的位置
-# 图案分类和显示名称随例程16的循迹计算一起复用
+# 图案分类和显示名称随例程17的循迹计算一起复用
 PATTERN_NAMES = {
     "line": "循迹",
     "lost": "丢线停机",

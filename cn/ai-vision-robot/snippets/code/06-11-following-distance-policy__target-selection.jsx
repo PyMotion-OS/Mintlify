@@ -1,4 +1,4 @@
-// 由 scripts/sync_snippets.py 口径从 SDK lessons 源码生成（反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const targetSelection = {
   title: "target_selection.py",
   code: `# 筛选指定类别，返回唯一目标的状态、二维偏差、占比和检测框

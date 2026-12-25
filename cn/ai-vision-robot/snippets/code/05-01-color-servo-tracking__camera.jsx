@@ -1,4 +1,4 @@
-// 由 scripts/sync_snippets.py 口径从 SDK lessons 源码生成（反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const camera = {
   title: "camera.py",
   code: `from datetime import datetime
@@ -49,7 +49,7 @@ class Camera:
 
     def connect(self):
         """尝试连接摄像头，成功时清空旧图片并开始一个新会话。"""
-        # 吸收例程 25 主文件的 connect(camera)，由后台线程调用，连接时不挡住主程序处理窗口消息
+        # 吸收例程 26 主文件的 connect(camera)，由后台线程调用，连接时不挡住主程序处理窗口消息
         # 第一个参数是地址，第二个参数指定 FFmpeg，第三个参数依次设置连接和取图超时
         capture = cv2.VideoCapture(
             self.camera_url,
@@ -74,7 +74,7 @@ class Camera:
 
     def set_disconnected(self):
         """清空旧图片并把连接状态改为 disconnected。"""
-        # 吸收例程 25 主文件的 set_disconnected(camera)，沿用清空旧图、保留累计编号的处理
+        # 吸收例程 26 主文件的 set_disconnected(camera)，沿用清空旧图、保留累计编号的处理
         old_data = self.frame_data
         if old_data["state"] != "disconnected":             # 状态没有重复时才打印，避免重连期间反复刷屏
             log_message("WARNING", "camera", "状态变为 disconnected")
@@ -140,7 +140,7 @@ class Camera:
         return frame_data["image"]
 
     def show_image(self, image, window_name, scale):
-        """吸收例程 24 的显示流程，只缩放并显示当前图片。"""
+        """吸收例程 25 的显示流程，只缩放并显示当前图片。"""
         display_image = cv2.resize(image, None, fx=scale, fy=scale)
         cv2.namedWindow(window_name)
         cv2.moveWindow(window_name, 20, 55)

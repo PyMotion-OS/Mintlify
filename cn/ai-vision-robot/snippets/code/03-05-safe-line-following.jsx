@@ -1,10 +1,10 @@
-// 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const safeLineFollowing = {
   title: "safe_line_following.py",
   code: `import pymotion as pm
 
-from differential_drive import PORT_LEFT, PORT_RIGHT, drive  # 复用例程11产出的差速封装
-from line_control import PATTERN_NAMES, line_tracker_to_vw  # 引用例程16的循迹控制
+from differential_drive import PORT_LEFT, PORT_RIGHT, drive  # 复用例程12产出的差速封装
+from line_control import PATTERN_NAMES, line_tracker_to_vw  # 引用例程17的循迹控制
 from obstacle_policy import OBSTACLE_NAMES, ultrasonic_to_vw  # 引用避障名称和距离策略
 
 
@@ -28,15 +28,15 @@ def run(data_queue, commands):
             tracker_line_data = tracker_event.data
             ultrasonic_data = ultrasonic_event.data
 
-            # 第一步：调用例程 15 的函数，把五路状态换成 V、W 和图案分类
+            # 第一步：调用例程 16 的函数，把五路状态换成 V、W 和图案分类
             v, w, pattern_type = line_tracker_to_vw(tracker_line_data.is_detected, V, K)
-            # 第二步：使用例程 13 的规则，根据距离保持、减半或归零 V/W
+            # 第二步：使用例程 14 的规则，根据距离保持、减半或归零 V/W
             v, w, obstacle_state = ultrasonic_to_vw(ultrasonic_data, v, w)
             distance_text = "无回波"
             if ultrasonic_data.distance is not None:        # 有具体距离时显示数值和毫米单位
                 distance_text = f"{ultrasonic_data.distance} mm"
 
-        # 第三步：调用例程 11 的差速函数，把最终 V/W 换成左右轮转速并发送
+        # 第三步：调用例程 12 的差速函数，把最终 V/W 换成左右轮转速并发送
         left_rpm, right_rpm = drive(commands, v, w)
 
         current_motion = (pattern_type, obstacle_state, left_rpm, right_rpm)

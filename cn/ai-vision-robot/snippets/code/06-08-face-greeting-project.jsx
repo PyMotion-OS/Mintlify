@@ -1,4 +1,4 @@
-// 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const faceGreetingProject = {
   title: "face_greeting_project.py",
   code: `import time
@@ -63,7 +63,7 @@ def run(camera, commands, up_down_angle, left_right_angle):
     recognizer = create_face_recognizer()                   # 初始化特征识别器，用于提取和比较人脸特征
     names, features = load_feature_file()                   # 读取登记文件，得到代号和特征，沿用37
     if not names:
-        print("登记内容: 为空，请先用例程 36 准备 common/faces.npz")
+        print("登记内容: 为空，请先用例程 37 准备 common/faces.npz")
         return                                              # 结束run，外层with随后释放会话和连接
 
     count = 0                                               # 累计识别user01目标成功次数，达到 REQUIRED_MATCHES 后打招呼

@@ -1,12 +1,12 @@
-// 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const cameraAgeAndReconnect = {
   title: "camera_age_and_reconnect.py",
   code: `import time
 
 import cv2
 
-from camera import Camera, log_message     # 提取例程 24 的摄像头类和日志；latest() 返回可处理的新图片
-from target_observation import draw_target_marks, find_target  # 引用例程 24 的目标观测和结果标记
+from camera import Camera, log_message     # 提取例程 25 的摄像头类和日志；latest() 返回可处理的新图片
+from target_observation import draw_target_marks, find_target  # 引用例程 25 的目标观测和结果标记
 
 
 # --- 本例程可调整的参数 ---

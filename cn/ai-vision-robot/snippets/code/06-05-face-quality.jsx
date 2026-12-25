@@ -1,9 +1,9 @@
-// 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const faceQuality = {
   title: "face_quality.py",
   code: `import cv2
 
-# face_tools.py 吸收例程 34 已经学过的人脸检测和绘制，本文件只展开质量判断
+# face_tools.py 吸收例程 35 已经学过的人脸检测和绘制，本文件只展开质量判断
 from face_tools import create_face_detector, draw_faces, load_image, observe_faces
 
 
@@ -66,9 +66,9 @@ def show_image(image, window_name, scale):
 
 def main():
     """检测图片中的人脸，再判断数量、完整度、尺寸、亮度和清晰度是否适合后续使用。"""
-    image = load_image()                                    # 图片路径随例程 34 的读取函数放在 face_tools.py
+    image = load_image()                                    # 图片路径随例程 35 的读取函数放在 face_tools.py
     detector = create_face_detector()
-    faces = observe_faces(detector, image)                  # 引用例程 34 的三个稳定字段
+    faces = observe_faces(detector, image)                  # 引用例程 35 的三个稳定字段
     marked_image = draw_faces(image, faces)
 
     # 后续人脸特征只能对应一个人，因此图片中必须恰好检测到一张人脸

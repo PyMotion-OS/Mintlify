@@ -1,4 +1,4 @@
-// 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const qrObservation = {
   title: "qr_observation.py",
   code: `from pathlib import Path
@@ -7,7 +7,7 @@ import cv2
 import numpy as np
 
 
-# 沿用例程29完整的二维码工具，生成能力最初在27展示
+# 沿用例程30完整的二维码工具，生成能力最初在27展示
 QR_TEXT = "GREETING"                       # 这段文字会被写入二维码
 QR_SCALE = 32                              # 生成约900像素的大图，方便手机展示和摄像头识别
 OUTPUT_DIR = Path(__file__).parent / "cards"

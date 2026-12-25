@@ -1,4 +1,4 @@
-// 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const checkPi = {
   title: "check_pi.py",
   code: `import glob
@@ -146,6 +146,7 @@ if __name__ == "__main__":
     { label: "def read_temperature():", from: 22, to: 27, defaultOpen: false },
     { label: "def read_throttled():", from: 31, to: 39, defaultOpen: false },
     { label: "def throttled_text(value):", from: 43, to: 53, defaultOpen: false },
+    { label: "    def bits_text(bits):", from: 49, to: 51, defaultOpen: false },
     { label: "def read_memory():", from: 57, to: 66, defaultOpen: false },
     { label: "def read_uptime():", from: 70, to: 76, defaultOpen: false },
     { label: "def read_ip_addresses():", from: 80, to: 88, defaultOpen: false },

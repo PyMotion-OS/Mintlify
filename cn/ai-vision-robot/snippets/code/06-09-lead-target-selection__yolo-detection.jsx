@@ -1,4 +1,4 @@
-// 由 scripts/sync_snippets.py 口径从 SDK lessons 源码生成（反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const yoloDetection = {
   title: "yolo_detection.py",
   code: `from pathlib import Path
@@ -70,7 +70,7 @@ def track_objects(model, image, confidence):
         # bytetrack.yaml 随 Ultralytics 安装，保存跟踪器类型和匹配阈值，不是本例程的材料文件
         tracker="bytetrack.yaml",                           # 读取内置配置，使用 ByteTrack 关联前后图片中的目标
         conf=confidence,                                    # 丢弃低于这个置信度的跟踪结果
-        imgsz=IMAGE_SIZE,                                   # 沿用例程 32 的固定输入尺寸
+        imgsz=IMAGE_SIZE,                                   # 沿用例程 33 的固定输入尺寸
         device="cpu",                                       # 明确使用 CPU，电脑和树莓派都能运行
         verbose=False,                                      # 不打印 Ultralytics 自带的逐张日志
     )
@@ -83,7 +83,7 @@ def track_objects(model, image, confidence):
             class_id = int(box.cls.item())
             tracks.append({
                 "track_id": int(box.id.item()),             # 同一个目标在连续图片中的持续编号
-                "class_id": class_id,                       # 沿用例程 32 的稳定类别编号
+                "class_id": class_id,                       # 沿用例程 33 的稳定类别编号
                 "label": yolo_result.names[class_id],       # 沿用模型内部的英文规范名
                 "confidence": float(box.conf.item()),       # 0 到 1 的跟踪置信度
                 "box": box.xyxy[0].cpu().tolist(),          # 左上角 x/y 和右下角 x/y

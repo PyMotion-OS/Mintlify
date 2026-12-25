@@ -1,4 +1,4 @@
-// 由 scripts/sync_snippets.py 口径从 SDK lessons 源码生成（反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const targetSelection = {
   title: "target_selection.py",
   code: `DEAD_ZONE = 0.15                           # 横向偏差进入中心15%后停止转向
@@ -34,7 +34,7 @@ def find_unique_target(detections, image_shape, target_label):
     }
 
 
-# 吸收例程41的远近策略和29的比例对准策略，供主文件直接使用
+# 吸收例程42的远近策略和29的比例对准策略，供主文件直接使用
 def choose_follow_motion(error_x, area_ratio, W=80):
     """先按偏差比例原地对准，居中后再按远近决定前进速度。"""
     # error_x左负右正，area_ratio是框占比；W是画面边缘处的最大转向速度
@@ -48,7 +48,7 @@ def choose_follow_motion(error_x, area_ratio, W=80):
     return v, 0, state
 
 
-# 完整保留例程41的远近分档方法，供上方策略调用
+# 完整保留例程42的远近分档方法，供上方策略调用
 def target_area_to_v(area_ratio):
     """把目标框画面占比分成前进、减速和停止三档。"""
     if area_ratio is None:

@@ -1,4 +1,4 @@
-// 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const yoloImageDetection = {
   title: "yolo_image_detection.py",
   code: `from pathlib import Path
@@ -104,7 +104,7 @@ def show_image(image, window_name, scale):
 
 def main():
     """使用固定图片认识本地 YOLO 模型、检测字段和绘图流程。"""
-    image = load_image()                                    # 复用例程 22 的固定图片读取函数
+    image = load_image()                                    # 复用例程 23 的固定图片读取函数
     labels, model = load_yolo_resources()                   # 得到中英文标签表和可调用的模型对象
     detections, detection_time = detect_objects(model, image, CONFIDENCE, image_size=640)
 

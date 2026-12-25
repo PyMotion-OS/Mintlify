@@ -1,4 +1,4 @@
-// 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const visualObservation = {
   title: "visual_observation.py",
   code: `import cv2
@@ -12,7 +12,7 @@ def main():
     last_state = None                                       # 保存上一次状态，状态不变时不重复打印日志
 
     try:
-        # 类已吸收例程 25 的连接和重连循环，进入 with 后由后台线程执行
+        # 类已吸收例程 26 的连接和重连循环，进入 with 后由后台线程执行
         with Camera() as camera:
             while True:
                 if cv2.waitKey(20) == 27:                   # 每轮处理窗口消息，连接中断时仍能响应 Esc
@@ -39,5 +39,6 @@ def main():
 if __name__ == "__main__":
     main()`,
   folds: [
+
   ],
 }

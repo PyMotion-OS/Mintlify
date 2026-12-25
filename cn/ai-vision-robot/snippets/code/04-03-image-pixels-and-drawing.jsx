@@ -1,4 +1,4 @@
-// 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const imagePixelsAndDrawing = {
   title: "image_pixels_and_drawing.py",
   code: `from pathlib import Path                   # 用路径对象找到与例程放在一起的图片

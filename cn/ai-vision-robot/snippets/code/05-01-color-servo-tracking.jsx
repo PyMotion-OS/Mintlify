@@ -1,4 +1,4 @@
-// 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const colorServoTracking = {
   title: "color_servo_tracking.py",
   code: `import time
@@ -6,9 +6,9 @@ export const colorServoTracking = {
 import cv2
 import pymotion as pm
 
-from camera import Camera, log_message       # 引用例程26的摄像头类和统一日志函数
+from camera import Camera, log_message       # 引用例程27的摄像头类和统一日志函数
 from servo_control import PORT_LEFT_RIGHT, PORT_UP_DOWN, move_servos, reset_servos # 引用舵机复位和安全执行函数
-from target_observation import draw_target_marks, find_target # 引用例程26的目标观测和结果标记
+from target_observation import draw_target_marks, find_target # 引用例程27的目标观测和结果标记
 
 # --- 本例程可调整的参数 ---
 TARGET_TYPE = "blue"  # 跟随蓝色目标，也可改为gray、green或yellow

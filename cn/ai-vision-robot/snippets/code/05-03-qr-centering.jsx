@@ -1,4 +1,4 @@
-// 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const qrCentering = {
   title: "qr_centering.py",
   code: `import time
@@ -6,10 +6,10 @@ export const qrCentering = {
 import cv2
 import pymotion as pm
 
-from camera import Camera, log_message     # 引用例程26的摄像头类和统一日志函数
-from differential_drive import drive       # 引用例程16的差速下发函数
-from qr_observation import draw_qr_marks, find_qr  # 吸收例程28的二维码观测和绘画函数
-from servo_control import CENTER_ERROR, PORT_LEFT_RIGHT, PORT_UP_DOWN, error_to_angle, move_servos, reset_servos  # 引用舵机控制函数
+from camera import Camera, log_message     # 引用例程27的摄像头类和统一日志函数
+from differential_drive import drive       # 引用例程17的差速下发函数
+from qr_observation import draw_qr_marks, find_qr  # 吸收例程29的二维码观测和绘画函数
+from servo_control import DEAD_ZONE, PORT_LEFT_RIGHT, PORT_UP_DOWN, error_to_angle, move_servos, reset_servos  # 引用舵机控制函数
 
 # --- 本例程可调整的参数 ---
 TARGET_TEXT = "GREETING"  # 只对准文字与这里相同的二维码
@@ -60,7 +60,7 @@ def run(camera, commands, up_down_angle, left_right_angle):
         # 无新帧或目标不是detected时都停车；无新帧不会增加missing_count
         if image is None or qr_state != "detected":
             v, w = 0, 0
-        elif abs(qr_data["error_x"]) <= CENTER_ERROR:
+        elif abs(qr_data["error_x"]) <= DEAD_ZONE:
             v, w = 0, 0                                    # 横向进入中心范围后停止双轮
         else:
             # 目标在左时W为正，机器人向左原地转动

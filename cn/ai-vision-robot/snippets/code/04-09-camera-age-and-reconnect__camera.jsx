@@ -1,4 +1,4 @@
-// 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const camera = {
   title: "camera.py",
   code: `from datetime import datetime
@@ -18,7 +18,7 @@ def log_message(level, source, message):
 class Camera:
     """管理一次摄像头连接，并在后台持续更新最新图片。"""
 
-    CAMERA_URL = "rtsp://192.168.1.49:554/21"               # 从例程25开始由Camera保存默认地址
+    CAMERA_URL = "rtsp://192.168.1.49:554/21"               # 从例程26开始由Camera保存默认地址
 
     def __init__(self):
         self.camera_url = self.CAMERA_URL                   # 主文件的connect(camera)使用这个地址连接
@@ -29,13 +29,13 @@ class Camera:
             "received_at": None,                            # 收到最新图片的单调时间
         }
         self.is_running = False                             # True 让后台线程继续取图，False 让线程结束
-        self.last_frame_number = 0                          # 已经交付的帧号，避免同一帧重复处理
         self.capture = None                                 # 保存当前 VideoCapture，退出时需要释放
         self.thread = None                                  # 保存后台线程，退出时需要等待它结束
+        self.last_frame_number = 0                          # 已经交付的帧号，避免同一帧重复处理
 
     def __enter__(self):
         """进入 with 时启动后台线程，为当前连接持续取图。"""
-        # 连接已由主文件的 connect(camera) 建立，这里只启动例程 24 已经展示的取图线程
+        # 连接已由主文件的 connect(camera) 建立，这里只启动例程 25 已经展示的取图线程
         self.is_running = True                              # 后台线程启动后可以进入取图循环
         self.thread = threading.Thread(target=self.update_image, daemon=True)
         self.thread.start()                                 # 开始执行 update_image()，主函数继续向下运行
@@ -59,7 +59,7 @@ class Camera:
                 "image": image,                             # 保存刚取得的最新图片
                 # 编号加 1 表示出现新图片，latest() 会用它判断同一帧是否已经交付
                 "frame_number": self.frame_data["frame_number"] + 1,
-                "received_at": time.monotonic(),            # 沿用例程 24，记录图片进入本机的时刻
+                "received_at": time.monotonic(),            # 沿用例程 25，记录图片进入本机的时刻
             }
 
         self.is_running = False                             # 通知主函数：当前连接已经不能继续取图
@@ -81,7 +81,7 @@ class Camera:
         return frame_data["image"]
 
     def show_image(self, image, window_name, scale):
-        """吸收例程 24 的显示流程，只缩放并显示当前图片。"""
+        """吸收例程 25 的显示流程，只缩放并显示当前图片。"""
         display_image = cv2.resize(image, None, fx=scale, fy=scale)
         cv2.namedWindow(window_name)
         cv2.moveWindow(window_name, 20, 55)

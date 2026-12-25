@@ -1,4 +1,4 @@
-// 由 scripts/sync_snippets.py 口径从 SDK lessons 源码生成（反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const targetObservation = {
   title: "target_observation.py",
   code: `import cv2
@@ -49,9 +49,9 @@ def make_color_mask(image, left, top, right, bottom, target_color):
     return cv2.inRange(hsv_image, color_low, color_high)
 
 
-# 吸收例程 23：计算目标中心相对画面指定位置的横向和纵向偏差
+# 吸收例程 24：计算目标中心相对画面指定位置的横向和纵向偏差
 def center_to_error(center, image_shape):
-    """吸收例程 23：计算目标中心相对画面指定位置的横向和纵向偏差。"""
+    """吸收例程 24：计算目标中心相对画面指定位置的横向和纵向偏差。"""
     height, width = image_shape[:2]                         # image.shape 前两项依次是高度和宽度
     reference_x = round(width * CENTER_X)                   # 宽度乘比例，得到横向参考位置
     reference_y = round(height * CENTER_Y)                  # 高度乘比例，得到纵向参考位置
@@ -65,7 +65,7 @@ def build_target_data(image, target_mask, roi):
     """清理黑白掩膜，选择最大目标，再返回观测数据。"""
     left, top, right, bottom = roi
 
-    # 第一步：沿用例程 22 的开闭运算和有效轮廓过滤
+    # 第一步：沿用例程 23 的开闭运算和有效轮廓过滤
     kernel = np.ones((KERNEL_SIZE, KERNEL_SIZE), np.uint8)
     target_mask = cv2.morphologyEx(target_mask, cv2.MORPH_OPEN, kernel)
     target_mask = cv2.morphologyEx(target_mask, cv2.MORPH_CLOSE, kernel)

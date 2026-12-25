@@ -1,11 +1,11 @@
-// 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const keyboardControl = {
   title: "keyboard_control.py",
   code: `import tkinter as tk                       # Tkinter 用来创建键盘控制窗口
 
 import pymotion as pm
 
-from differential_drive import PORT_LEFT, PORT_RIGHT, drive  # 引用例程 11 演示的差速能力
+from differential_drive import PORT_LEFT, PORT_RIGHT, drive  # 引用例程 12 演示的差速能力
 
 # --- 本例程可调整的参数 ---
 V = 106                                    # 前后方向的线速度，单位毫米/秒

@@ -1,4 +1,4 @@
-// 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const faceTools = {
   title: "face_tools.py",
   code: `from pathlib import Path
@@ -70,9 +70,9 @@ def check_face_quality(image, face):
     return True, "人脸质量合格"
 
 
-# 吸收例程 34、34 的检测与质量判断，返回 SFace 需要的一行 YuNet 原始数据
+# 吸收例程 35、34 的检测与质量判断，返回 SFace 需要的一行 YuNet 原始数据
 def get_quality_face(detector, image):
-    """吸收例程 34、34 的检测与质量判断，返回 SFace 需要的一行 YuNet 原始数据。"""
+    """吸收例程 35、34 的检测与质量判断，返回 SFace 需要的一行 YuNet 原始数据。"""
     image_height, image_width = image.shape[0], image.shape[1]
     detector.setInputSize((image_width, image_height))
     detection_result = detector.detect(image)

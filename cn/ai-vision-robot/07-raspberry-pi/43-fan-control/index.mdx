@@ -64,13 +64,13 @@ import { fanControl } from "/cn/ai-vision-robot/snippets/code/07-01-fan-control.
 **只想看看风扇现在什么状态**时，用普通命令。适合日常排查「风扇是不是没转」：
 
 ```bash
-python 07_raspberry_pi/43_fan_control/43_fan_control.py
+python 07_raspberry_pi/44_fan_control/44_fan_control.py
 ```
 
 **想手动测一下风扇转速能不能被控制**时，用 `sudo`：
 
 ```bash
-sudo python 07_raspberry_pi/43_fan_control/43_fan_control.py
+sudo python 07_raspberry_pi/44_fan_control/44_fan_control.py
 ```
 
 两种方式的输出不一样，上面「结果预览」也按这两种情况分成了两段：普通运行只打印当前 PWM 和转速，并提示改用 `sudo`；`sudo` 运行会多做一段短时测试。测试期间按 Ctrl+C 可提前结束，程序不会修改开机温控配置。

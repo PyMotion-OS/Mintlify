@@ -1,4 +1,4 @@
-// 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const colorTargetObservation = {
   title: "color_target_observation.py",
   code: `from pathlib import Path
@@ -6,7 +6,7 @@ export const colorTargetObservation = {
 import cv2
 import numpy as np
 
-from target_contours import find_target_contours  # 吸收例程 22，返回清理后掩膜、有效轮廓和 ROI
+from target_contours import find_target_contours  # 吸收例程 23，返回清理后掩膜、有效轮廓和 ROI
 
 
 # --- 本例程可调整的参数 ---
@@ -40,7 +40,7 @@ def center_to_error(center, image_shape):
 # 选择灰度或 HSV 目标，返回状态、中心、面积和二维偏差
 def find_target(image, target_type="blue"):
     """选择灰度或 HSV 目标，返回状态、中心、面积和二维偏差。"""
-    # 第一步：引用例程 22，得到清理后的黑白掩膜、有效轮廓和 ROI
+    # 第一步：引用例程 23，得到清理后的黑白掩膜、有效轮廓和 ROI
     target_mask, valid_contours, roi = find_target_contours(image, target_type)
     left, top, right, bottom = roi
 

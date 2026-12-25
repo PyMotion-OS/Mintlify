@@ -1,4 +1,4 @@
-// 由 scripts/sync_snippets.py 口径从 SDK lessons 源码生成（反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const faceTools = {
   title: "face_tools.py",
   code: `from pathlib import Path
@@ -11,7 +11,7 @@ MIN_FACE_SIZE = 80
 MIN_BRIGHTNESS = 45
 MAX_BRIGHTNESS = 210
 MIN_SHARPNESS = 100.0
-MATCH_THRESHOLD = 0.50                     # 沿用例程 37 的匹配阈值，主文件只接收代号和相似度
+MATCH_THRESHOLD = 0.50                     # 沿用例程 38 的匹配阈值，主文件只接收代号和相似度
 
 # 安全区：人脸框中心落进这个中心方框内，说明镜头已大致对准人
 SAFE_RATIO_X = 0.15                        # 安全区半宽 = 画面半宽 × 0.15，640 宽时约左右各 48 像素
@@ -20,7 +20,7 @@ SAFE_RATIO_Y = 0.20                        # 安全区半高 = 画面半高 × 0
 COMMON_DIR = Path(__file__).parents[1] / "common"
 DETECTION_MODEL = COMMON_DIR / "face_detection_yunet_2023mar.onnx"
 RECOGNITION_MODEL = COMMON_DIR / "face_recognition_sface_2021dec.onnx"
-FEATURE_FILE = COMMON_DIR / "faces.npz"    # 直接使用例程 36 准备的共用登记内容
+FEATURE_FILE = COMMON_DIR / "faces.npz"    # 直接使用例程 37 准备的共用登记内容
 
 
 # 读取本地 YuNet 文件，并返回 OpenCV 人脸检测器
@@ -99,7 +99,7 @@ def get_face_feature(detector, recognizer, image, raw_face=None):
     """提取合格人脸的 128 个特征；没有合格人脸时返回 None。"""
     # 37可传入已检测并通过质量检查的raw_face；省略时沿用原来的检测、质量判断和特征提取
     if raw_face is None:
-        raw_face = get_quality_face(detector, image)        # 吸收例程35，返回SFace需要的YuNet原始数据
+        raw_face = get_quality_face(detector, image)        # 吸收例程36，返回SFace需要的YuNet原始数据
     if raw_face is None:
         return None                                         # 36 起实时识别用返回值跳过普通无效画面
     aligned_face = recognizer.alignCrop(image, raw_face)    # alignCrop() 根据五个关键点摆正并裁剪人脸
@@ -115,7 +115,7 @@ def compare_face_features(recognizer, reference_feature, query_feature):
     return float(score)                                     # 相似度不是概率，0.75 不表示有 75% 的把握
 
 
-# 沿用例程37的识别结果绘制能力
+# 沿用例程38的识别结果绘制能力
 def draw_faces(image, person_name, score):
     """复制图片，在水印下方显示识别代号和相似度。"""
     marked_image = image.copy()                             # 只在副本上绘制，保留原始图片供后续识别

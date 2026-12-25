@@ -1,4 +1,4 @@
-// 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const realtimeDataQueue = {
   title: "realtime_data_queue.py",
   code: `from pprint import pprint                  # 让字典按结构换行显示
@@ -82,5 +82,6 @@ def main():
 if __name__ == "__main__":
     main()`,
   folds: [
+
   ],
 }

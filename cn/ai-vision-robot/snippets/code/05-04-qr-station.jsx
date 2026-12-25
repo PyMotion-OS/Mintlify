@@ -1,4 +1,4 @@
-// 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const qrStation = {
   title: "qr_station.py",
   code: `import time
@@ -6,10 +6,10 @@ export const qrStation = {
 import cv2
 import pymotion as pm
 
-from camera import Camera, log_message     # 引用例程26的摄像头类和统一日志函数
-from differential_drive import drive       # 引用例程16的差速下发函数
-from line_control import line_tracker_to_vw  # 引用例程15的五路分类和转向函数
-from qr_observation import check_qr_state, draw_qr_marks, find_qr  # 引用例程29的连续识别和绘画
+from camera import Camera, log_message     # 引用例程27的摄像头类和统一日志函数
+from differential_drive import drive       # 引用例程17的差速下发函数
+from line_control import line_tracker_to_vw  # 引用例程16的五路分类和转向函数
+from qr_observation import check_qr_state, draw_qr_marks, find_qr  # 引用例程30的连续识别和绘画
 
 # --- 本例程可调整的参数 ---
 V = 100           # 默认循迹速度，单位毫米/秒
@@ -30,7 +30,7 @@ def run(camera, data_queue, commands):
         image = camera.latest()                             # 只返回未处理的新图片，否则返回None
         qr_data = None
         if image is not None:
-            qr_data = find_qr(image)                        # 调用例程28的二维码识别函数
+            qr_data = find_qr(image)                        # 调用例程29的二维码识别函数
             marked_image = draw_qr_marks(image, qr_data)
             camera.show_image(marked_image, "QR station - Esc to close", 0.4)
 
@@ -55,11 +55,11 @@ def run(camera, data_queue, commands):
         if sensor_data is None:
             v, w, line_state = 0, 0, "waiting"              # 五路超时时归零，不使用上一轮的数据
         else:
-            v, w, line_state = line_tracker_to_vw(sensor_data.data.is_detected, speed, K)  # 复用例程15的循迹计算
+            v, w, line_state = line_tracker_to_vw(sensor_data.data.is_detected, speed, K)  # 复用例程16的循迹计算
         if image is None:
             v, w = 0, 0                                     # 无图时同时归零V/W，偏离线中心也不转动
 
-        left_rpm, right_rpm = drive(commands, v, w)         # 沿用例程16的差速换算和电机命令下发
+        left_rpm, right_rpm = drive(commands, v, w)         # 沿用例程17的差速换算和电机命令下发
 
         if line_state == "lost":
             log_message("INFO", "line", "路线断开，停止并结束运行")

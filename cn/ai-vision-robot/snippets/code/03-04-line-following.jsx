@@ -1,10 +1,10 @@
-// 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const lineFollowing = {
   title: "line_following.py",
   code: `import pymotion as pm
 
-from differential_drive import PORT_LEFT, PORT_RIGHT, drive  # 复用例程11产出的差速封装
-from line_control import PATTERN_NAMES, line_tracker_to_vw  # 引用例程15产出的分类和运动计算
+from differential_drive import PORT_LEFT, PORT_RIGHT, drive  # 复用例程12产出的差速封装
+from line_control import PATTERN_NAMES, line_tracker_to_vw  # 引用例程16产出的分类和运动计算
 
 
 # --- 本例程可调整的参数 ---
@@ -22,10 +22,10 @@ def run(data_queue, commands):
         if tracker_event is None:
             v, w, pattern_type = 0, 0, "waiting"            # V/W 归零，使双轮目标也归零
         else:
-            # 调用例程 15 的函数，把五路状态换成 V、W 和图案分类
+            # 调用例程 16 的函数，把五路状态换成 V、W 和图案分类
             v, w, pattern_type = line_tracker_to_vw(tracker_event.data.is_detected, V, K)
 
-        # 调用例程 11 的差速函数，把 V/W 换成左右轮转速并发送双轮目标
+        # 调用例程 12 的差速函数，把 V/W 换成左右轮转速并发送双轮目标
         left_rpm, right_rpm = drive(commands, v, w)
 
         current_motion = (pattern_type, left_rpm, right_rpm)

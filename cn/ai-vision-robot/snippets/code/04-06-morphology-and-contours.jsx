@@ -1,4 +1,4 @@
-// 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const morphologyAndContours = {
   title: "morphology_and_contours.py",
   code: `from pathlib import Path
@@ -6,7 +6,7 @@ export const morphologyAndContours = {
 import cv2
 import numpy as np
 
-from target_mask import make_target_mask    # 吸收例程 20/19，按选择返回灰度或 HSV 黑白掩膜
+from target_mask import make_target_mask    # 吸收例程 21/19，按选择返回灰度或 HSV 黑白掩膜
 
 
 # --- 本例程可调整的参数 ---

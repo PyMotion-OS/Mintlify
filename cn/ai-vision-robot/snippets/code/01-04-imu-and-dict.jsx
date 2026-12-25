@@ -1,7 +1,14 @@
-// 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const imuAndDict = {
   title: "read_imu.py",
-  code: `import pymotion as pm
+  code: `"""读取一次 IMU，并用字典整理三组传感器数据。
+
+本课新增两个知识点：
+1. Python 字典：用键名组织一组相关数据；
+2. Lite IMU：一次性读取加速度、角速度和姿态。
+"""
+
+import pymotion as pm
 
 
 def main():
@@ -31,5 +38,6 @@ def main():
 if __name__ == "__main__":
     main()`,
   folds: [
+
   ],
 }

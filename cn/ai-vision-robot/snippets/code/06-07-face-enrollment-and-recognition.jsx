@@ -1,4 +1,4 @@
-// 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const faceEnrollmentAndRecognition = {
   title: "face_enrollment_and_recognition.py",
   code: `from pathlib import Path
@@ -7,7 +7,7 @@ import cv2
 import numpy as np
 
 from camera import Camera, log_message
-from face_tools import compare_face_features, create_face_detector, create_face_recognizer, draw_faces, get_face_feature  # 吸收例程 36 的特征能力，显示结果交给 draw_faces
+from face_tools import compare_face_features, create_face_detector, create_face_recognizer, draw_faces, get_face_feature  # 吸收例程 37 的特征能力，显示结果交给 draw_faces
 
 
 # --- 本例程可调整的参数 ---
@@ -52,7 +52,7 @@ def main():
         recognizer = create_face_recognizer()
         names, features = load_feature_file()
         if not names:
-            print("登记内容: 为空，请先用例程 36 准备 common/faces.npz")
+            print("登记内容: 为空，请先用例程 37 准备 common/faces.npz")
             return                                          # 结束 main，随后执行 finally 关闭窗口
 
         last_name = None

@@ -1,4 +1,4 @@
-// 由 scripts/sync_snippets.py 从 SDK lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const faceFeatureComparison = {
   title: "face_feature_comparison.py",
   code: `from pathlib import Path
@@ -6,7 +6,7 @@ export const faceFeatureComparison = {
 import cv2
 import numpy as np
 
-from face_tools import create_face_detector, get_quality_face, load_image  # 吸收例程 35 的检测与质量判断
+from face_tools import create_face_detector, get_quality_face, load_image  # 吸收例程 36 的检测与质量判断
 
 
 # --- 本例程可调整的参数 ---
@@ -34,7 +34,7 @@ def create_face_recognizer():
 # 检测一张质量合格的人脸，完成对齐，再返回 SFace 提取的 128 个特征
 def get_face_feature(detector, recognizer, image):
     """检测一张质量合格的人脸，完成对齐，再返回 SFace 提取的 128 个特征。"""
-    raw_face = get_quality_face(detector, image)            # 吸收例程 35，返回 SFace 需要的 YuNet 原始数据
+    raw_face = get_quality_face(detector, image)            # 吸收例程 36，返回 SFace 需要的 YuNet 原始数据
     aligned_face = recognizer.alignCrop(image, raw_face)    # alignCrop() 根据五个关键点摆正并裁剪人脸
     feature_row = recognizer.feature(aligned_face)          # feature() 把对齐图片转换成一行 128 个特征数值
     return feature_row.reshape(-1)                          # reshape(-1) 把一行数组整理成一维数组，仍保留 128 个数

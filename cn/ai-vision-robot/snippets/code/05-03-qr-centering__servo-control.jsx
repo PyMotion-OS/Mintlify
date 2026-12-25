@@ -1,4 +1,4 @@
-// 由 scripts/sync_snippets.py 口径从 SDK lessons 源码生成（反斜杠已转义）；改代码请改源码后重跑脚本
+// 由 scripts/sync_snippets.py 从 lessons 源码生成（connect 已内联，反斜杠已转义）；改代码请改源码后重跑脚本
 export const servoControl = {
   title: "servo_control.py",
   code: `import time
@@ -8,6 +8,7 @@ export const servoControl = {
 PORT_UP_DOWN = 4                           # 上下舵机接 PWM 端口 4（S4）
 PORT_LEFT_RIGHT = 5                        # 左右舵机接 PWM 端口 5（S5）
 UP_DOWN_HOME, LEFT_RIGHT_HOME = 90, 90    # 复位姿态：双 90° 约为居中，可以根据实际情况微调
+DEAD_ZONE = 0.10                           # 二维偏差进入中心10%后不再调整
 
 
 # 用普通位置命令复位双舵机，并返回两个复位角度
@@ -38,19 +39,15 @@ def move_servos(commands, up_down_angle=90, left_right_angle=90):
     return up_down_angle, left_right_angle                  # 主程序继续使用限制后的安全角度
 
 
-# 二维偏差进入画面中心15%后，双轮和舵机都不再调整
-CENTER_ERROR = 0.15
-
-
 # 把一个方向的归一化偏差换成新的舵机角度
 def error_to_angle(error, angle, K):
     """把一个方向的归一化偏差换成新的舵机角度。"""
-    if error is None or abs(error) <= CENTER_ERROR:
+    if error is None or abs(error) <= DEAD_ZONE:
         return angle                                       # 没有目标或进入中心范围时保持当前角度
     return angle + error * K                               # 偏差乘K得到本轮需要调整的角度`,
   folds: [
-    { label: "def reset_servos(robot):", from: 11, to: 15, defaultOpen: false },
-    { label: "def move_servos(commands, up_down_angle=90, left_right_angle=90):", from: 19, to: 35, defaultOpen: false },
-    { label: "def error_to_angle(error, angle, K):", from: 43, to: 47, defaultOpen: false },
+    { label: "def reset_servos(robot):", from: 12, to: 16, defaultOpen: false },
+    { label: "def move_servos(commands, up_down_angle=90, left_right_angle=90):", from: 20, to: 36, defaultOpen: false },
+    { label: "def error_to_angle(error, angle, K):", from: 40, to: 44, defaultOpen: false },
   ],
 }
