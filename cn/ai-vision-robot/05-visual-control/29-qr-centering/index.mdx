@@ -126,4 +126,28 @@ python 05_visual_control/30_qr_centering/30_qr_centering.py
 | `W` | int | 80 | 横向转动强度 |
 | `SERVO_K` | int | 5 | 纵向偏差增益 |
 
-> 本页产出 `check_qr_state()`。
+## 本页产出 · qr_observation.py 与 servo_control.py
+
+本页给出第五模块两个完善版可复用文件。
+
+`qr_observation.py` 把 5.2 的二维码生成、识别与标记函数整理成一个可复用文件：包含 `create_qr()`、`find_qr()`、`draw_qr_marks()` 三个函数——输入文字或图片，输出二维码图片或文字、四角、中心、面积比例与二维偏差。不含 `main`、不连设备，供后面的页面直接 import。
+
+<CodeFold
+          docs={[
+            { label: "create_qr", doc: "把文字生成二维码并保存为图片" },
+            { label: "find_qr", doc: "识别一个二维码，返回文字、四角、中心、面积比例和二维偏差" },
+            { label: "draw_qr_marks", doc: "复制原图，再标出二维码边框、中心和二维偏差" },
+          ]}
+  {...qrObservation}
+        />
+
+`servo_control.py` 在 2.2 的复位与限幅发送基础上补上 `error_to_angle()`：输入归一化偏差、当前角度与增益，输出新的舵机角度。不含 `main`、不连设备，供需要双舵机角度控制的页面直接 import。
+
+<CodeFold
+          docs={[
+          { label: "reset_servos", doc: "用普通位置命令复位双舵机，并返回两个复位角度" },
+          { label: "move_servos", doc: "限制双舵机角度并发送实时命令，返回实际发送的两个角度" },
+          { label: "error_to_angle", doc: "把一个方向的归一化偏差换成新的舵机角度" },
+          ]}
+  {...servoControl}
+        />

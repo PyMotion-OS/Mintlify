@@ -131,3 +131,17 @@ python 05_visual_control/31_qr_station/31_qr_station.py
 | `STATION_A/B` | str | — | 站台二维码文字 |
 
 > 本页复用 2.4、3.3、5.3 的产出文件（差速、循迹、二维码观测）。
+
+## 本页产出 · qr_observation.py
+
+本页在 5.3 的二维码观测文件上补上 `check_qr_state()`，给出第五模块二维码观测的最终完善版：包含 `create_qr()`、`find_qr()`、`check_qr_state()`、`draw_qr_marks()` 四个函数——输入图片或观测结果、目标文字与连续丢失阈值，输出二维码文件、观测字典、识别状态或标记后的图片。不含 `main`、不连设备，供后面的页面直接 import。
+
+<CodeFold
+          docs={[
+            { label: "create_qr", doc: "把文字生成二维码并保存为图片" },
+            { label: "find_qr", doc: "识别一个二维码，返回文字、四角、中心、面积比例和二维偏差" },
+            { label: "check_qr_state", doc: "连续检查指定二维码，返回识别状态和最近一次识别时刻" },
+            { label: "draw_qr_marks", doc: "复制原图，再标出二维码边框、中心和二维偏差" },
+          ]}
+  {...qrObservation}
+        />
