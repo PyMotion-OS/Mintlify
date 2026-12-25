@@ -14,8 +14,7 @@ import { qrObservation } from "/cn/ai-vision-robot/snippets/code/05-04-qr-statio
 
 - Robot 通信正常（参考 [1.1 WIFI模式连接](../../01-python-basics/01-connect-wifi/index)，能打印出设备 ID）
 - 先完成 <a href="../../04-opencv-and-camera/connect-camera/index" target="_blank">4.1 连接摄像头</a>
-- 本节复用 4.1 的 `camera.py`、2.4 的 `differential_drive.py`、3.3 的 `line_control.py`
-- 本节复用 5.2 的二维码生成、识别与标记函数，补上连续状态检查，产出 `qr_observation.py`
+- 本节复用 4.1 的 `camera.py`、5.3 的 `qr_observation.py`、2.4 的 `differential_drive.py`、3.3 的 `line_control.py`
 - 赛道上贴 STATION_A / STATION_B 二维码
 - 本节用到 `camera.py`，记得将摄像头 IP 地址改成当前设备的实际地址
 
@@ -23,7 +22,7 @@ import { qrObservation } from "/cn/ai-vision-robot/snippets/code/05-04-qr-statio
 
 | 函数 / 语法 | 说明 |
 | --- | --- |
-| `check_qr_state(...)` | 5.4 产出，判断站台二维码是否连续消失 |
+| `check_qr_state(...)` | 5.3 产出，判断站台二维码是否连续消失 |
 | `line_tracker_to_vw(...)` | 3.3 产出，五路循迹算 V/W |
 | `vw_to_rpm(...)` | 2.4 产出，V/W 转双轮转速 |
 | `run(camera, commands)` | 循环：循迹 → 遇站台减速 → 离站停机 → 恢复循迹 |
@@ -45,7 +44,7 @@ import { qrObservation } from "/cn/ai-vision-robot/snippets/code/05-04-qr-statio
   </Tab>
   <Tab title="qr_observation.py">
 
-    本节复用 5.2 的二维码生成、识别与标记函数，补上 `check_qr_state`，产出完善版 `qr_observation.py`。
+    本节复用 5.3 的 `qr_observation.py`（含 `check_qr_state()`）。
 
         <CodeFold
           docs={[
@@ -131,18 +130,4 @@ python 05_visual_control/31_qr_station/31_qr_station.py
 | `K` | int | 25 | 五路偏差增益 |
 | `STATION_A/B` | str | — | 站台二维码文字 |
 
-> 本页复用 2.4、3.3 的产出文件（差速、循迹）。
-
-## 本页产出 · qr_observation.py
-
-本节复用 5.2 的 `create_qr()`、`find_qr()`、`draw_qr_marks()`，补上 `check_qr_state()`，给出第五模块二维码观测的最终完善版：包含四个函数——输入图片或观测结果、目标文字与连续丢失阈值，输出二维码文件、观测字典、识别状态或标记后的图片。不含 `main`、不连设备，供后面的页面直接 import。
-
-<CodeFold
-          docs={[
-            { label: "create_qr", doc: "把文字生成二维码并保存为图片" },
-            { label: "find_qr", doc: "识别一个二维码，返回文字、四角、中心、面积比例和二维偏差" },
-            { label: "check_qr_state", doc: "连续检查指定二维码，返回识别状态和连续未识别次数" },
-            { label: "draw_qr_marks", doc: "复制原图，再标出二维码边框、中心和二维偏差" },
-          ]}
-  {...qrObservation}
-        />
+> 本页复用 2.4、3.3、5.3 的产出文件（差速、循迹、二维码观测）。
