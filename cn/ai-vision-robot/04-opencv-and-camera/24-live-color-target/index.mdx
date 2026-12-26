@@ -10,7 +10,7 @@ import { targetObservation } from "/cn/ai-vision-robot/snippets/code/04-08-live-
 ## 前置条件
 
 - 先完成 <a href="../connect-camera/index" target="_blank">4.1 连接摄像头</a>，手机/摄像头与电脑同一 Wi-Fi
-- 本节复用 4.7 的目标观测与标记函数
+- 本节复用 4.7 的 `target_observation.py`
 
 ## 关键函数
 
@@ -20,7 +20,7 @@ import { targetObservation } from "/cn/ai-vision-robot/snippets/code/04-08-live-
 | `frame_data` 字典 | `image`/`frame_number`/`received_at` 一起更新 |
 | `time.monotonic()` | 单调时钟，算图片年龄不受校时影响 |
 | `MAX_AGE` 判断 | 图片超过 0.5 秒不识别；`frame_number` 去重 |
-| `find_target` / `draw_target_marks` | 复用 4.7 的目标观测与标记函数 |
+| `find_target` / `draw_target_marks` | 复用 4.7 的 `target_observation.py` |
 
 ## 完整示例
 
