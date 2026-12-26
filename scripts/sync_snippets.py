@@ -65,6 +65,7 @@ JOBS = [
     ("05_visual_control/28_color_servo_tracking/servo_control.py", "05-01-color-servo-tracking__servo-control.jsx", "servoControl", "servo_control.py"),
     ("05_visual_control/28_color_servo_tracking/target_observation.py", "05-01-color-servo-tracking__target-observation.jsx", "targetObservation", "target_observation.py"),
     ("05_visual_control/29_qr_basics/29_qr_basics.py", "05-02-qr-basics.jsx", "qrBasics", "qr_basics.py"),
+    ("05_visual_control/30_qr_centering/qr_observation.py", "05-02-qr-basics__qr-observation.jsx", "qrObservation", "qr_observation.py"),
     ("05_visual_control/30_qr_centering/30_qr_centering.py", "05-03-qr-centering.jsx", "qrCentering", "qr_centering.py"),
     ("05_visual_control/30_qr_centering/camera.py", "05-03-qr-centering__camera.jsx", "camera", "camera.py"),
     ("05_visual_control/30_qr_centering/differential_drive.py", "05-03-qr-centering__differential-drive.jsx", "differentialDrive", "differential_drive.py"),
