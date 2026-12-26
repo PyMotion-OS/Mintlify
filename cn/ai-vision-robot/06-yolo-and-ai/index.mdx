@@ -38,5 +38,5 @@ description: "从目标检测到人脸识别再到视觉跟随：一条完整的
 1. `YOLO_OFFLINE` 必须在 `import ultralytics` **之前**设置，否则启动时联网拉权重会卡住
 2. 帧去重：用 `last_image` 判断是否新帧，否则同一张图被重复累计，角度会一路累加
 3. `valid_for` 必须大于循环周期，否则指令还没执行就过期，表现为车身一顿一顿
-4. 例程有演化关系，建议按顺序完成——6.2 产出 `yolo_detection.py`，6.5 产出 `face_tools.py`，6.10 产出 `target_selection.py`，后面的页面直接 import
+4. 例程有演化关系，建议按顺序完成——6.1 产出 `yolo_detection.py`，6.4 产出 `face_tools.py`，6.9 产出 `target_selection.py`，后面的页面直接 import
 5. 本模块算力要求最高，先在 PC 上跑通再上树莓派
