@@ -11,7 +11,8 @@ import { camera } from "/cn/ai-vision-robot/snippets/code/04-09-camera-age-and-r
 ## 前置条件
 
 - 先完成 <a href="../connect-camera/index" target="_blank">4.1 连接摄像头</a>
-- 本节复用 4.8 的 `camera.py`、`target_observation.py`
+- 本节复用 4.8 的 `target_observation.py`（补上目标数据整理与更完整的标记绘制）
+- 本节复用 4.8 主文件中的后台取图与日志函数（补上图片时效判断、重复帧跳过与连接状态字段），整理成 `camera.py`
 - 本节用到 `camera.py`，记得将摄像头 IP 地址改成当前设备的实际地址
 
 ## 关键函数
@@ -97,4 +98,21 @@ python 04_opencv_and_camera/26_camera_age_and_reconnect/26_camera_age_and_reconn
 | --- | --- | --- | --- |
 | `RECONNECT_SECONDS` | float | 1.0 秒 | 断流后重连间隔 |
 | `CAP_PROP_OPEN_TIMEOUT_MSEC` | int | 3000 | 打开超时毫秒 |
-| `CAP_PROP_READ_TIMEOUT_MSEC` | int | 1000 | 取图超时毫秒 |
+| `CAP_PROP_READ_TIMEOUT_MSEC` | int | 1000 | 取图超时毫秒 |
+
+## 本页产出 · camera.py
+
+融入 4.8 主文件里的后台取图与日志函数，补上图片时效判断、重复帧跳过与连接状态字段，整理成独立的可复用文件。每次调用 `camera.py` 时都要检查文件里的摄像头 IP 是否已改成当前设备的实际 IP，否则无法正常使用摄像头。不含 `main`，供后面的页面直接 import。
+
+<CodeFold
+          docs={[
+            { label: "log_message", doc: "按照时间、级别、来源和说明打印一条规范化日志" },
+            { label: "__init__", doc: "保存摄像头地址，并准备图片状态、线程状态等字段" },
+            { label: "__enter__", doc: "进入 with 时启动后台线程，为当前连接持续取图。" },
+            { label: "update_image", doc: "持续更新图片；连续五次失败后结束当前连接会话。" },
+            { label: "latest_data", doc: "返回当前连接状态、最新图片、帧编号和图片年龄。" },
+            { label: "latest", doc: "返回最新且没有过期的图片，默认有效期为 0.5 秒。" },
+            { label: "__exit__", doc: "离开 with 时停止后台线程，并释放本次视频连接。" },
+          ]}
+  {...camera}
+        />
