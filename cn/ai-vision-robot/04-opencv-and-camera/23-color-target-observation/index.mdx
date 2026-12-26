@@ -6,6 +6,7 @@ description: "找出最大颜色目标的中心、面积和二维偏差，并标
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
 import { colorTargetObservation } from "/cn/ai-vision-robot/snippets/code/04-07-color-target-observation.jsx"
 import { targetContours } from "/cn/ai-vision-robot/snippets/code/04-07-color-target-observation__target-contours.jsx"
+import { targetObservation } from "/cn/ai-vision-robot/snippets/code/04-08-live-color-target__target-observation.jsx"
 
 ## 前置条件
 
@@ -81,3 +82,19 @@ python 04_opencv_and_camera/24_color_target_observation/24_color_target_observat
 | `MIN_AREA` | int | 1500 | 小于此面积的轮廓当干扰 |
 | `error_x / error_y` | float | -1~+1 | 归一化偏差，左/上为负 |
 | `target_data` | dict | 8 个字段 | state/center/area/error_x/error_y/mask/contour/roi |
+
+## 本页产出 · target_observation.py
+
+融入 4.6 的掩膜生成、形态学清理与轮廓筛选，以及 4.7 的目标观测与标记函数，整理成独立的可复用文件。不含 `main`、不连设备，供后面的页面直接 import。
+
+<CodeFold
+          docs={[
+            { label: "make_gray_mask", doc: "沿用 4.4：裁剪 ROI，转成灰度图，再返回按亮暗筛选的黑白掩膜" },
+            { label: "make_color_mask", doc: "沿用 4.5：裁剪 ROI，转成 HSV 图片，再返回按颜色筛选的黑白掩膜" },
+            { label: "find_target_contours", doc: "按目标类型生成掩膜，完成开闭运算，再返回清理后掩膜、有效轮廓和 ROI" },
+            { label: "center_to_error", doc: "沿用 4.7：计算目标中心相对画面指定位置的横向和纵向偏差" },
+            { label: "find_target", doc: "选择灰度或 HSV 目标，返回状态、中心、面积和二维偏差" },
+            { label: "draw_target_marks", doc: "复制原图，再用基础图形标出处理区域、参考中心和目标位置" },
+          ]}
+  {...targetObservation}
+        />
