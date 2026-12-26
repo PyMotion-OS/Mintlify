@@ -11,7 +11,7 @@ import { visualObservation } from "/cn/ai-vision-robot/snippets/code/04-10-visua
 ## 前置条件
 
 - 先完成 <a href="../connect-camera/index" target="_blank">4.1 连接摄像头</a>
-- 本节复用 4.1 的 `camera.py`、4.8 的 `target_observation.py`
+- 本节复用 4.9 的摄像头连接与断流重连流程、4.8 的目标观测与标记函数
 - 本节用到 `camera.py`，记得将摄像头 IP 地址改成当前设备的实际地址
 
 ## 关键函数
@@ -49,7 +49,7 @@ import { visualObservation } from "/cn/ai-vision-robot/snippets/code/04-10-visua
           { label: "set_disconnected", doc: "清空旧图片并把连接状态改为 disconnected。" },
           { label: "update_image", doc: "持续更新图片；连续五次失败后释放旧连接并重新连接。" },
           { label: "latest", doc: "返回有效且未处理过的新图片；无图、过期或重复时返回 None。" },
-          { label: "show_image", doc: "吸收 4.8 的显示流程，只缩放并显示当前图片。" },
+          { label: "show_image", doc: "沿用 4.8 的显示流程，只缩放并显示当前图片。" },
           { label: "__exit__", doc: "停止后台线程并释放当前摄像头连接。" },
           ]}
   {...camera}
@@ -63,7 +63,7 @@ import { visualObservation } from "/cn/ai-vision-robot/snippets/code/04-10-visua
           docs={[
           { label: "make_gray_mask", doc: "裁剪 ROI，转成灰度图，再返回按亮暗筛选的黑白掩膜" },
           { label: "make_color_mask", doc: "裁剪 ROI，转成 HSV 图片，再返回按颜色筛选的黑白掩膜" },
-          { label: "center_to_error", doc: "吸收 4.7：计算目标中心相对画面指定位置的横向和纵向偏差" },
+          { label: "center_to_error", doc: "沿用 4.7：计算目标中心相对画面指定位置的横向和纵向偏差" },
           { label: "build_target_data", doc: "清理黑白掩膜，选择最大目标，再返回观测数据" },
           { label: "find_target", doc: "选择灰度或 HSV 目标，返回状态、中心、面积和二维偏差" },
           { label: "draw_target_marks", doc: "复制原图，再绘制 ROI、中心准心、目标轮廓、中心、二维偏差和状态" },
@@ -103,7 +103,7 @@ python 04_opencv_and_camera/27_visual_observation/27_visual_observation.py
 
 本页给出第四模块两个最终完善版可复用文件。
 
-`camera.py` 结合 4.2 的 `Camera` 类与日志、4.8 的后台取图、4.9 的图片时效与断流重连，并吸收 4.8 的显示流程，把连接、重连、有效图判断和显示集中到一个文件；每次调用 `camera.py` 时都要检查文件里的摄像头 IP 是否已改成当前设备的实际 IP，否则无法正常使用摄像头。不含 `main`，供后面的视觉控制页面直接 import。
+融入 4.2 的摄像头类与日志、4.8 的后台取图、4.9 的图片时效与断流重连，把连接、重连、有效图判断和显示集中到一个文件；每次调用 `camera.py` 时都要检查文件里的摄像头 IP 是否已改成当前设备的实际 IP，否则无法正常使用摄像头。不含 `main`，供后面的视觉控制页面直接 import。
 
 <CodeFold
           docs={[
@@ -114,19 +114,19 @@ python 04_opencv_and_camera/27_visual_observation/27_visual_observation.py
           { label: "set_disconnected", doc: "清空旧图片并把连接状态改为 disconnected。" },
           { label: "update_image", doc: "持续更新图片；连续五次失败后释放旧连接并重新连接。" },
           { label: "latest", doc: "返回有效且未处理过的新图片；无图、过期或重复时返回 None。" },
-          { label: "show_image", doc: "吸收 4.8 的显示流程，只缩放并显示当前图片。" },
+          { label: "show_image", doc: "沿用 4.8 的显示流程，只缩放并显示当前图片。" },
           { label: "__exit__", doc: "停止后台线程并释放当前摄像头连接。" },
           ]}
           {...camera}
         />
 
-`target_observation.py` 结合 4.4 与 4.5 的掩膜、4.6 的形态学清理与轮廓筛选、4.7 的中心偏差与标记绘制，并沿用 4.9 的 `build_target_data()`，输出结构化目标观测字典。不含 `main`，供后面的视觉控制页面直接 import。
+融入 4.4 与 4.5 的掩膜、4.6 的形态学清理与轮廓筛选、4.7 的中心偏差与标记绘制，并沿用 4.9 的目标数据整理，输出结构化目标观测字典。不含 `main`，供后面的视觉控制页面直接 import。
 
 <CodeFold
           docs={[
           { label: "make_gray_mask", doc: "裁剪 ROI，转成灰度图，再返回按亮暗筛选的黑白掩膜" },
           { label: "make_color_mask", doc: "裁剪 ROI，转成 HSV 图片，再返回按颜色筛选的黑白掩膜" },
-          { label: "center_to_error", doc: "吸收 4.7：计算目标中心相对画面指定位置的横向和纵向偏差" },
+          { label: "center_to_error", doc: "沿用 4.7：计算目标中心相对画面指定位置的横向和纵向偏差" },
           { label: "build_target_data", doc: "清理黑白掩膜，选择最大目标，再返回观测数据" },
           { label: "find_target", doc: "选择灰度或 HSV 目标，返回状态、中心、面积和二维偏差" },
           { label: "draw_target_marks", doc: "复制原图，再绘制 ROI、中心准心、目标轮廓、中心、二维偏差和状态" },

@@ -5,6 +5,7 @@ description: "用 HSV 颜色范围挑出蓝色目标，生成颜色掩膜"
 
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
 import { grayAndColorMasks } from "/cn/ai-vision-robot/snippets/code/04-05-gray-and-color-masks.jsx"
+import { targetMask } from "/cn/ai-vision-robot/snippets/code/04-06-morphology-and-contours__target-mask.jsx"
 
 ## 前置条件
 
@@ -56,3 +57,16 @@ python 04_opencv_and_camera/22_gray_and_color_masks/22_gray_and_color_masks.py
 | `BLUE_LOW` | tuple | (95, 80, 60) | 蓝色 HSV 下限 |
 | `BLUE_HIGH` | tuple | (135, 255, 255) | 蓝色 HSV 上限 |
 | `color_mask` | 数组 | 0/255 | 颜色掩膜，白色=选中颜色 |
+
+## 本页产出 · target_mask.py
+
+融入 4.4 的灰度掩膜与 4.5 的颜色掩膜，整理成按目标类型生成黑白掩膜的可复用文件。不含 `main`、不取图，供后面的图像处理页面直接 import。
+
+<CodeFold
+          docs={[
+            { label: "make_gray_mask", doc: "裁剪 ROI，转成灰度图，再返回按亮暗筛选的黑白掩膜" },
+            { label: "make_color_mask", doc: "裁剪 ROI，转成 HSV 图片，再返回按颜色筛选的黑白掩膜" },
+            { label: "make_target_mask", doc: "按目标类型返回灰度或 HSV 方式得到的黑白掩膜" },
+          ]}
+          {...targetMask}
+        />

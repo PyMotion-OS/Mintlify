@@ -5,18 +5,17 @@ description: "找出最大颜色目标的中心、面积和二维偏差，并标
 
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
 import { colorTargetObservation } from "/cn/ai-vision-robot/snippets/code/04-07-color-target-observation.jsx"
-import { targetContours } from "/cn/ai-vision-robot/snippets/code/04-07-color-target-observation__target-contours.jsx"
 
 ## 前置条件
 
 - 同目录放一张 `camera_frame.jpg`（用 4.2 拍的即可）
-- 本节复用 4.6 的形态学与轮廓流程，产出 `target_contours.py`
+- 本节复用 4.6 的 `target_contours.py`
 
 ## 关键函数
 
 | 函数 / 语法 | 说明 |
 | --- | --- |
-| `find_target_contours(image, target_type)` | 吸收 4.6，返回清理掩膜、有效轮廓、ROI |
+| `find_target_contours(image, target_type)` | 4.6 产出，返回清理掩膜、有效轮廓、ROI |
 | `cv2.moments(contour)` | 图像矩，`m00` 面积、`m10`/`m01` 坐标累计 |
 | `center_to_error(center, shape)` | 中心相对画面中心的归一化偏差（约 -1~+1） |
 | `find_target(image)` | 返回 state/center/area/error_x/error_y 数据包 |
@@ -37,18 +36,6 @@ import { targetContours } from "/cn/ai-vision-robot/snippets/code/04-07-color-ta
             { label: "show_image", doc: "缩放图片副本，再在屏幕指定位置显示" },
           ]}
   {...colorTargetObservation}
-        />
-
-  </Tab>
-  <Tab title="target_contours.py">
-
-        <CodeFold
-          docs={[
-            { label: "make_gray_mask", doc: "吸收 4.4：裁剪 ROI，转成灰度图，再返回按亮暗筛选的黑白掩膜" },
-            { label: "make_color_mask", doc: "吸收 4.5：裁剪 ROI，转成 HSV 图片，再返回按颜色筛选的黑白掩膜" },
-            { label: "find_target_contours", doc: "按目标类型生成掩膜，完成开闭运算，再返回清理后掩膜、有效轮廓和 ROI" },
-          ]}
-  {...targetContours}
         />
 
   </Tab>
@@ -81,16 +68,3 @@ python 04_opencv_and_camera/24_color_target_observation/24_color_target_observat
 | `MIN_AREA` | int | 1500 | 小于此面积的轮廓当干扰 |
 | `error_x / error_y` | float | -1~+1 | 归一化偏差，左/上为负 |
 | `target_data` | dict | 8 个字段 | state/center/area/error_x/error_y/mask/contour/roi |
-
-## 本页产出 · target_contours.py
-
-本页把掩膜、形态学清理与轮廓筛选整理成一个可复用文件：沿用 4.6 的 `make_gray_mask()`、`make_color_mask()`，补上 `find_target_contours()`——输入图片与目标类型，完成开闭运算后返回清理掩膜、有效轮廓与 ROI。不含 `main`、不取图，供 4.8 的目标观测页面直接 import。
-
-<CodeFold
-          docs={[
-            { label: "make_gray_mask", doc: "吸收 4.4：裁剪 ROI，转成灰度图，再返回按亮暗筛选的黑白掩膜" },
-            { label: "make_color_mask", doc: "吸收 4.5：裁剪 ROI，转成 HSV 图片，再返回按颜色筛选的黑白掩膜" },
-            { label: "find_target_contours", doc: "按目标类型生成掩膜，完成开闭运算，再返回清理后掩膜、有效轮廓和 ROI" },
-          ]}
-          {...targetContours}
-        />

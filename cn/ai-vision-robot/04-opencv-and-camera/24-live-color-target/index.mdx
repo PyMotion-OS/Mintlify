@@ -10,7 +10,7 @@ import { targetObservation } from "/cn/ai-vision-robot/snippets/code/04-08-live-
 ## 前置条件
 
 - 先完成 <a href="../connect-camera/index" target="_blank">4.1 连接摄像头</a>，手机/摄像头与电脑同一 Wi-Fi
-- 本节复用 4.7 的目标观测与标记函数，产出 `target_observation.py`
+- 本节复用 4.7 的目标观测与标记函数
 
 ## 关键函数
 
@@ -20,7 +20,7 @@ import { targetObservation } from "/cn/ai-vision-robot/snippets/code/04-08-live-
 | `frame_data` 字典 | `image`/`frame_number`/`received_at` 一起更新 |
 | `time.monotonic()` | 单调时钟，算图片年龄不受校时影响 |
 | `MAX_AGE` 判断 | 图片超过 0.5 秒不识别；`frame_number` 去重 |
-| `find_target` / `draw_target_marks` | 吸收 4.7 的观测与标记 |
+| `find_target` / `draw_target_marks` | 复用 4.7 的目标观测与标记函数 |
 
 ## 完整示例
 
@@ -46,10 +46,10 @@ import { targetObservation } from "/cn/ai-vision-robot/snippets/code/04-08-live-
 
         <CodeFold
           docs={[
-            { label: "make_gray_mask", doc: "吸收 4.4：裁剪 ROI，转成灰度图，再返回按亮暗筛选的黑白掩膜" },
-            { label: "make_color_mask", doc: "吸收 4.5：裁剪 ROI，转成 HSV 图片，再返回按颜色筛选的黑白掩膜" },
+            { label: "make_gray_mask", doc: "沿用 4.4：裁剪 ROI，转成灰度图，再返回按亮暗筛选的黑白掩膜" },
+            { label: "make_color_mask", doc: "沿用 4.5：裁剪 ROI，转成 HSV 图片，再返回按颜色筛选的黑白掩膜" },
             { label: "find_target_contours", doc: "按目标类型生成掩膜，完成开闭运算，再返回清理后掩膜、有效轮廓和 ROI" },
-            { label: "center_to_error", doc: "吸收 4.7：计算目标中心相对画面指定位置的横向和纵向偏差" },
+            { label: "center_to_error", doc: "沿用 4.7：计算目标中心相对画面指定位置的横向和纵向偏差" },
             { label: "find_target", doc: "选择灰度或 HSV 目标，返回状态、中心、面积和二维偏差" },
             { label: "draw_target_marks", doc: "复制原图，再用基础图形标出处理区域、参考中心和目标位置" },
           ]}

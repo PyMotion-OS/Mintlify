@@ -11,7 +11,7 @@ import { camera } from "/cn/ai-vision-robot/snippets/code/04-09-camera-age-and-r
 ## 前置条件
 
 - 先完成 <a href="../connect-camera/index" target="_blank">4.1 连接摄像头</a>
-- 本节复用 4.1 的 `camera.py`、4.8 的 `target_observation.py`
+- 本节复用 4.8 的摄像头类与日志、4.8 的目标观测文件
 - 本节用到 `camera.py`，记得将摄像头 IP 地址改成当前设备的实际地址
 
 ## 关键函数
@@ -20,7 +20,7 @@ import { camera } from "/cn/ai-vision-robot/snippets/code/04-09-camera-age-and-r
 | --- | --- |
 | `connect(camera)` | 用 FFmpeg 打开视频流，带超时参数，成功返回 True |
 | `set_disconnected(camera)` | 标记断开并清空旧图 |
-| `Camera.latest(max_age=0.5)` | 吸收年龄判断，返回有效图或 `None` |
+| `Camera.latest(max_age=0.5)` | 结合图片年龄判断，返回有效图或 `None` |
 | `update_image()` | 连续失败 5 次结束当前会话 |
 | `RECONNECT_SECONDS` | 断流后等 1 秒再重连 |
 
@@ -62,7 +62,7 @@ import { camera } from "/cn/ai-vision-robot/snippets/code/04-09-camera-age-and-r
           docs={[
           { label: "make_gray_mask", doc: "裁剪 ROI，转成灰度图，再返回按亮暗筛选的黑白掩膜" },
           { label: "make_color_mask", doc: "裁剪 ROI，转成 HSV 图片，再返回按颜色筛选的黑白掩膜" },
-          { label: "center_to_error", doc: "吸收 4.7：计算目标中心相对画面指定位置的横向和纵向偏差" },
+          { label: "center_to_error", doc: "沿用 4.7：计算目标中心相对画面指定位置的横向和纵向偏差" },
           { label: "build_target_data", doc: "清理黑白掩膜，选择最大目标，再返回观测数据" },
           { label: "find_target", doc: "选择灰度或 HSV 目标，返回状态、中心、面积和二维偏差" },
           { label: "draw_target_marks", doc: "复制原图，再绘制 ROI、中心准心、目标轮廓、中心、二维偏差和状态" },

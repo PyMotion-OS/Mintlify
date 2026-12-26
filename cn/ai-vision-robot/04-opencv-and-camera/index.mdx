@@ -26,7 +26,6 @@ description: "从取一帧图到认出颜色目标：ROI、灰度、掩膜、轮
 
 - 按 4.1 把摄像头连好，拿到 RTSP 地址
 - 一个 RTSP 摄像头（或手机 IP 摄像头 App），地址形如 `rtsp://IP:554/11`
-- `pip install opencv-python numpy`
 - 电脑与摄像头在同一网段
 - 先确认摄像头画面已摆正，画面中心大致对准车体中轴（App 里可调整镜像与方向）
 
@@ -34,4 +33,4 @@ description: "从取一帧图到认出颜色目标：ROI、灰度、掩膜、轮
 
 1. 4.1 不含代码，先把摄像头连上、记下 RTSP 地址；后面每页都在同一路画面上做处理
 2. 每个例程先跑通再改参数，改完再运行一次，观察输出变化
-3. 例程有演化关系，建议按顺序完成——4.2 产出 `Camera` 类与 `log_message()`，4.3 产出 `load_image()`，4.4/4.5 的掩膜在 4.6 合并成 `target_mask.py`、4.7 扩成 `target_contours.py`、4.8 收拢成 `target_observation.py`，4.9 产出最终版 `camera.py`，4.10 把两者合成完整观测
+3. 例程有演化关系，建议按顺序完成——4.4 的灰度掩膜与 4.5 的颜色掩膜在 4.5 形成 `target_mask.py`，4.6 融入形态学与轮廓流程形成 `target_contours.py`，4.7 只复用 `target_contours.py` 完成目标观测与标记；4.8 的后台取图、4.9 的图片时效与断流重连，最终在 4.10 形成 `camera.py` 与 `target_observation.py` 供后面模块复用
