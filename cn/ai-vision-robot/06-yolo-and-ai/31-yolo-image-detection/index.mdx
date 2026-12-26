@@ -5,6 +5,7 @@ description: "用本地 YOLO 模型检测一张固定图片，认识统一检测
 
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
 import { yoloImageDetection } from "/cn/ai-vision-robot/snippets/code/06-01-yolo-image-detection.jsx"
+import { yoloDetection } from "/cn/ai-vision-robot/snippets/code/06-01-yolo-image-detection__yolo-detection.jsx"
 
 ## 前置条件
 
@@ -15,9 +16,9 @@ import { yoloImageDetection } from "/cn/ai-vision-robot/snippets/code/06-01-yolo
 | 函数 / 语法 | 说明 |
 | --- | --- |
 | `os.environ["YOLO_OFFLINE"] = "true"` | 必须在 `import ultralytics` 之前设置，否则联网拉权重 |
-| `load_yolo_resources()` | 读标签表和本地模型，返回 `labels` 和 `model` |
+| `load_yolo_resources()` | 6.1 产出，读标签表和本地模型，返回 `labels` 和 `model` |
 | `model.predict(...)` | 执行检测，返回 `Results`，张量需 `cpu().tolist()` |
-| `detect_objects(...)` | 把模型输出整理成 `class_id/label/confidence/box` 四个稳定字段 |
+| `detect_objects(...)` | 6.1 产出，把模型输出整理成 `class_id/label/confidence/box` 四个稳定字段 |
 
 ## 完整示例
 
@@ -70,3 +71,16 @@ python 06_yolo_and_ai/32_yolo_image_detection/32_yolo_image_detection.py
 | `CONFIDENCE` | float | 0.25 | 只保留置信度达标的检测结果 |
 | `image_size` | int | 640 | 模型输入尺寸，越大细节越多、越慢 |
 | `device` | str | `"cpu"` | 电脑和树莓派都能运行的设备选择 |
+
+## 本页产出 · yolo_detection.py
+
+融入本页主文件里的模型加载、目标检测与绘制函数，整理成独立的可复用文件。包含标签与模型加载、目标检测和检测框绘制三个函数，不含 `main`、不取图，供后面的检测与跟踪页面直接 import。
+
+<CodeFold
+          docs={[
+            { label: "load_yolo_resources", doc: "读取 common 中的类别标签和本地模型，返回标签表与模型对象" },
+            { label: "detect_objects", doc: "把模型输出整理为稳定检测字段，并返回处理毫秒数" },
+            { label: "draw_detections", doc: "复制图片，再画出英文类别、置信度、检测框和处理耗时" },
+          ]}
+  {...yoloDetection}
+        />

@@ -14,7 +14,7 @@ import { yoloTargetCentering } from "/cn/ai-vision-robot/snippets/code/06-10-yol
 
 - Robot 通信正常（参考 [1.1 WIFI模式连接](../../01-python-basics/01-connect-wifi/index)，能打印出设备 ID）
 - 先完成 <a href="../../04-opencv-and-camera/connect-camera/index" target="_blank">4.1 连接摄像头</a>
-- 本节复用 4.9 的 `camera.py`、5.3 的 `servo_control.py`、6.9 的 `yolo_detection.py`（补上舵机跟踪绘制）
+- 本节复用 4.9 的 `camera.py`、5.3 的 `servo_control.py`、6.9 的 `yolo_detection.py`（补上舵机跟踪绘制）、`target_selection.py`
 - 本节用到 `camera.py`，记得将摄像头 IP 地址改成当前设备的实际地址
 
 ## 关键函数
@@ -125,14 +125,3 @@ python 06_yolo_and_ai/41_yolo_target_centering/41_yolo_target_centering.py
 | `K` | int | 5 | 偏差为 1 时每轮调整 5° |
 
 > 本页把 6.9 的观测接上双舵机，实现人物居中。
-
-## 本页产出 · target_selection.py
-
-融入 6.9 的主目标筛选函数，整理成独立的可复用文件。包含唯一主目标筛选一个函数，不含 `main`、不连设备，供后面的跟随页面直接 import。
-
-<CodeFold
-          docs={[
-            { label: "find_unique_target", doc: "筛选指定类别，返回唯一目标的状态、二维偏差、占比和检测框" },
-          ]}
-  {...targetSelection}
-        />

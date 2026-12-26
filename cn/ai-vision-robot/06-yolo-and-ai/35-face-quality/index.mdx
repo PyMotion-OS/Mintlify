@@ -10,6 +10,7 @@ import { faceTools } from "/cn/ai-vision-robot/snippets/code/06-05-face-quality_
 ## 前置条件
 
 - 本页目录放一张授权肖像 `face_sample.png`（用 6.4 的即可）
+- 本节复用 6.4 的 `face_tools.py`
 
 ## 关键函数
 
@@ -77,17 +78,3 @@ python 06_yolo_and_ai/36_face_quality/36_face_quality.py
 | `MIN_BRIGHTNESS` | int | 45 | 平均亮度下限 |
 | `MAX_BRIGHTNESS` | int | 210 | 平均亮度上限 |
 | `MIN_SHARPNESS` | float | 100.0 | 清晰度下限 |
-
-## 本页产出 · face_tools.py
-
-融入 6.4 的人脸检测与绘制函数，整理成独立的可复用文件。包含图片读取、人脸检测器创建、人脸观测与绘制四个函数，不含 `main`、不连设备，供后面的人脸页面直接 import。
-
-<CodeFold
-          docs={[
-            { label: "load_image", doc: "读取图片文件，再转换成 OpenCV 可以处理的 BGR 图片" },
-            { label: "create_face_detector", doc: "读取本地 YuNet 文件，并返回 OpenCV 人脸检测器" },
-            { label: "observe_faces", doc: "检测人脸，再把原始数组整理成人脸框、landmarks（五个人脸关键点坐标）和置信度" },
-            { label: "draw_faces", doc: "给每张人脸画出检测框、五个关键点和置信度" },
-          ]}
-  {...faceTools}
-        />

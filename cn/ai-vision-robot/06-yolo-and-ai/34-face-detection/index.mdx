@@ -5,6 +5,7 @@ description: "用 YuNet 检测人脸，提取框、五个关键点和置信度"
 
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
 import { faceDetection } from "/cn/ai-vision-robot/snippets/code/06-04-face-detection.jsx"
+import { faceTools } from "/cn/ai-vision-robot/snippets/code/06-04-face-detection__face-tools.jsx"
 
 ## 前置条件
 
@@ -16,7 +17,7 @@ import { faceDetection } from "/cn/ai-vision-robot/snippets/code/06-04-face-dete
 | --- | --- |
 | `cv2.FaceDetectorYN.create(...)` | OpenCV 自带 YuNet 检测器入口 |
 | `detector.setInputSize(...)` | 检测前必须换成图片真实尺寸 |
-| `observe_faces(...)` | 把 15 个数整理成 `box` / `landmarks` / `confidence` 三个字段 |
+| `observe_faces(...)` | 6.4 产出，把 15 个数整理成 `box` / `landmarks` / `confidence` 三个字段 |
 
 ## 完整示例
 
@@ -60,3 +61,17 @@ python 06_yolo_and_ai/35_face_detection/35_face_detection.py
 | `MIN_CONFIDENCE` | float | 0.85 | 只保留置信度达标的人脸 |
 | `landmarks` | list | 5 个 `[x, y]` | 右眼/左眼/鼻尖/右嘴角/左嘴角 |
 | `confidence` | float | 0~1 | 人脸置信度 |
+
+## 本页产出 · face_tools.py
+
+融入本页主文件里的人脸检测与绘制函数，整理成独立的可复用文件。包含图片读取、人脸检测器创建、人脸观测与绘制四个函数，不含 `main`、不连设备，供后面的人脸页面直接 import。
+
+<CodeFold
+          docs={[
+            { label: "load_image", doc: "读取图片文件，再转换成 OpenCV 可以处理的 BGR 图片" },
+            { label: "create_face_detector", doc: "读取本地 YuNet 文件，并返回 OpenCV 人脸检测器" },
+            { label: "observe_faces", doc: "检测人脸，再把原始数组整理成人脸框、landmarks（五个人脸关键点坐标）和置信度" },
+            { label: "draw_faces", doc: "给每张人脸画出检测框、五个关键点和置信度" },
+          ]}
+  {...faceTools}
+        />

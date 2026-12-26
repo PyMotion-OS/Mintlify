@@ -6,6 +6,7 @@ description: "画面里多人多物时只接受唯一 person，返回二维偏�
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
 import { camera } from "/cn/ai-vision-robot/snippets/code/06-09-lead-target-selection__camera.jsx"
 import { yoloDetection } from "/cn/ai-vision-robot/snippets/code/06-09-lead-target-selection__yolo-detection.jsx"
+import { targetSelection } from "/cn/ai-vision-robot/snippets/code/06-09-lead-target-selection__target-selection.jsx"
 import { leadTargetSelection } from "/cn/ai-vision-robot/snippets/code/06-09-lead-target-selection.jsx"
 
 ## 前置条件
@@ -18,7 +19,7 @@ import { leadTargetSelection } from "/cn/ai-vision-robot/snippets/code/06-09-lea
 
 | 函数 / 语法 | 说明 |
 | --- | --- |
-| `find_unique_target(detections, shape, label)` | 筛指定类别，只接受唯一候选 |
+| `find_unique_target(detections, shape, label)` | 6.9 产出，筛指定类别，只接受唯一候选 |
 
 返回值的 `state` 有三种：`target` 唯一命中、`ambiguous` 多于一个、`lost` 没有候选；`error_x` / `error_y` 是归一化偏差（左负右正、上负下正），`area_ratio` 是检测框占全图比例，不是实际距离。
 
@@ -96,3 +97,13 @@ python 06_yolo_and_ai/40_lead_target_selection/40_lead_target_selection.py
 | --- | --- | --- | --- |
 | `CONFIDENCE` | float | 0.25 | 检测置信度门槛 |
 
+## 本页产出 · target_selection.py
+
+融入本页主文件里的主目标筛选函数，整理成独立的可复用文件。包含唯一主目标筛选一个函数，不含 `main`、不连设备，供后面的跟随页面直接 import。
+
+<CodeFold
+          docs={[
+            { label: "find_unique_target", doc: "筛选指定类别，返回唯一目标的状态、二维偏差、占比和检测框" },
+          ]}
+  {...targetSelection}
+        />
