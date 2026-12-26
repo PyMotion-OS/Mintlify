@@ -77,8 +77,10 @@ python 04_opencv_and_camera/25_live_color_target/25_live_color_target.py
 | `CAMERA_URL` | str | `rtsp://...` | RTSP 地址 |
 | `MAX_AGE` | float | 0.5 秒 | 图片超龄不识别 |
 | `frame_number` | int | 只增 | 判断是否重复处理 |
-| `received_at` | float | 单调时间 | 算年龄 |
-
+| `received_at` | float | 单调时间 | 算年龄 |
+
+
+
 ## 本页产出 · target_observation.py
 
 融入 4.6 的掩膜生成、形态学清理与轮廓筛选，以及 4.7 的目标观测与标记函数，整理成独立的可复用文件。不含 `main`、不连设备，供后面的页面直接 import。
