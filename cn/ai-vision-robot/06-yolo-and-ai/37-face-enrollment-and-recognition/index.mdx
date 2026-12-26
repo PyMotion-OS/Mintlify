@@ -11,7 +11,7 @@ import { faceTools } from "/cn/ai-vision-robot/snippets/code/06-07-face-enrollme
 ## 前置条件
 
 - 先完成 <a href="../../04-opencv-and-camera/connect-camera/index" target="_blank">4.1 连接摄像头</a>
-- 本节复用 4.1 的 `camera.py`、6.4～6.6 的人脸检测、质量与特征函数
+- 本节复用 4.9 的 `camera.py`、6.6 的 `face_tools.py`（补上人脸特征提取、比对、保存与识别结果绘制）
 - 本节用到 `camera.py`，记得将摄像头 IP 地址改成当前设备的实际地址
 
 ## 关键函数
@@ -39,8 +39,6 @@ import { faceTools } from "/cn/ai-vision-robot/snippets/code/06-07-face-enrollme
 
   </Tab>
   <Tab title="face_tools.py">
-
-    本节复用 6.4～6.6 的人脸检测、质量与特征函数。
 
         <CodeFold
           docs={[

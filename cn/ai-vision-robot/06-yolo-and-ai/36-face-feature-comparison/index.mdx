@@ -10,7 +10,7 @@ import { faceTools } from "/cn/ai-vision-robot/snippets/code/06-06-face-feature-
 ## 前置条件
 
 - 本页 data 目录放两张肖像 `face_sample.png`、`face_sample_2.png`
-- 本节复用 6.4 的人脸检测与绘制函数、6.5 的质量筛选函数
+- 本节复用 6.5 的 `face_tools.py`（补上质量检查与合格人脸获取）
 
 ## 关键函数
 
@@ -41,14 +41,12 @@ import { faceTools } from "/cn/ai-vision-robot/snippets/code/06-06-face-feature-
   </Tab>
   <Tab title="face_tools.py">
 
-    本节复用 6.4 的人脸检测与绘制函数、6.5 的质量筛选函数。
-
         <CodeFold
           docs={[
             { label: "load_image", doc: "读取本页的两张图片，返回登记图片和查询图片" },
             { label: "create_face_detector", doc: "读取本地 YuNet 文件，并返回 OpenCV 人脸检测器" },
             { label: "check_face_quality", doc: "依次检查人脸完整度、尺寸、亮度和清晰度，再返回是否合格和原因" },
-            { label: "get_quality_face", doc: "吸收 6.4、6.5 的检测与质量判断，返回 SFace 需要的一行 YuNet 原始数据" },
+            { label: "get_quality_face", doc: "返回合格人脸的 YuNet 原始数据；画面不合格时返回 None" },
           ]}
   {...faceTools}
         />
