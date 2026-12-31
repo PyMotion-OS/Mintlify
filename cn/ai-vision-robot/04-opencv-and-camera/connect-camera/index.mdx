@@ -15,55 +15,53 @@ description: "使用 CamHipro 为机器人自带的摄像头配网，查看实�
 1. 按下机器人的电源按钮，等待指示灯亮起。
 2. 下载并安装 <a href="https://pan.baidu.com/s/1UBkmZM4WJaBiSIhRww6ttg?pwd=lite" target="_blank">CamHipro</a>（提取码 `lite`）。
 
-   <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/01.jpg" width="360" alt="CamHipro 软件图标" />
+   <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/01.jpg" width="360" alt="CamHipro 软件图标" style={{ display: 'block', marginInline: 'auto' }} />
 
 ### 添加设备
 
 3. 打开 CamHipro，点击首页的加号添加设备。
 
-   <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/02.jpg" width="360" alt="点击添加设备按钮" style={{ marginBottom: '1.5rem' }} />
+   <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/02.jpg" width="360" alt="点击添加设备按钮" style={{ display: 'block', marginInline: 'auto', marginBottom: '1.5rem' }} />
 
 4. 在搜索结果中找到机器人的蓝牙摄像机，点击「添加」。
 
-   <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/03.jpg" width="360" alt="搜索到蓝牙摄像机并点击添加" style={{ marginBottom: '1.5rem' }} />
+   <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/03.jpg" width="360" alt="搜索到蓝牙摄像机并点击添加" style={{ display: 'block', marginInline: 'auto', marginBottom: '1.5rem' }} />
 
 5. 在无线配置页面填写 Wi-Fi 名称和密码，点击「配置无线并添加」。
 
-   <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/04.jpg" width="360" alt="无线配置页面" style={{ marginBottom: '1.5rem' }} />
+   <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/04.jpg" width="360" alt="无线配置页面" style={{ display: 'block', marginInline: 'auto', marginBottom: '1.5rem' }} />
 
 6. 将手机靠近摄像头，按网络诊断提示点击「下一步」。
 
-   <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/05.jpg" width="360" alt="网络诊断的位置提示" style={{ marginBottom: '1.5rem' }} />
+   <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/05.jpg" width="360" alt="网络诊断的位置提示" style={{ display: 'block', marginInline: 'auto', marginBottom: '1.5rem' }} />
 
 7. 确认 Wi-Fi 信号良好后点击「下一步」。若信号较弱，请调整设备位置后重新检测。
 
-   <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/06.jpg" width="360" alt="网络诊断显示 Wi-Fi 信号强度为强" style={{ marginBottom: '1.5rem' }} />
+   <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/06.jpg" width="360" alt="网络诊断显示 Wi-Fi 信号强度为强" style={{ display: 'block', marginInline: 'auto', marginBottom: '1.5rem' }} />
 
 8. 设置摄像机名称，点击「确认」。
 
-   <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/07.jpg" width="360" alt="设备名称设置页面" style={{ marginBottom: '1.5rem' }} />
+   <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/07.jpg" width="360" alt="设备名称设置页面" style={{ display: 'block', marginInline: 'auto', marginBottom: '1.5rem' }} />
 
 9. 设备列表显示「在线」后，点击摄像机右下角的齿轮图标进入设置。
 
-   <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/08.jpg" width="360" alt="设备列表显示摄像机在线" />
+   <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/08.jpg" width="360" alt="设备列表显示摄像机在线" style={{ display: 'block', marginInline: 'auto' }} />
 
 ### 查看设备信息
 
 10. 向下滑动设置页面，找到「设备信息」。
 
-    <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/09.jpg" width="360" alt="设备设置页上半部分" />
+    <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/09.jpg" width="360" alt="设备设置页上半部分" style={{ display: 'block', marginInline: 'auto' }} />
 
-    <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/10.jpg" width="360" alt="设备设置页下半部分" style={{ marginBottom: '1.5rem' }} />
+    <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/10.jpg" width="360" alt="设备设置页下半部分" style={{ display: 'block', marginInline: 'auto', marginBottom: '1.5rem' }} />
 
 11. 点击「设备信息」，记下摄像头的 IP 地址。后续例程需要将这个地址填入 `CAMERA_URL`。
 
-    <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/11.jpg" width="360" alt="设备信息页中的 IP 地址" />
+    <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/11.jpg" width="360" alt="设备信息页中的 IP 地址" style={{ display: 'block', marginInline: 'auto' }} />
 
 ## 预期结果
 
 在 CamHipro 中打开摄像机，可以看到实时画面。将摄像头 IP 填入视频流地址，例如 `rtsp://<摄像头IP>:554/21`。其中 `554` 是端口，`/21` 是当前例程使用的视频流路径。
-
-视频流路径因设备而异。若设备使用 `/11` 或 `/12`，请按实际配置填写。更换网络或重启设备后，请重新核对 IP 地址。
 
 ## 校正摄像头画面
 
@@ -74,4 +72,4 @@ description: "使用 CamHipro 为机器人自带的摄像头配网，查看实�
 
 如需解绑，在设置页底部点击「解绑并删除摄像机」，核对设备 UID 后点击「删除」。仅在需要重置摄像机时勾选「恢复出厂设置」。
 
-<img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/12.jpg" width="360" alt="确认删除对话框与恢复出厂设置选项" />
+<img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/12.jpg" width="360" alt="确认删除对话框与恢复出厂设置选项" style={{ display: 'block', marginInline: 'auto' }} />
