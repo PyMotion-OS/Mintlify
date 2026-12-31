@@ -16,11 +16,11 @@ import { loopsAndLists } from "/cn/ai-vision-robot/snippets/code/01-03-loops-and
 
 | 函数 / 语法 | 说明 |
 | --- | --- |
-| `robot.line_tracker()` | 读取五路循迹传感器的检测结果。`is_detected` 中的每个值对应一路传感器是否检测到黑线。 |
-| `for … in range(…)` | 按设定次数重复读取循迹数据。 |
-| `rows.append(…)` | 仅在读数有效时，将本轮五路检测结果作为一行追加到列表。 |
-| `time.sleep(…)` | 每轮读取后暂停一段时间，控制采样间隔。 |
-| `for row in rows` | 按记录顺序逐行输出有效数据。 |
+| `robot.line_tracker()` | 读取五路循迹传感器的检测结果，`is_detected` 中的每个值对应一路传感器是否检测到黑线 |
+| `for … in range(…)` | 按设定次数重复读取循迹数据 |
+| `rows.append(…)` | 仅在读数有效时，将本轮五路检测结果作为一行追加到列表 |
+| `time.sleep(…)` | 每轮读取后暂停一段时间，控制采样间隔 |
+| `for row in rows` | 按记录顺序逐行输出有效数据 |
 
 </div>
 
@@ -74,10 +74,10 @@ python 01_python_basics/03_loops_and_lists.py
 
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
-| `tracker_line_data.is_detected` | tuple | 五个布尔值 | 每个值对应一路传感器。`True` 表示检测到黑线，`False` 表示未检测到黑线。 |
-| `tracker_line_data.valid` | bool | `True` / `False` | 仅在该值为 `True` 时保存本轮检测结果。 |
-| `tracker_line_data.state` | str | 示例 `"valid"` | 本次循迹数据的状态。 |
-| `tracker_line_data.age` | float | 单位 s | 从采集到读取经过的时间。 |
-| `rows` | list | 初始值 `[]` | 按采样顺序保存有效记录，每行包含五路检测结果。 |
+| `tracker_line_data.is_detected` | tuple | 五个布尔值 | 每个值对应一路传感器，`True` 表示检测到黑线，`False` 表示未检测到黑线 |
+| `tracker_line_data.valid` | bool | `True` / `False` | 仅在该值为 `True` 时保存本轮检测结果 |
+| `tracker_line_data.state` | str | 示例 `"valid"` | 本次循迹数据的状态 |
+| `tracker_line_data.age` | float | 单位 s | 从采集到读取经过的时间 |
+| `rows` | list | 初始值 `[]` | 按采样顺序保存有效记录，每行包含五路检测结果 |
 
 </div>

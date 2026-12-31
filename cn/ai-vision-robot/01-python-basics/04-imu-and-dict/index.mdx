@@ -16,9 +16,9 @@ import { imuAndDict } from "/cn/ai-vision-robot/snippets/code/01-04-imu-and-dict
 
 | 函数 / 语法 | 说明 |
 | --- | --- |
-| `robot.imu(max_age=0.5)` | 读取惯性测量单元（IMU）的加速度、角速度和姿态。`max_age` 指定可接受的最大数据年龄，单位为秒。 |
-| `imu_data` | 以数据名称为键、对应的测量结果为值，构建字典。 |
-| `imu_data.items()` | 遍历字典中的名称和测量结果。结果为 `None` 时，程序输出 `unavailable`。 |
+| `robot.imu(max_age=0.5)` | 读取惯性测量单元（IMU）的加速度、角速度和姿态，`max_age` 指定可接受的最大数据年龄，单位为秒 |
+| `imu_data` | 以数据名称为键、对应的测量结果为值，构建字典 |
+| `imu_data.items()` | 遍历字典中的名称和测量结果，结果为 `None` 时，程序输出 `unavailable` |
 
 </div>
 
@@ -65,9 +65,9 @@ python 01_python_basics/04_imu_and_dict.py
 
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
-| `imu.acceleration` | 三轴数据或 None | 单位 mm/s² | 沿 x、y、z 轴的加速度。 |
-| `imu.angular_velocity` | 三轴数据或 None | 单位 rad/s | 绕 x、y、z 轴的角速度。 |
-| `imu.orientation` | 姿态数据或 None | 单位 ° | 横滚角（roll）和俯仰角（pitch）。 |
+| `imu.acceleration` | 三轴数据或 None | 单位 mm/s² | 沿 x、y、z 轴的加速度 |
+| `imu.angular_velocity` | 三轴数据或 None | 单位 rad/s | 绕 x、y、z 轴的角速度 |
+| `imu.orientation` | 姿态数据或 None | 单位 ° | 横滚角（roll）和俯仰角（pitch） |
 
 </div>
 

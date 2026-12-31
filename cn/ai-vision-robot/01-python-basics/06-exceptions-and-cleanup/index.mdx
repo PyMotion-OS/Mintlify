@@ -16,11 +16,11 @@ import { exceptionsAndCleanup } from "/cn/ai-vision-robot/snippets/code/01-06-ex
 
 | 函数 / 语法 | 说明 |
 | --- | --- |
-| `read_status(robot)` | 调用 `robot.status()` 读取设备状态，输出设备编号、控制权、急停和故障等信息。 |
-| `try` | 连接成功后，在此代码块中循环读取设备状态。 |
-| `except KeyboardInterrupt` | 处理按下 `Ctrl+C` 触发的中断。 |
-| `except pm.lite.LiteError` | 捕获读取状态时出现的 SDK 异常，输出错误信息。 |
-| `finally` | 正常结束或因中断、异常退出读取循环时，调用 `robot.close()` 关闭连接。 |
+| `read_status(robot)` | 调用 `robot.status()` 读取设备状态，输出设备编号、控制权、急停和故障等信息 |
+| `try` | 连接成功后，在此代码块中循环读取设备状态 |
+| `except KeyboardInterrupt` | 处理按下 `Ctrl+C` 触发的中断 |
+| `except pm.lite.LiteError` | 捕获读取状态时出现的 SDK 异常，输出错误信息 |
+| `finally` | 正常结束或因中断、异常退出读取循环时，调用 `robot.close()` 关闭连接 |
 
 </div>
 
@@ -76,13 +76,13 @@ python 01_python_basics/06_exceptions_and_cleanup.py
 
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
-| `status.device_id` | str | 由设备返回 | 当前连接的设备编号。 |
-| `status.state` | str | 示例 `"IDLE"` | 设备运行状态，`"IDLE"` 表示空闲。 |
-| `status.lease_active` | bool | `True` / `False` | 表示设备控制权是否处于有效期内。 |
-| `status.estop_latched` | bool | `True` / `False` | 为 `True` 时，设备处于急停锁存状态。 |
-| `status.estop_reason` | str | 原因文本或空字符串 | 记录触发急停的原因。 |
-| `status.fault_latched` | bool | `True` / `False` | 为 `True` 时，设备处于故障锁存状态。 |
-| `status.fault_reason` | str | 原因文本或空字符串 | 记录故障原因。 |
-| `status.age` | float | 单位 s | 从生成状态数据到读取经过的时间。 |
+| `status.device_id` | str | 由设备返回 | 当前连接的设备编号 |
+| `status.state` | str | 示例 `"IDLE"` | 设备运行状态，`"IDLE"` 表示空闲 |
+| `status.lease_active` | bool | `True` / `False` | 表示设备控制权是否处于有效期内 |
+| `status.estop_latched` | bool | `True` / `False` | 为 `True` 时，设备处于急停锁存状态 |
+| `status.estop_reason` | str | 原因文本或空字符串 | 记录触发急停的原因 |
+| `status.fault_latched` | bool | `True` / `False` | 为 `True` 时，设备处于故障锁存状态 |
+| `status.fault_reason` | str | 原因文本或空字符串 | 记录故障原因 |
+| `status.age` | float | 单位 s | 从生成状态数据到读取经过的时间 |
 
 </div>

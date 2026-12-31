@@ -16,10 +16,10 @@ import { servoMove } from "/cn/ai-vision-robot/snippets/code/01-08-servo-move.js
 
 | 函数 / 语法 | 说明 |
 | --- | --- |
-| `with robot.control()` | 申请控制权后执行舵机指令，退出代码块时释放控制权。 |
-| `robot.pwm_servos.move_to(…)` | 按端口指定俯仰和水平舵机的目标角度，控制云台转动并分步回正。 |
-| `time.sleep(…)` | 下发指令后暂停程序，为舵机转动预留时间。 |
-| `time.monotonic()` | 用结束时刻减去起始时刻，得到包含各次等待时间的程序耗时。 |
+| `with robot.control()` | 申请控制权后执行舵机指令，退出代码块时释放控制权 |
+| `robot.pwm_servos.move_to(…)` | 按端口指定俯仰和水平舵机的目标角度，控制云台转动并分步回正 |
+| `time.sleep(…)` | 下发指令后暂停程序，为舵机转动预留时间 |
+| `time.monotonic()` | 用结束时刻减去起始时刻，得到包含各次等待时间的程序耗时 |
 
 </div>
 
@@ -73,9 +73,9 @@ python 01_python_basics/08_sleep_and_monotonic.py
 
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
-| `PORT_UP_DOWN` | int | 本例 4 | 连接俯仰舵机的 PWM 端口 S4，控制云台上下转动。 |
-| `PORT_LEFT_RIGHT` | int | 本例 5 | 连接水平舵机的 PWM 端口 S5，控制云台左右转动。 |
-| `start` | float | 单位 s | 首次发送舵机指令前记录的计时起点，用于计算包含等待时间的总耗时。 |
+| `PORT_UP_DOWN` | int | 本例 4 | 连接俯仰舵机的 PWM 端口 S4，控制云台上下转动 |
+| `PORT_LEFT_RIGHT` | int | 本例 5 | 连接水平舵机的 PWM 端口 S5，控制云台左右转动 |
+| `start` | float | 单位 s | 首次发送舵机指令前记录的计时起点，用于计算包含等待时间的总耗时 |
 
 </div>
 

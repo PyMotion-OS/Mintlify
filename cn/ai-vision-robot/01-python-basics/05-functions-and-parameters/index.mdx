@@ -16,9 +16,9 @@ import { functionsAndParameters } from "/cn/ai-vision-robot/snippets/code/01-05-
 
 | 函数 / 语法 | 说明 |
 | --- | --- |
-| `robot.power()` | 读取电源信息，通过 `voltage` 获取电池电压，单位为伏特。 |
-| `def check_V(V, low, full)` | 定义电压判断函数。`V` 为实测电压，`low` 和 `full` 分别为告警电压和标称电压。 |
-| `check_V(power_data.voltage, LOW, FULL)` | 传入电压和两个阈值，输出“偏低”“一般”或“充足”。电压为 `None` 时提示无法读取。 |
+| `robot.power()` | 读取电源信息，通过 `voltage` 获取电池电压，单位为伏特 |
+| `def check_V(V, low, full)` | 定义电压判断函数，`V` 为实测电压，`low` 和 `full` 分别为告警电压和标称电压 |
+| `check_V(power_data.voltage, LOW, FULL)` | 传入电压和两个阈值，输出“偏低”“一般”或“充足”，电压为 `None` 时提示无法读取 |
 
 </div>
 
@@ -64,9 +64,9 @@ python 01_python_basics/05_functions_and_parameters.py
 
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
-| `power_data.voltage` | float 或 None | 单位 V | 电池电压。值为 `None` 时提示无法读取，不进行分档。 |
-| `LOW` | float | 本例 10.5 V | 电压低于该值时显示“偏低”。 |
-| `FULL` | float | 本例 12.5 V | 电压达到或超过该值时显示“充足”。 |
+| `power_data.voltage` | float 或 None | 单位 V | 电池电压，值为 `None` 时提示无法读取，不进行分档 |
+| `LOW` | float | 本例 10.5 V | 电压低于该值时显示“偏低” |
+| `FULL` | float | 本例 12.5 V | 电压达到或超过该值时显示“充足” |
 
 </div>
 
