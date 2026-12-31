@@ -12,6 +12,8 @@ import { exceptionsAndCleanup } from "/cn/ai-vision-robot/snippets/code/01-06-ex
 
 ## 关键函数
 
+<div className="robot-reference">
+
 | 函数 / 语法 | 说明 |
 | --- | --- |
 | `read_status(robot)` | 调用 `robot.status()` 读取设备状态，输出设备编号、控制权、急停和故障等信息。 |
@@ -19,6 +21,8 @@ import { exceptionsAndCleanup } from "/cn/ai-vision-robot/snippets/code/01-06-ex
 | `except KeyboardInterrupt` | 处理按下 `Ctrl+C` 触发的中断。 |
 | `except pm.lite.LiteError` | 捕获读取状态时出现的 SDK 异常，输出错误信息。 |
 | `finally` | 正常结束或因中断、异常退出读取循环时，调用 `robot.close()` 关闭连接。 |
+
+</div>
 
 ## 完整示例
 
@@ -40,9 +44,11 @@ import { exceptionsAndCleanup } from "/cn/ai-vision-robot/snippets/code/01-06-ex
   </Tab>
   <Tab title="结果预览">
 
+    程序循环输出设备状态。以下为其中一组数据。
+
     ```text
     {
-      "device_id": "<12位十六进制，每台唯一>",
+      "device_id": "<设备编号>",
       "state": "IDLE",
       "lease_active": False,
       "estop_latched": False,
@@ -51,8 +57,9 @@ import { exceptionsAndCleanup } from "/cn/ai-vision-robot/snippets/code/01-06-ex
       "fault_reason": "",
       "age": 0.0
     }
-    被 Ctrl-C 打断
     ```
+
+    运行期间按下 `Ctrl+C`，终端会额外显示 `被 Ctrl-C 打断`。正常结束时不会显示这条提示。
 
   </Tab>
 </Tabs>
@@ -65,6 +72,8 @@ python 01_python_basics/06_exceptions_and_cleanup.py
 
 ## 参数说明
 
+<div className="robot-reference">
+
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
 | `status.device_id` | str | 由设备返回 | 当前连接的设备编号。 |
@@ -75,3 +84,5 @@ python 01_python_basics/06_exceptions_and_cleanup.py
 | `status.fault_latched` | bool | `True` / `False` | 为 `True` 时，设备处于故障锁存状态。 |
 | `status.fault_reason` | str | 原因文本或空字符串 | 记录故障原因。 |
 | `status.age` | float | 单位 s | 从生成状态数据到读取经过的时间。 |
+
+</div>

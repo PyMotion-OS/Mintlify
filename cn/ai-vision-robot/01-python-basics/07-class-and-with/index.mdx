@@ -1,6 +1,6 @@
 ---
 title: "1.7 电机与类"
-description: "同一个前进 2 秒写两遍——手动停发停一遍，交给 SafeMotors 类一遍，进出自动停"
+description: "对比直接调用停止方法和使用 SafeMotors 类管理电机启停的两种写法"
 ---
 
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
@@ -13,6 +13,8 @@ import { classAndWith } from "/cn/ai-vision-robot/snippets/code/01-07-class-and-
 
 ## 关键函数
 
+<div className="robot-reference">
+
 | 函数 / 语法 | 说明 |
 | --- | --- |
 | `with robot.control()` | 进入代码块时申请控制权，退出时释放控制权。 |
@@ -21,6 +23,8 @@ import { classAndWith } from "/cn/ai-vision-robot/snippets/code/01-07-class-and-
 | `class SafeMotors` | 定义电机管理类，在 `__init__` 中保存机器人电机组的引用。 |
 | `__enter__()` | 进入 `with SafeMotors(robot) as motors` 代码块时，先发送停止指令，再返回电机组供 `motors` 使用。 |
 | `__exit__(…)` | 正常退出代码块或因异常退出时，再次发送停止指令。 |
+
+</div>
 
 ## 完整示例
 
@@ -54,7 +58,7 @@ import { classAndWith } from "/cn/ai-vision-robot/snippets/code/01-07-class-and-
         当前浏览器不支持视频播放。
       </video>
     </div>
-    AI Vision Robot 两个主动轮同时正转，前进两秒后停一下，再以同样方式前进两秒。
+    两次测试均向左右轮下发相同的前进指令。第一次由程序直接发送停止指令，第二次由 `SafeMotors` 在退出代码块时发送停止指令。指令有效期为 2 秒，实际转动时间取决于停止指令的发送时机。
 
   </Tab>
 </Tabs>
@@ -67,9 +71,13 @@ python 01_python_basics/07_class_and_with.py
 
 ## 参数说明
 
+<div className="robot-reference">
+
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
 | `PORT_LEFT` | int | 本例 3 | 左轮电机对应的 M3 端口。 |
 | `PORT_RIGHT` | int | 本例 4 | 右轮电机对应的 M4 端口。 |
 | `RPM` | int | 本例 30 转/分钟 | 左右轮的目标转速。本例为两轮设置相同的正转速，使小车前进。 |
 | `duration` | int（本例） | 本例 2 s | 转速指令的有效时间。例程也会主动发送停止指令，实际运行时间可能短于该值。 |
+
+</div>

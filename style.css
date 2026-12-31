@@ -1,0 +1,36 @@
+/* AI Vision Robot: keep function and field names intact in lesson tables. */
+.robot-reference {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.robot-reference table {
+  table-layout: auto;
+  width: 100%;
+  min-width: 34rem;
+}
+
+.robot-reference table th,
+.robot-reference table td code {
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  white-space: nowrap !important;
+}
+
+.robot-reference table td:first-child {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.robot-reference table td:last-child {
+  min-width: 12em;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+/* Allow multi-part expressions to wrap at spaces on small screens. */
+@media (max-width: 640px) {
+  .robot-reference table td code {
+    white-space: normal !important;
+  }
+}

@@ -1,6 +1,6 @@
 ---
 title: "1.3 循迹与循环"
-description: "连读 10 轮五路循迹，每轮存一行 True/False，最后一次性打印全部记录"
+description: "循环读取五路循迹信号，将有效记录保存到列表中并逐行输出"
 ---
 
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
@@ -12,6 +12,8 @@ import { loopsAndLists } from "/cn/ai-vision-robot/snippets/code/01-03-loops-and
 
 ## 关键函数
 
+<div className="robot-reference">
+
 | 函数 / 语法 | 说明 |
 | --- | --- |
 | `robot.line_tracker()` | 读取五路循迹传感器的检测结果。`is_detected` 中的每个值对应一路传感器是否检测到黑线。 |
@@ -19,6 +21,8 @@ import { loopsAndLists } from "/cn/ai-vision-robot/snippets/code/01-03-loops-and
 | `rows.append(…)` | 仅在读数有效时，将本轮五路检测结果作为一行追加到列表。 |
 | `time.sleep(…)` | 每轮读取后暂停一段时间，控制采样间隔。 |
 | `for row in rows` | 按记录顺序逐行输出有效数据。 |
+
+</div>
 
 ## 完整示例
 
@@ -41,6 +45,8 @@ import { loopsAndLists } from "/cn/ai-vision-robot/snippets/code/01-03-loops-and
   </Tab>
   <Tab title="结果预览">
 
+    以下节选首次读取的数据和两条有效记录。`True` 的位置从第四位变为第三位，表示检测到黑线的传感器发生了变化。
+
     ```text
     五路传感器的数据结构：
     {
@@ -50,14 +56,6 @@ import { loopsAndLists } from "/cn/ai-vision-robot/snippets/code/01-03-loops-and
       "age": 0.025
     }
     [False, False, False, True, False]
-    [False, False, False, True, False]
-    [False, False, False, True, False]
-    [False, False, False, True, False]
-    [False, False, False, True, False]
-    [False, False, False, True, False]
-    [False, False, False, True, False]
-    [False, False, True, False, False]
-    [False, False, True, False, False]
     [False, False, True, False, False]
     ```
 
@@ -72,6 +70,8 @@ python 01_python_basics/03_loops_and_lists.py
 
 ## 参数说明
 
+<div className="robot-reference">
+
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
 | `tracker_line_data.is_detected` | tuple | 五个布尔值 | 每个值对应一路传感器。`True` 表示检测到黑线，`False` 表示未检测到黑线。 |
@@ -79,3 +79,5 @@ python 01_python_basics/03_loops_and_lists.py
 | `tracker_line_data.state` | str | 示例 `"valid"` | 本次循迹数据的状态。 |
 | `tracker_line_data.age` | float | 单位 s | 从采集到读取经过的时间。 |
 | `rows` | list | 初始值 `[]` | 按采样顺序保存有效记录，每行包含五路检测结果。 |
+
+</div>

@@ -12,10 +12,14 @@ import { variablesAndConditions } from "/cn/ai-vision-robot/snippets/code/01-02-
 
 ## 关键函数
 
+<div className="robot-reference">
+
 | 函数 / 语法 | 说明 |
 | --- | --- |
 | `robot.ultrasonic()` | 读取超声波测距数据，包括距离、传感器状态、读数有效性和数据年龄。 |
 | `if / elif / else` | 先检查 `valid`。读数无效时输出“未知”，有效时将距离与阈值比较，输出“过近”或“正常”。 |
+
+</div>
 
 ## 完整示例
 
@@ -39,13 +43,15 @@ import { variablesAndConditions } from "/cn/ai-vision-robot/snippets/code/01-02-
     ```text
     超声波传感器的数据结构：
     {
-      "distance": 206.82898999999998,
+      "distance": 206.83,
       "state": "valid",
       "valid": True,
       "age": 0.028
     }
     正常: 207 mm
     ```
+
+    测得的距离为 206.83 mm，高于本例的判断阈值 200 mm。程序先用原始读数判断距离，再以整数毫米显示结果。
 
   </Tab>
 </Tabs>
@@ -58,6 +64,8 @@ python 01_python_basics/02_variables_and_conditions.py
 
 ## 参数说明
 
+<div className="robot-reference">
+
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
 | `STOP` | int | 本例 200 mm | 有效距离小于该值时显示“过近”，等于或大于该值时显示“正常”。调大阈值会扩大“过近”的判定范围。 |
@@ -65,5 +73,7 @@ python 01_python_basics/02_variables_and_conditions.py
 | `ultrasonic_data.valid` | bool | `True` / `False` | 表示距离是否有效。为 `False` 时输出“未知”。 |
 | `ultrasonic_data.state` | str | 示例 `"valid"` | 测距数据的状态。读数无效时，程序同时输出该状态。 |
 | `ultrasonic_data.age` | float | 单位 s | 从采集到读取经过的时间。 |
+
+</div>
 
 本例程仅输出距离判断结果，不会向电机发送停止指令。

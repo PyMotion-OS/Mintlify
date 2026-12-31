@@ -12,11 +12,15 @@ import { connectWifi } from "/cn/ai-vision-robot/snippets/code/01-01-connect-wif
 
 ## 关键函数
 
+<div className="robot-reference">
+
 | 函数 / 语法 | 说明 |
 | --- | --- |
 | `pm.lite.connect()` | 建立与机器人的连接，返回机器人对象。 |
 | `with pm.lite.connect() as robot` | 在代码块内通过 `robot` 读取设备信息，退出代码块时关闭连接。 |
 | `print(f"…")` | 将版本号、设备编号和传输方式等信息按指定格式输出。 |
+
+</div>
 
 ## 完整示例
 
@@ -40,11 +44,12 @@ import { connectWifi } from "/cn/ai-vision-robot/snippets/code/01-01-connect-wif
     Python: 3.13.x (/home/pymotion/Desktop/robot/.venv/bin/python)
     SDK:    1.0.1 (/home/pymotion/Desktop/robot/src/pymotion/__init__.py)
 
-    设备  ID: <12位十六进制，每台唯一>
+    设备别名: AI Vision Robot
+    设备  ID: <设备编号>
     传输方式: usb
     ```
 
-    Python 版本与 SDK 安装路径以实际环境为准。
+    版本号、路径和设备编号以实际输出为准。`usb` 表示当前使用 USB 连接。
 
   </Tab>
 </Tabs>
@@ -59,8 +64,12 @@ python 01_python_basics/01_connect_pymotion.py
 
 ## 参数说明
 
+<div className="robot-reference">
+
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
 | `DEVICE_NAME` | str | 本例 `"AI Vision Robot"` | 程序中设置的显示名称，修改后仅影响终端输出。 |
 | `robot.connection.device_id` | str | 由设备返回 | 设备的唯一编号，用于区分不同机器人。 |
 | `robot.connection.transport` | str | 示例 `"usb"` | 当前连接使用的传输方式。 |
+
+</div>
