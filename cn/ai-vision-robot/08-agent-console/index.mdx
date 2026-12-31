@@ -1,5 +1,5 @@
 ---
-title: "8.1 快速上手"
+title: "AI Agent 控制台"
 description: "下载安装 AI Vision Robot 桌面应用，连接同一 WiFi 下的 Robot 与摄像头，接入模型并开始使用"
 ---
 
@@ -7,7 +7,6 @@ description: "下载安装 AI Vision Robot 桌面应用，连接同一 WiFi 下�
 
 - Windows 电脑与 Robot 接入**同一 WiFi**，Robot 已上电。
 - 若需确认 Robot 的局域网 IP，可参考 <a href="../07-raspberry-pi/44-check-pi/index" target="_blank">7.2 环境检查</a>。
-- 若摄像头尚未配置，先按 <a href="../04-opencv-and-camera/connect-camera/index" target="_blank">4.1 连接摄像头</a> 配好摄像头服务。
 
 ## 操作步骤
 
@@ -40,6 +39,8 @@ description: "下载安装 AI Vision Robot 桌面应用，连接同一 WiFi 下�
 - 连接成功后，顶部状态显示「已连接」与设备地址，应用同时建立设备控制通道与 MCP 工具通道，并自动读取一次设备状态。
 
 ### 3. 连接摄像头
+
+- 首次连接时，请参照 <a href="../04-opencv-and-camera/connect-camera/index" target="_blank">4.1 连接摄像头</a>，在 CamHipro 中添加摄像头。添加后，点击「设备信息」即可查看摄像头的 IP 地址，详见 <a href="../04-opencv-and-camera/connect-camera/index#查看设备信息" target="_blank">第 10、11 步的图示</a>。
 
 - 在「视觉演示」卡片右上角点击「摄像头地址」，填写同一 WiFi 下摄像头的 IP 或 RTSP 地址，再点「连接摄像头」。
 

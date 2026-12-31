@@ -21,6 +21,7 @@
                 "pages": [
                   "cn/ai-vision-robot/index",
                   "cn/ai-vision-robot/remote-ssh-usb/index",
+                  "cn/ai-vision-robot/08-agent-console/index",
                   {
                     "group": "1 Robot 与 Python 基础",
                     "pages": [
@@ -107,12 +108,6 @@
                       "cn/ai-vision-robot/07-raspberry-pi/index",
                       "cn/ai-vision-robot/07-raspberry-pi/43-fan-control/index",
                       "cn/ai-vision-robot/07-raspberry-pi/44-check-pi/index"
-                    ]
-                  },
-                  {
-                    "group": "8 AI Agent 控制台",
-                    "pages": [
-                      "cn/ai-vision-robot/08-agent-console/index"
                     ]
                   }
                 ]
