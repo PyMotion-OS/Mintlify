@@ -15,7 +15,7 @@ import { qrObservation } from "/cn/ai-vision-robot/snippets/code/05-04-qr-statio
 - 将 `camera.py` 中 `CAMERA_URL` 的 IP 替换为当前地址。
 - 用手机展示或打印 <a href="../28-qr-basics/index" target="_blank">5.2 二维码基础</a> 生成的 `GREETING` 二维码。
 - 在平整的地面上运行，为小车留出足够的转向和停车空间。
-- 本节复用 4.10 的 `camera.py`、2.4 的 `differential_drive.py`、5.2 的 `qr_observation.py`、2.2 的 `servo_control.py`。
+- 本节复用 4.10 的 `camera.py`、2.4 的 `differential_drive.py`、5.2 的 `qr_observation.py`（补上二维码连续识别状态判断）、2.2 的 `servo_control.py`（补上根据位置偏差调整舵机角度的功能）。
 
 ## 关键函数
 
