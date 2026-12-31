@@ -1,36 +1,98 @@
-/* AI Vision Robot: keep function and field names intact in lesson tables. */
+/* AI Vision Robot lesson tables */
 .robot-reference {
+  container-type: inline-size;
+  min-width: 0;
   max-width: 100%;
-  overflow-x: auto;
 }
 
 .robot-reference table {
-  table-layout: auto;
   width: 100%;
-  min-width: 34rem;
+  min-width: 0;
+  table-layout: auto;
+  border-spacing: 0;
 }
 
-.robot-reference table th,
-.robot-reference table td code {
-  word-break: normal !important;
-  overflow-wrap: normal !important;
-  white-space: nowrap !important;
-}
-
-.robot-reference table td:first-child {
-  width: 1%;
-  white-space: nowrap;
-}
-
-.robot-reference table td:last-child {
-  min-width: 12em;
+.robot-reference table :is(th, td) {
+  padding-inline: 0.5rem;
+  white-space: normal;
   word-break: normal;
   overflow-wrap: normal;
 }
 
-/* Allow multi-part expressions to wrap at spaces on small screens. */
-@media (max-width: 640px) {
-  .robot-reference table td code {
+.robot-reference table code {
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+}
+
+.robot-reference table :is(th, td):first-child {
+  white-space: nowrap;
+  width: 1%;
+}
+
+.robot-reference table :first-child > code {
+  white-space: nowrap !important;
+}
+
+/* Only the four-column parameter tables have a type and a value column. */
+.robot-reference tr:has(> :nth-child(4)) > :nth-child(2) {
+  width: 1%;
+  white-space: nowrap;
+  padding-inline: 0.375rem 0.25rem;
+}
+
+.robot-reference tr:has(> :nth-child(4)) > :nth-child(3) {
+  padding-left: 0.25rem;
+}
+
+.robot-reference tr:has(> :nth-child(4)) > th:nth-child(3) {
+  white-space: nowrap;
+}
+
+/* Stack each row when the article column becomes too narrow. */
+@container (max-width: 40rem) {
+  .robot-reference table,
+  .robot-reference tbody {
+    display: block;
+  }
+
+  .robot-reference thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .robot-reference tbody tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.25rem 0.5rem;
+    padding-block: 0.625rem;
+  }
+
+  .robot-reference table tbody tr > td {
+    min-width: 0;
+    width: auto !important;
+    padding: 0 !important;
+    border: 0;
     white-space: normal !important;
+  }
+
+  .robot-reference tbody td:first-child,
+  .robot-reference tbody td:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .robot-reference tbody tr:has(> :nth-child(4)) > td:nth-child(2)::before {
+    content: "类型 ";
+  }
+
+  .robot-reference tbody tr:has(> :nth-child(4)) > td:nth-child(3)::before {
+    content: "默认值或范围 ";
+  }
+
+  .robot-reference table tbody td code {
+    white-space: normal !important;
+    font-size: min(0.875rem, 4.6cqi);
   }
 }
