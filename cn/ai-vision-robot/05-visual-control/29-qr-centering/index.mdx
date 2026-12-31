@@ -22,8 +22,8 @@ import { qrObservation } from "/cn/ai-vision-robot/snippets/code/05-04-qr-statio
 | 函数 / 语法 | 说明 |
 | --- | --- |
 | `check_qr_state(qr_data, target_text, missing_count, lost_frames)` | 5.3 补上，连续检查二维码，返回识别状态和连续未识别次数 |
-| `vw_to_rpm(0, -error_x * W)` | 2.4 产出，横向偏差转双轮原地转动 |
-| `error_to_angle(error_y, up, SERVO_K)` | 2.2 产出，5.3 补上偏差转角度，上下偏差只调 S4 |
+| `drive(commands, v, w, valid_for=0.3)` | 复用 2.4 的双轮控制函数，根据横向偏差控制底盘原地转向 |
+| `error_to_angle(error_y, up, SERVO_K)` | 本节新增，根据二维码的纵向偏差计算俯仰舵机的目标角度 |
 
 ## 完整示例
 
@@ -124,3 +124,15 @@ python 05_visual_control/30_qr_centering/30_qr_centering.py
 | `TARGET_TEXT` | str | `GREETING` | 只对准这个文字的二维码 |
 | `W` | int | 80 | 横向转动强度 |
 | `SERVO_K` | int | 5 | 纵向偏差增益 |
+
+## 本页产出 · servo_control.py
+
+本节在 <a href="../../02-realtime-motion/09-servo-position/index" target="_blank">2.2 舵机位置与实时命令</a> 的基础上保留 `reset_servos()` 和 `move_servos()`，新增 `error_to_angle(error, angle, K)`。传入归一化偏差、当前角度和增益，返回新的目标角度。偏差缺失或处于中心容差范围内时，返回当前角度。
+
+<CodeFold {...servoControl} />
+
+## 本页产出 · qr_observation.py
+
+本节将主程序中的 `check_qr_state()` 整理到 <a href="../28-qr-basics/index" target="_blank">5.2 二维码基础</a> 产出的 `qr_observation.py` 中，保留原有的生成、识别和标记功能。该函数返回目标二维码的识别状态和连续未识别次数，区分等待首次识别、已识别、暂时未识别和目标丢失。
+
+<CodeFold {...qrObservation} />

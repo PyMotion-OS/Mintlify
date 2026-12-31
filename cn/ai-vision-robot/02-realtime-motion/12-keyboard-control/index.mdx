@@ -1,6 +1,6 @@
 ---
 title: "2.5 键盘遥控"
-description: "弹出窗口，用方向键遥控小车，支持同时按多个键组合动作；松开、切走窗口或关窗都会停"
+description: "根据方向键组合持续更新双轮速度，处理松键、窗口失焦和关闭窗口时的停机操作。"
 ---
 
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
@@ -9,45 +9,44 @@ import { differentialDrive } from "/cn/ai-vision-robot/snippets/code/02-05-keybo
 
 ## 前置条件
 
-- Robot 通信正常（参考 <a href="../../01-python-basics/01-connect-wifi/index" target="_blank">1.1</a>，能打印出设备 ID）
-- 本节复用 2.4 的 `differential_drive.py`
+- 按 <a href="../../01-python-basics/01-connect-wifi/index" target="_blank">1.1 连接 Robot</a> 确认终端能正常显示设备 ID。
+- 在树莓派图形桌面中运行程序，确保小车周围有足够的活动空间。
+- 本节复用 <a href="../11-differential-drive/index" target="_blank">2.4 差速驱动</a> 的 `differential_drive.py`，该文件与主程序位于同一目录。
 
 ## 关键函数
 
+<div className="robot-reference">
+
 | 函数 / 语法 | 说明 |
 | --- | --- |
-| `from differential_drive import PORT_LEFT, PORT_RIGHT, drive` | 直接用 2.4 的差速能力，不重写 |
-| `window.bind("<KeyPress>", …)` / `<KeyRelease>` | 按键按下与松开，配合 `keys` 集合记录「现在按着哪些键」 |
+| `run_window(commands)` | 创建遥控窗口，绑定键盘和窗口事件 |
+| `on_press(event)` | 记录按下的方向键，按空格键或 Esc 时清空按键记录并发送零速度指令 |
+| `on_release(event)` | 移除已松开的按键，保留仍按下的方向键 |
+| `drive(commands, v, w)` | 复用 2.4 的函数，根据线速度和角速度更新双轮目标转速 |
+| `tick()` | 根据当前按键组合计算线速度和角速度，调用 `drive()` 更新双轮速度 |
+| `window.after(100, tick)` | 约 100 ms 后再次执行 `tick()` |
+| `on_focus_out(…)` | 窗口失去焦点时清空按键记录，发送零速度指令 |
+
+</div>
 
 ## 完整示例
 
-代码比较长，可以按住 Ctrl 滚动鼠标滚轮左右查看。
-
 <Tabs>
-  <Tab title="keyboard_control.py">
+  <Tab title="13_keyboard_control.py">
 
-<CodeFold
-          docs={[
-          { label: "drive", doc: "调 2.4 的函数\n→ 发双轮速度" },
-          { label: "run_window", doc: "建窗口、绑键\n按 0.1 秒节拍刷新" },
-          { label: "main", doc: "控制权 → 会话\n→ 开窗" },
-          ]}
-          {...keyboardControl}
-        />
+    <CodeFold
+      docs={[
+        { label: "drive", doc: "调用 2.4 的 drive() 更新左右轮速度。" },
+        { label: "run_window", doc: "根据按键状态定时更新速度指令。" },
+        { label: "main", doc: "申请控制权，建立双轮实时会话并打开遥控窗口。" },
+      ]}
+      {...keyboardControl}
+    />
 
   </Tab>
   <Tab title="differential_drive.py">
 
-    与 2.4 本页产出相同。
-
-<CodeFold
-          docs={[
-            { label: "limit_rpm", doc: "同尺度限幅：超过单轮上限就两边一起缩小，弯道形状不变；返回值已取整" },
-            { label: "vw_to_rpm", doc: "差速映射：前进速度和转弯快慢 → 左右轮的转速（RPM）" },
-            { label: "drive", doc: "沿用 2.4 的差速能力，把线速度和角速度设为左右主动轮转速" },
-          ]}
-  {...differentialDrive}
-        />
+    <CodeFold {...differentialDrive} />
 
   </Tab>
   <Tab title="结果预览">
@@ -62,7 +61,10 @@ import { differentialDrive } from "/cn/ai-vision-robot/snippets/code/02-05-keybo
         当前浏览器不支持视频播放。
       </video>
     </div>
-    通过操作电脑键盘，控制左右两个主动轮：按 ↑ 前进，松开按键车立刻停住；↑+← 组合实现边走边左转；关闭窗口或窗口失焦时双轮目标归零，车马上停下。
+
+    点击遥控窗口后，按住 ↑ 前进，同时按住 ← 向左前方转弯。松开 ← 后继续直行，松开全部方向键后，程序在下一次更新时发送零速度指令。
+
+    按空格键、Esc 或切换到其他窗口时，程序清空按键记录并发送零速度指令。关闭窗口时，程序调用 `stop()` 停止两侧电机。
 
   </Tab>
 </Tabs>
@@ -75,9 +77,14 @@ python 02_realtime_motion/13_keyboard_control/13_keyboard_control.py
 
 ## 参数说明
 
+<div className="robot-reference">
+
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
-| `V` | int | 106 毫米/秒 | 前后方向线速度 |
-| `W` | int | 40 度/秒 | 左右方向角速度 |
-| `PORT_LEFT` / `PORT_RIGHT` | int | 3 / 4 | 左轮 M3、右轮 M4 |
-| `keys` | set | 集合 | 同时记多个按下的键 |
+| `V` | int | 106 mm/s | 前进和后退的线速度大小 |
+| `W` | int | 40°/s | 左转和右转的角速度大小 |
+| `PORT_LEFT` | int | 3 | 左轮电机端口 M3 |
+| `PORT_RIGHT` | int | 4 | 右轮电机端口 M4 |
+| `window.keys` | set | 初始为空 | 保存当前按下的方向键 |
+
+</div>

@@ -1,6 +1,6 @@
 ---
 title: "2.4 差速驱动"
-description: "选一个动作，把线速度和角速度转化为左右轮转速（差速驱动的核心换算），运行 1.5 秒后停下"
+description: "根据线速度和角速度计算左右轮目标转速，控制小车直行、转弯或原地旋转。"
 ---
 
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
@@ -9,35 +9,37 @@ import { differentialDrive } from "/cn/ai-vision-robot/snippets/code/02-04-diffe
 
 ## 前置条件
 
-- Robot 通信正常（参考 <a href="../../01-python-basics/01-connect-wifi/index" target="_blank">1.1</a>，能打印出设备 ID）
+- 按 <a href="../../01-python-basics/01-connect-wifi/index" target="_blank">1.1 连接 Robot</a> 确认终端能正常显示设备 ID。
+- 首次运行时将小车稳固架起，确认两轮转向后再在空旷平地上测试。
 
 ## 关键函数
 
+<div className="robot-reference">
+
 | 函数 / 语法 | 说明 |
 | --- | --- |
-| `drive(commands, v, w, valid_for=0.35)` | 把线速度和角速度转化为左右轮转速并写入命令，本页产出文件的核心函数 |
-| `vw_to_rpm(v, w)` | 线速度 V（毫米/秒）+ 角速度 W（度/秒）→ 左右轮转速 |
-| `limit_rpm(left, right)` | 同尺度限幅：超过上限两边一起缩，弯道形状不变 |
-| `math.radians(w)` | 度/秒 → 弧度/秒，角度换算是这里唯一的坑 |
-| `ACTIONS` 字典 | 动作名 → (V, W)，改一行换一个动作 |
+| `vw_to_rpm(v, w)` | 根据线速度、角速度、轮距和轮半径计算左右轮转速 |
+| `limit_rpm(left, right)` | 任一车轮超出转速上限时，按相同比例降低两轮转速，再分别取整 |
+| `drive(commands, v, w, valid_for=0.35)` | 接收线速度和角速度，向左右轮发送速度指令，并返回两轮目标转速 |
+| `session.commands.motor_speeds.stop()` | 结束当前动作，停止两侧电机 |
+
+</div>
 
 ## 完整示例
-
-代码比较长，可以按住 Ctrl 滚动鼠标滚轮左右查看。
 
 <Tabs>
   <Tab title="代码">
 
-        <CodeFold
-          docs={[
-          { label: "limit_rpm", doc: "边界是 MAX_RPM\n快的一边超过它\n就以它为基准两边同比缩" },
-          { label: "vw_to_rpm", doc: "把线速度、角速度转化为左右轮转速\n左 = V − W×D/2\n右 = V + W×D/2\n线速度再换算成 RPM" },
-          { label: "drive", doc: "把线速度和角速度\n转化为左右轮转速\n写入电机速度命令" },
-          { label: "ACTIONS", doc: "6 个动作\n名字 → (V, W)" },
-          { label: "main", doc: "查动作表得到线速度角速度\n→ drive 换算并发送\n→ 持续执行 1.5 秒" },
-          ]}
-          {...driveAction}
-        />
+    <CodeFold
+      docs={[
+        { label: "limit_rpm", doc: "按相同比例限制两轮转速。" },
+        { label: "vw_to_rpm", doc: "将角速度换算为弧度每秒，再结合轮距和轮半径计算左右轮转速。" },
+        { label: "drive", doc: "下发双轮速度指令，返回左右轮目标转速。" },
+        { label: "ACTIONS", doc: "按动作名称查找线速度和角速度。" },
+        { label: "main", doc: "执行选定的动作，等待后主动停机。" },
+      ]}
+      {...driveAction}
+    />
 
   </Tab>
   <Tab title="结果预览">
@@ -56,7 +58,8 @@ import { differentialDrive } from "/cn/ai-vision-robot/snippets/code/02-04-diffe
         当前浏览器不支持视频播放。
       </video>
     </div>
-    左右两个主动轮反方向转动，实现整车原地向左转。换成 `forward` 后两轮同向但转速不同，整车一边前进一边画弧。
+
+    选择 `spin_left` 时，左轮反转、右轮正转，小车原地左转。改为 `forward` 时，两轮同速前进。改为 `forward_left` 时，右轮快于左轮，小车向左前方转弯。
 
   </Tab>
 </Tabs>
@@ -69,24 +72,23 @@ python 02_realtime_motion/12_differential_drive/12_differential_drive.py
 
 ## 参数说明
 
+<div className="robot-reference">
+
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
-| `V` | float | 175 毫米/秒 | 前进速度（≈ 直行 50 RPM），负值后退 |
-| `W` | float | 60 度/秒 | 转弯快慢（角速度），正左转负右转 |
-| `R` | float | 33.3 毫米 | 轮子半径（直径 66.6），换轮子必须改 |
-| `D` | float | 172.0 毫米 | 左右轮间距，影响转弯半径 |
-| `MAX_RPM` | int | 60 | 单轮转速上限（理论转速上限 360） |
-| `ACTIONS` | dict | 6 个键 | 动作名 → (V, W)，改一行换一个动作 |
+| `ACTION` | str | `"spin_left"` | 选择动作，默认原地左转 |
+| `ACTIONS` | dict | 六种动作 | 将动作名称映射为线速度和角速度组合 |
+| `V` | int | 175 mm/s | 前进线速度的设定值，后退时取相反数 |
+| `W` | int | 60°/s | 转向角速度的设定值，左转取正，右转取负 |
+| `R` | float | 33.3 mm | 车轮半径 |
+| `D` | float | 172.0 mm | 左右轮的轮距 |
+| `MAX_RPM` | int | 60 转/分钟 | 单轮转速绝对值的上限 |
+| `valid_for` | float | 默认 0.35 s | 速度指令有效期，本次调用设为 1.7 s，程序等待 1.5 s 后主动停机 |
+
+</div>
 
 ## 本页产出 · differential_drive.py
 
-本页把差速能力整理成一个可复用文件：包含 `limit_rpm()`、`vw_to_rpm()`、`drive()` 三个函数——输入线速度和角速度，输出左右轮转速并下发。不含 `main`、不连设备，只有换算与下发逻辑，供需要双轮运动的页面直接 import。
+后续课程只需调用 `differential_drive.py` 中的 `drive()` 控制双轮。传入实时指令接口 `commands`、线速度 `v`（mm/s）和角速度 `w`（°/s），可选填指令有效期 `valid_for`（秒）。函数下发速度指令，并按左轮、右轮的顺序返回目标转速（RPM）。
 
-<CodeFold
-  docs={[
-    { label: "limit_rpm", doc: "同尺度限幅：超过单轮上限就两边一起缩小，弯道形状不变；返回值已取整" },
-    { label: "vw_to_rpm", doc: "差速映射：前进速度和转弯快慢 → 左右轮的转速（RPM）" },
-    { label: "drive", doc: "沿用 2.4 的差速能力，把线速度和角速度设为左右主动轮转速" },
-  ]}
-  {...differentialDrive}
-        />
+<CodeFold {...differentialDrive} />
