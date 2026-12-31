@@ -12,8 +12,9 @@ import { differentialDrive } from "/cn/ai-vision-robot/snippets/code/03-05-safe-
 ## 前置条件
 
 - 按 <a href="../../01-python-basics/01-connect-wifi/index" target="_blank">1.1 连接 Robot</a> 确认终端能正常显示设备 ID。
-- 在平整的桌面或地面上沿黑色胶带布置路径，远离桌沿并留出停车空间。让中间探头对准胶带，在前方超过 300 mm 处放置正对超声波探头的障碍物。复查时也可固定车身、架空双轮。
-- 本节复用 <a href="../../02-realtime-motion/11-differential-drive/index" target="_blank">2.4 差速驱动</a> 的 `differential_drive.py`、<a href="../13-obstacle-stop/index" target="_blank">3.1 避障停车</a> 的 `obstacle_policy.py`、<a href="../15-line-classification-and-motion/index" target="_blank">3.3 循迹分类与运动计算</a> 的 `line_control.py`。
+- 在平整的桌面或地面上沿黑色胶带布置路径，远离桌沿并留出停车空间。将中间探头对准胶带。
+- 将障碍物放在超声波探头正前方，初始距离应大于 300 mm。
+- 本节复用 2.4 的 `differential_drive.py`、3.1 的 `obstacle_policy.py`、3.3 的 `line_control.py`。
 
 ## 关键函数
 

@@ -11,8 +11,9 @@ import { obstaclePolicy } from "/cn/ai-vision-robot/snippets/code/03-01-obstacle
 ## 前置条件
 
 - 按 <a href="../../01-python-basics/01-connect-wifi/index" target="_blank">1.1 连接 Robot</a> 确认终端能正常显示设备 ID。
-- 将小车稳固架起，使车轮离地，或在平坦的地面上预留足够的行驶和停车空间。准备一块平整的挡板，正对超声波探头。
-- 本节复用 <a href="../../02-realtime-motion/11-differential-drive/index" target="_blank">2.4 差速驱动</a> 的 `differential_drive.py`。
+- 将小车稳固架起，使车轮离地，或在平坦的地面上预留足够的行驶和停车空间。
+- 准备一个障碍物，将其放在超声波探头正前方。
+- 本节复用 2.4 的 `differential_drive.py`。
 
 ## 关键函数
 
@@ -57,7 +58,7 @@ import { obstaclePolicy } from "/cn/ai-vision-robot/snippets/code/03-01-obstacle
     状态: 停机  距离(mm): 100  目标: 0 mm/s
     ```
 
-    逐渐缩短挡板与探头的距离，小车先减速再停车。停车后程序继续测距，移远挡板后小车可恢复行驶。按 `Ctrl+C` 结束程序。
+    随着小车与障碍物之间的距离缩短，小车先减速再停车。停车后程序继续测距，移开障碍物后小车可恢复行驶。按 `Ctrl+C` 结束程序。
 
   </Tab>
 </Tabs>
