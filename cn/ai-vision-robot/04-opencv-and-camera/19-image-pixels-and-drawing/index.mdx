@@ -1,6 +1,6 @@
 ---
 title: "4.3 图像像素与绘制"
-description: "读一张图片，看像素的 BGR 值，再画点、矩形和坐标轴"
+description: "读取指定像素的 BGR 颜色值，并在照片中标出坐标原点、坐标轴和选定位置。"
 ---
 
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
@@ -8,30 +8,38 @@ import { imagePixelsAndDrawing } from "/cn/ai-vision-robot/snippets/code/04-03-i
 
 ## 前置条件
 
-- 同目录放一张 `camera_frame.jpg`（用 4.2 拍的即可）
+- 将 <a href="../18-camera-basics/index" target="_blank">4.2 摄像头基础</a> 中自己拍摄的 `output/camera_frame.jpg` 复制到本课主程序所在的文件夹，替换同名图片。
+- 确认 `POINT_X` 小于图片宽度、`POINT_Y` 小于图片高度，两个坐标均从 0 开始。
 
 ## 关键函数
 
+<div className="robot-reference">
+
 | 函数 / 语法 | 说明 |
 | --- | --- |
-| `load_image(path)` | `np.fromfile` + `imdecode` 读图，兼容中文路径 |
-| `image.shape` | 返回 `(高, 宽, 通道数)`，NumPy 按「行、列」定位像素 |
-| `image[Y, X]` | 取像素，`[Y, X]` 不是 `[X, Y]`（Y 是行、X 是列） |
-| `cv2.circle` / `rectangle` / `arrowedLine` / `putText` | 画圆、矩形、箭头、文字 |
+| `load_image(path)` | 读取本地照片，解码为 BGR 彩色图像 |
+| `cv2.circle(…)` | 在选定像素处绘制红点 |
+| `cv2.putText(…)` | 标注坐标、颜色值和坐标轴方向 |
+| `cv2.rectangle(…)` | 绘制绿色矩形框 |
+| `cv2.arrowedLine(…)` | 从图像左上角绘制指向右侧和下方的箭头 |
+
+</div>
+
+图像左上角是原点，向右为 X 正方向，向下为 Y 正方向。读取像素时先行后列，写作 `image[POINT_Y, POINT_X]`。绘制标记时先横后纵，使用 `(POINT_X, POINT_Y)`。
 
 ## 完整示例
-
-代码比较长，可以按住 Ctrl 滚动鼠标滚轮左右查看。
 
 <Tabs>
   <Tab title="代码">
 
-        <CodeFold
-          docs={[
-            { label: "load_image", doc: "读取图片文件，再转换成 OpenCV 可以处理的 BGR 图片" },
-          ]}
-  {...imagePixelsAndDrawing}
-        />
+    <CodeFold
+      docs={[
+        { label: "load_image", doc: "从当前例程目录读取照片。" },
+        { label: "show_image", doc: "缩放标记后的画面并等待按键。" },
+        { label: "main", doc: "先读取像素值，再绘制标记。" },
+      ]}
+      {...imagePixelsAndDrawing}
+    />
 
   </Tab>
   <Tab title="结果预览">
@@ -42,7 +50,7 @@ import { imagePixelsAndDrawing } from "/cn/ai-vision-robot/snippets/code/04-03-i
     像素坐标: (960, 900)  BGR: [45, 67, 89]
     ```
 
-    图上标出红点（选中像素）、绿矩形、坐标轴和原点。
+    红点表示选定的像素，旁边的文字显示该位置原有的颜色值。黄色箭头表示坐标轴方向。图片尺寸和 BGR 值以实际照片为准。点击任一图像窗口后按任意键关闭。
 
   </Tab>
 </Tabs>
@@ -55,8 +63,13 @@ python 04_opencv_and_camera/20_image_pixels_and_drawing/20_image_pixels_and_draw
 
 ## 参数说明
 
+<div className="robot-reference">
+
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
-| `POINT_X, POINT_Y` | int | 960, 900 | 选中像素坐标，X 水平、Y 垂直 |
-| `pixel` | list | `[B, G, R]` | 该像素的 BGR 值 |
-| `image.shape` | tuple | (高, 宽, 通道) | NumPy 数组形状 |
+| `POINT_X` | int | 960 | 选定像素的横坐标 |
+| `POINT_Y` | int | 900 | 选定像素的纵坐标 |
+| `image.shape` | tuple | 高度、宽度、通道数 | 描述原始图像的尺寸和颜色通道数 |
+| `pixel` | list | 各通道 0～255 | 按蓝、绿、红的顺序保存标记前的像素值 |
+
+</div>

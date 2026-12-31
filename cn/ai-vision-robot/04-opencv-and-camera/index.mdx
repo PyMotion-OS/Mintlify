@@ -1,36 +1,32 @@
 ---
 title: "OpenCV 与摄像头"
-description: "从取一帧图到认出颜色目标：ROI、灰度、掩膜、轮廓的完整链路"
+description: "使用 OpenCV 处理摄像头图像，识别指定颜色的目标，获取目标中心、面积和位置偏差。"
 ---
 
 ## 模块目标
 
-这个模块把"图像"变成"可用的观测值"。链路固定：**取图 → 裁 ROI → 色彩空间转换 → 掩膜 → 轮廓 → 算出目标位置**。后面舵机跟踪、二维码、YOLO 都在这条链路上换零件。
+第三模块通过五路循迹传感器判断黑线偏向车身的哪一侧。本模块改用摄像头观察目标，除了判断左右位置，还要确定目标在画面中的上下位置。
+
+- 连接机器人自带的摄像头，读取并保存图像，了解像素坐标和颜色通道。
+- 在指定区域内按明暗或颜色筛选像素，清理掩膜并提取有效轮廓。
+- 计算目标中心相对画面参考点的偏差，在实时画面中标记目标，并处理视频中断和重连。
 
 ## 例程顺序
 
-| 例程 | 内容 | 学完能做什么 |
+| 例程 | 学习内容 | 实现功能 |
 | --- | --- | --- |
-| <a href="./connect-camera/index" target="_blank">4.1 连接摄像头</a> | 上电、装 App、蓝牙配对 | 拿到能出画面的摄像头，后面每页都在这个画面上做处理 |
-| <a href="./18-camera-basics/index" target="_blank">4.2 摄像头基础</a> | RTSP 取图、保存、显示 | 用 `with Camera()` 取一帧图并存成文件 |
-| <a href="./19-image-pixels-and-drawing/index" target="_blank">4.3 图像像素与绘制</a> | 像素坐标、BGR、画点框线 | 按 `[Y, X]` 读像素值，在图上画标记 |
-| <a href="./20-roi-and-gray-mask/index" target="_blank">4.4 ROI 与灰度掩膜</a> | 裁剪 + 灰度阈值 | 裁出小区域算得快，按亮暗选出目标 |
-| <a href="./21-gray-and-color-masks/index" target="_blank">4.5 灰度与颜色掩膜</a> | HSV 选蓝色、`inRange` | 按颜色范围生成掩膜，颜色不受光照明暗干扰 |
-| <a href="./22-morphology-and-contours/index" target="_blank">4.6 形态学与轮廓</a> | 去噪、找轮廓、取面积与中心 | 清理掩膜噪点，筛出面积够大的有效轮廓 |
-| <a href="./23-color-target-observation/index" target="_blank">4.7 颜色目标观测</a> | 封装成 `TargetObservation` | 一次算出目标中心、面积和二维偏差 |
-| <a href="./24-live-color-target/index" target="_blank">4.8 实时颜色目标</a> | 连续帧观测 | 后台线程持续取图，只识别没过期的新帧 |
-| <a href="./25-camera-age-and-reconnect/index" target="_blank">4.9 摄像头延迟与重连</a> | `age`、断流重连 | 断流自动清空旧图并重连，拿到的图都不过期 |
-| <a href="./26-visual-observation/index" target="_blank">4.10 视觉观测</a> | 一次拿到完整观测包 | 稳定输出目标状态和偏差，只在变化时打印 |
-
-## 前置条件
-
-- 按 4.1 把摄像头连好，拿到 RTSP 地址
-- 一个 RTSP 摄像头（或手机 IP 摄像头 App），地址形如 `rtsp://IP:554/11`
-- 电脑与摄像头在同一网段
-- 先确认摄像头画面已摆正，画面中心大致对准车体中轴（App 里可调整镜像与方向）
+| <a href="./connect-camera/index" target="_blank">4.1 连接摄像头</a> | 摄像头配网与设备信息 | 在手机上查看实时画面，获取摄像头 IP 地址 |
+| <a href="./18-camera-basics/index" target="_blank">4.2 摄像头基础</a> | RTSP 取图与文件保存 | 从视频流中读取一帧，保存为本地照片 |
+| <a href="./19-image-pixels-and-drawing/index" target="_blank">4.3 图像像素与绘制</a> | 像素坐标与 BGR 通道 | 读取指定像素的颜色值，在照片上绘制标记 |
+| <a href="./20-roi-and-gray-mask/index" target="_blank">4.4 ROI 与灰度掩膜</a> | 感兴趣区域与灰度阈值 | 裁剪处理区域，按明暗筛选像素 |
+| <a href="./21-gray-and-color-masks/index" target="_blank">4.5 HSV 颜色掩膜</a> | HSV 颜色范围 | 提取指定颜色的区域，生成二值掩膜 |
+| <a href="./22-morphology-and-contours/index" target="_blank">4.6 形态学与轮廓</a> | 开运算、闭运算与面积筛选 | 清理掩膜，筛选有效轮廓 |
+| <a href="./23-color-target-observation/index" target="_blank">4.7 颜色目标观测</a> | 目标中心与位置偏差 | 选取面积最大的有效轮廓，计算目标相对参考点的偏差 |
+| <a href="./24-live-color-target/index" target="_blank">4.8 实时颜色目标</a> | 后台取图与帧筛选 | 在实时画面中标记目标，跳过过期帧和重复帧 |
+| <a href="./25-camera-age-and-reconnect/index" target="_blank">4.9 摄像头时效与重连</a> | 连接状态与断流处理 | 清除失效画面数据，在主线程中重新连接摄像头 |
+| <a href="./26-visual-observation/index" target="_blank">4.10 稳定视觉观测</a> | 后台重连与状态记录 | 持续更新画面，仅在目标状态变化时输出观测日志 |
 
 ## 学习建议
 
-1. 4.1 不含代码，先把摄像头连上、记下 RTSP 地址；后面每页都在同一路画面上做处理
-2. 每个例程先跑通再改参数，改完再运行一次，观察输出变化
-3. 例程有演化关系，建议按顺序完成——4.4 的灰度掩膜与 4.5 的颜色掩膜在 4.5 首次形成 `target_mask.py`，4.6 补上形态学清理与轮廓筛选形成 `target_contours.py`，4.7 补上目标中心偏差计算与标记绘制，首次形成 `target_observation.py`；4.8 补上掩膜生成与轮廓筛选，并从本页主文件的后台取图与日志函数首次形成 `camera.py`；4.9 补上图片时效判断、重复帧跳过、目标数据整理与更完整的标记绘制；4.10 继续补上自动连接与断流重连，供后面模块复用
+1. 拍摄时将蓝色物体放在画面中央，尽量避开同色背景。静态图像例程建议使用同一张照片，便于比较各步处理结果。
+2. 实时观测时，先移动目标并观察标记和偏差方向，再将目标移出处理区域，观察识别状态的变化。

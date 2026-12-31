@@ -1,83 +1,77 @@
 ---
 title: "4.1 连接摄像头"
-description: "上电、装 App、蓝牙配对，拿到一个能出画面的摄像头"
+description: "使用 CamHipro 为机器人自带的摄像头配网，查看实时画面并获取摄像头 IP 地址。"
 ---
 
 ## 前置条件
 
-- 机器人电量充足
-- 一台手机（Android / iPhone 皆可），能装下方链接里的摄像头软件
-- 手机与机器人放在同一张桌上，蓝牙和 Wi-Fi 都打开
+- 确认机器人电量充足。
+- 准备一部手机，开启蓝牙并连接树莓派所在的 Wi-Fi 网络。
 
 ## 操作步骤
 
 ### 准备
 
-1. 按下 robot 的上电按钮，等指示灯亮起。
-2. 点击下载[ 摄像头软件 CamHipro ](https://pan.baidu.com/s/1UBkmZM4WJaBiSIhRww6ttg?pwd=lite)，下载后安装到手机，桌面上出现对应图标。
+1. 按下机器人的电源按钮，等待指示灯亮起。
+2. 下载并安装 <a href="https://pan.baidu.com/s/1UBkmZM4WJaBiSIhRww6ttg?pwd=lite" target="_blank">CamHipro</a>（提取码 `lite`）。
 
    <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/01.jpg" width="360" alt="CamHipro 软件图标" />
 
 ### 添加设备
 
-3. 开启手机蓝牙，点开软件，点击首页的加号按钮添加设备。
+3. 打开 CamHipro，点击首页的加号添加设备。
 
    <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/02.jpg" width="360" alt="点击添加设备按钮" style={{ marginBottom: '1.5rem' }} />
 
-4. 软件搜索附近的蓝牙摄像机，搜到后点击「添加」。
+4. 在搜索结果中找到机器人的蓝牙摄像机，点击「添加」。
 
    <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/03.jpg" width="360" alt="搜索到蓝牙摄像机并点击添加" style={{ marginBottom: '1.5rem' }} />
 
-5. 进入无线配置，名称与密码按照实际当前 Wi-Fi 信息填入，完成后点击「配置无线并添加」。
+5. 在无线配置页面填写 Wi-Fi 名称和密码，点击「配置无线并添加」。
 
    <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/04.jpg" width="360" alt="无线配置页面" style={{ marginBottom: '1.5rem' }} />
 
-6. 按网络诊断的提示，把摄像机和手机放到要安装摄像机的位置，完成后点击屏幕下方的「下一步」。
+6. 将手机靠近摄像头，按网络诊断提示点击「下一步」。
 
    <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/05.jpg" width="360" alt="网络诊断的位置提示" style={{ marginBottom: '1.5rem' }} />
 
-7. 确认当前 Wi-Fi 信号强度良好后点击「下一步」；信号弱时调整手机与摄像机的距离再检测。
+7. 确认 Wi-Fi 信号良好后点击「下一步」。若信号较弱，请调整设备位置后重新检测。
 
    <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/06.jpg" width="360" alt="网络诊断显示 Wi-Fi 信号强度为强" style={{ marginBottom: '1.5rem' }} />
 
-8. 进入名称设置，填写设备名称（默认为「摄像机」），点击「确认」。
+8. 设置摄像机名称，点击「确认」。
 
    <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/07.jpg" width="360" alt="设备名称设置页面" style={{ marginBottom: '1.5rem' }} />
 
-9. 设备添加成功后，设备列表中显示状态为「在线」，点击设备右下齿轮图标即可进入设置页。
+9. 设备列表显示「在线」后，点击摄像机右下角的齿轮图标进入设置。
 
    <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/08.jpg" width="360" alt="设备列表显示摄像机在线" />
 
 ### 查看设备信息
 
-10. 设备页下可查看分享、云存储、无线设置、修改密码、视频遮挡、小窗口直播、报警管理与通知，以及视频设置、音频设置、TF 卡录像与容量、设备时间与设备信息等配置项。
+10. 向下滑动设置页面，找到「设备信息」。
 
     <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/09.jpg" width="360" alt="设备设置页上半部分" />
 
     <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/10.jpg" width="360" alt="设备设置页下半部分" style={{ marginBottom: '1.5rem' }} />
 
-11. 点击「设备信息」，即可查看 IP 地址。
+11. 点击「设备信息」，记下摄像头的 IP 地址。后续例程需要将这个地址填入 `CAMERA_URL`。
 
     <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/11.jpg" width="360" alt="设备信息页中的 IP 地址" />
 
-### 解绑摄像机（可选）
-
-12. 需要解绑摄像机时，在设置页底部点击「解绑并删除摄像机」，进入确认删除对话框。核对设备 UID 后，按需勾选「恢复出厂设置」，再点击「删除」即可完成解绑。
-
-    <img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/12.jpg" width="360" alt="确认删除对话框与恢复出厂设置选项" />
-
 ## 预期结果
 
-连接成功后软件里能看到实时画面，用设备信息页的 IP 地址拼出 RTSP 地址，下一页取图要用。
+在 CamHipro 中打开摄像机，可以看到实时画面。将摄像头 IP 填入视频流地址，例如 `rtsp://<摄像头IP>:554/21`。其中 `554` 是端口，`/21` 是当前例程使用的视频流路径。
 
-> 如果取图时画面卡顿、延迟高或读不到帧，可以把地址末尾的流号换成 `/12` 试试（例如把 `rtsp://IP:554/11` 改成 `rtsp://IP:554/12`）。这是同一台摄像头的另一路视频流，后面各页的 `CAMERA_URL` 也可以跟着改。
+视频流路径因设备而异。若设备使用 `/11` 或 `/12`，请按实际配置填写。更换网络或重启设备后，请重新核对 IP 地址。
 
 ## 校正摄像头画面
 
-连接成功后看到实时画面，先自己把摄像头校正到位，再进入后面的代码例程：
+1. 将摄像头朝向车头正前方，使画面中心大致对准车体中轴。
+2. 将物体向左、向右移动，确认画面中的移动方向与实际方向一致。若画面左右镜像或上下颠倒，在「视频设置」中调整镜像或翻转选项。
 
-1. **摆正安装位置**：把摄像头固定在车体正中，镜头朝车头正前方，让画面中心大致对准车体中轴；画面明显歪斜或偏向一侧时，松开支架调整角度，再回到软件里看一次画面。
-2. **检查镜像与方向**：在「查看设备信息」那一步的设备设置页里进入「视频设置」，确认画面没有左右镜像或上下颠倒；需要时切换镜像 / 翻转选项，让画面里的左右与车体实际的左右一致。
-3. **确认后再往下做**：后面 5、6 章的「目标居中」「二维码居中」「YOLO 目标居中」都按「画面中心＝车体中轴」计算偏差，摄像头装歪会让车一直朝一侧偏。
+## 解绑摄像机（可选）
 
-> 先确认摄像头画面已摆正，画面中心大致对准车体中轴（App 里可调整镜像与方向）。
+如需解绑，在设置页底部点击「解绑并删除摄像机」，核对设备 UID 后点击「删除」。仅在需要重置摄像机时勾选「恢复出厂设置」。
+
+<img src="/cn/ai-vision-robot/assets/camera-APP-screenshot/12.jpg" width="360" alt="确认删除对话框与恢复出厂设置选项" />
