@@ -1,6 +1,6 @@
 ---
 title: "3.4 循迹控制"
-description: "接上实时数据队列，让车真正沿着线跑起来"
+description: "根据黑线相对车身的位置持续调整左右轮转速，观察小车丢线停车和重新循迹的过程。"
 ---
 
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
@@ -10,65 +10,54 @@ import { differentialDrive } from "/cn/ai-vision-robot/snippets/code/03-04-line-
 
 ## 前置条件
 
-- Robot 通信正常（参考 <a href="../../01-python-basics/01-connect-wifi/index" target="_blank">1.1</a>，能打印出设备 ID）
-- 本节复用 3.3 的 `line_control.py`、2.4 的 `differential_drive.py`
-- 赛道：黑线宽 20 mm、转弯半径 ≥ 150 mm
+- 按 <a href="../../01-python-basics/01-connect-wifi/index" target="_blank">1.1 连接 Robot</a> 确认终端能正常显示设备 ID。
+- 在平整的桌面或地面上用黑色胶带贴出直线和缓弯，远离桌沿并留出停车空间。将中间探头对准胶带。检查轮速时也可固定车身、架空双轮，并让探头对准胶带。
+- 本节复用 <a href="../15-line-classification-and-motion/index" target="_blank">3.3 循迹分类与运动计算</a> 的 `line_control.py`、<a href="../../02-realtime-motion/11-differential-drive/index" target="_blank">2.4 差速驱动</a> 的 `differential_drive.py`。
 
 ## 关键函数
 
+<div className="robot-reference">
+
 | 函数 / 语法 | 说明 |
 | --- | --- |
-| `from line_control import PATTERN_NAMES, line_tracker_to_vw` | 直接用 3.3 的分类与偏差，不重写 |
-| `drive(commands, v, w)` | 2.4 产出的差速封装：算左右轮转速并发送双轮目标 |
-| `data_queue.read(timeout=1.0)` | 断流时返回 `None`，V/W 归零；循环节奏由它控制，不用 sleep |
+| `data_queue.read(…)` | 按来源读取最新的五路循迹事件 |
+| `line_tracker_to_vw(…)` | 根据五路检测结果计算目标线速度、角速度和图案分类 |
+| `drive(commands, v, w)` | 下发双轮速度指令，返回左轮和右轮的目标转速 |
+| `run(data_queue, commands)` | 持续更新轮速，仅在图案分类或目标转速变化时输出结果 |
+
+</div>
 
 ## 完整示例
 
-代码比较长，可以按住 Ctrl 滚动鼠标滚轮左右查看。
-
 <Tabs>
-  <Tab title="line_following.py">
+  <Tab title="17_line_following.py">
 
-<CodeFold
-          docs={[
-          { label: "run", doc: "持续把最新五路数据换成 V/W 和双轮转速，再发送双轮目标" },
-          { label: "main", doc: "控制权 → 会话\n接收五路数据" },
-          ]}
-          {...lineFollowing}
-        />
+    <CodeFold
+      docs={[
+        { label: "run", doc: "读取最新循迹事件，计算并下发双轮目标转速。" },
+        { label: "line_tracker_to_vw", doc: "未识别到可用的单段连续线时，两项速度均为零。" },
+        { label: "drive", doc: "返回下发给左右轮的目标转速。" },
+      ]}
+      {...lineFollowing}
+    />
 
   </Tab>
   <Tab title="line_control.py">
 
-    本节复用 3.3 的 `line_control.py`。
-
-<CodeFold
-          docs={[
-          { label: "classify_pattern", doc: "检查五路状态，找出探测位置，再返回图案分类和循迹线偏差" },
-          { label: "line_tracker_to_vw", doc: "传入五路状态、基础 V 和增益 K，返回 V、W 和图案分类" },
-          ]}
-          {...lineControl}
-        />
+    <CodeFold {...lineControl} />
 
   </Tab>
   <Tab title="differential_drive.py">
 
-    本节复用 2.4 的 `differential_drive.py`。
-
-<CodeFold
-          docs={[
-          { label: "limit_rpm", doc: "同尺度限幅：超过单轮上限就两边一起缩小，弯道形状不变；返回值已取整" },
-          { label: "vw_to_rpm", doc: "差速映射：前进速度和转弯快慢 → 左右轮的转速（RPM）" },
-          { label: "drive", doc: "沿用 2.4 的差速能力，把线速度和角速度设为左右主动轮转速" },
-          ]}
-          {...differentialDrive}
-        />
+    <CodeFold {...differentialDrive} />
 
   </Tab>
   <Tab title="结果预览">
 
     ```text
-    分类: 循迹  左轮: 28 RPM  右轮: 8 RPM
+    分类: 循迹  左轮: 23 RPM  右轮: 23 RPM
+    分类: 循迹  左轮: 12 RPM  右轮: 34 RPM
+    分类: 丢线停机  左轮: 0 RPM  右轮: 0 RPM
     ```
 
     <div style={{ display: 'flex', justifyContent: 'center' }}>
@@ -81,7 +70,8 @@ import { differentialDrive } from "/cn/ai-vision-robot/snippets/code/03-04-line-
         当前浏览器不支持视频播放。
       </video>
     </div>
-    AI Vision Robot 沿桌面的黑色环形循迹线行驶，底部五路循迹传感器识别线条图案，左右两个主动轮据此取不同转速来过弯修正。当检测不到线时打印 `等待数据` 并发送 0 RPM，轮子停住。
+
+    黑线居中时两轮同速。黑线偏左时左轮减速、右轮加速，小车向左修正。五路探头均未检测到黑线时显示“丢线停机”，读取超时时显示“等待数据”。两种情况下程序都会发送零速度指令并继续检测，重新识别到单段连续线后恢复行驶。按 `Ctrl+C` 结束程序。
 
   </Tab>
 </Tabs>
@@ -94,8 +84,13 @@ python 03_ultrasonic_line_following/17_line_following/17_line_following.py
 
 ## 参数说明
 
+<div className="robot-reference">
+
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
-| `V` | int | 80 毫米/秒 | 基础前进速度，太快会冲出弯道 |
-| `K` | int | 25 | 转弯增益，先 15 试，画龙再加 |
-| `valid_for` | float | 0.35 秒（`drive` 默认） | 每轮循环都会重发，断流后 0.35 秒自动停 |
+| `tracker_event` | 事件或 None | 每次读取一条 | 最新的循迹事件，读取超时时为 `None` |
+| `pattern_type` | str | 按检测结果确定 | 标识当前图案分类，未收到事件时为 `"waiting"` |
+| `left_rpm` | int | 单位 RPM | 下发给左轮的目标转速 |
+| `right_rpm` | int | 单位 RPM | 下发给右轮的目标转速 |
+
+</div>

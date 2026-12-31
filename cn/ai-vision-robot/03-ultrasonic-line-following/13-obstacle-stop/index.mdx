@@ -1,6 +1,6 @@
 ---
 title: "3.1 避障停车"
-description: "超声波读数分三档——远就全速、近了减速、太近停住；数据断了也停"
+description: "读取前方障碍物的距离，按测距结果控制小车直行、减速和停车。"
 ---
 
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
@@ -10,56 +10,54 @@ import { obstaclePolicy } from "/cn/ai-vision-robot/snippets/code/03-01-obstacle
 
 ## 前置条件
 
-- Robot 通信正常（参考 <a href="../../01-python-basics/01-connect-wifi/index" target="_blank">1.1</a>，能打印出设备 ID）
-- 将小车稳固架起，使车轮离地，或在平坦的地面上运行，确保小车与前方障碍物之间有足够的行驶和停车空间。
-- 本节复用 2.4 的 `differential_drive.py`
+- 按 <a href="../../01-python-basics/01-connect-wifi/index" target="_blank">1.1 连接 Robot</a> 确认终端能正常显示设备 ID。
+- 将小车稳固架起，使车轮离地，或在平坦的地面上预留足够的行驶和停车空间。准备一块平整的挡板，正对超声波探头。
+- 本节复用 <a href="../../02-realtime-motion/11-differential-drive/index" target="_blank">2.4 差速驱动</a> 的 `differential_drive.py`。
 
 ## 关键函数
 
+<div className="robot-reference">
+
 | 函数 / 语法 | 说明 |
 | --- | --- |
-| `choose_rpm(ultrasonic_data)` | 按距离与状态返回 (转速, 说明) 二元组 |
+| `data_queue.read(…)` | 按来源读取最新的超声波事件，超时返回 `None` |
+| `choose_v(ultrasonic_data)` | 先检查数据状态，再按有效距离选择目标线速度，返回速度和状态说明 |
+| `drive(commands, v, 0)` | 将角速度设为零，按选定的线速度控制小车直行或停车 |
+| `run(data_queue, commands)` | 循环读取距离并更新速度指令，仅在状态变化时输出结果 |
+
+</div>
+
+未收到事件时，程序将目标速度设为零。收到事件但状态为 `no_echo` 时，程序按正常速度行驶。无回波并不能证明前方没有障碍物。其他无效读数对应的目标速度为零。
 
 ## 完整示例
 
-代码比较长，可以按住 Ctrl 滚动鼠标滚轮左右查看。
-
 <Tabs>
-  <Tab title="obstacle_stop.py">
+  <Tab title="14_obstacle_stop.py">
 
-        <CodeFold
-          docs={[
-          { label: "choose_rpm", doc: "无回波 → 正常\n无效 → 停\n距离分档" },
-          { label: "run", doc: "读 → 判 → 发\n循环体" },
-          { label: "main", doc: "控制权 → 会话\n→ 起循环" },
-          ]}
-          {...obstacleStop}
-        />
+    <CodeFold
+      docs={[
+        { label: "choose_v", doc: "根据超声波状态和距离选择直行速度，单位为毫米每秒。" },
+        { label: "run", doc: "持续更新双轮目标，仅在状态变化时打印距离和目标速度。" },
+        { label: "drive", doc: "将目标线速度换算为左右轮转速并下发。" },
+      ]}
+      {...obstacleStop}
+    />
 
   </Tab>
   <Tab title="differential_drive.py">
 
-        <CodeFold
-          docs={[
-          { label: "limit_rpm", doc: "同尺度限幅：超过单轮上限就两边一起缩小，弯道形状不变；返回值已取整" },
-          { label: "vw_to_rpm", doc: "差速映射：前进速度和转弯快慢 → 左右轮的转速（RPM）" },
-          { label: "drive", doc: "沿用 2.4 的差速能力，把线速度和角速度设为左右主动轮转速" },
-          ]}
-  {...differentialDrive}
-        />
+    <CodeFold {...differentialDrive} />
 
   </Tab>
-
   <Tab title="结果预览">
 
     ```text
-    状态: 正常  距离(mm): 812  目标: 30 RPM
-    状态: 减速  距离(mm): 420  目标: 15 RPM
-    状态: 停机  距离(mm): 300  目标: 0 RPM
-    状态: 等待数据  距离(mm): None  目标: 0 RPM
+    状态: 正常  距离(mm): 320  目标: 105 mm/s
+    状态: 减速  距离(mm): 180  目标: 52 mm/s
+    状态: 停机  距离(mm): 100  目标: 0 mm/s
     ```
 
-    只在状态变化时打印，不是每轮都刷。断流时打印 `等待数据` 并停机。
+    逐渐缩短挡板与探头的距离，小车先减速再停车。停车后程序继续测距，移远挡板后小车可恢复行驶。按 `Ctrl+C` 结束程序。
 
   </Tab>
 </Tabs>
@@ -72,21 +70,22 @@ python 03_ultrasonic_line_following/14_obstacle_stop/14_obstacle_stop.py
 
 ## 参数说明
 
+<div className="robot-reference">
+
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
-| `STOP_DISTANCE` | int | 350 毫米 | 小于等于它就停机 |
-| `SLOW_DISTANCE` | int | 500 毫米 | 进入该距离开始减速 |
-| `state` | str | `no_echo` / `valid` | `no_echo` 视为未测到障碍 |
+| `STOP_DISTANCE` | int | 100 mm | 有效距离小于或等于该值时停车 |
+| `SLOW_DISTANCE` | int | 250 mm | 有效距离超过 100 mm 且小于 250 mm 时减速，达到 250 mm 时恢复正常速度 |
+| `NORMAL_V` | int | 105 mm/s | 正常行驶时的目标线速度 |
+| `SLOW_V` | int | 52 mm/s | 减速行驶时的目标线速度 |
+| `timeout` | float | 0.3 s | 单次读取超声波事件的最长等待时间 |
 
-> 分档边界：`< 350` 停、`350～500` 减速、`> 500` 全速；无回波不算障碍，但无效读数必须停。
+</div>
 
 ## 本页产出 · obstacle_policy.py
 
-本页把避障策略整理成一个可复用文件：包含 `ultrasonic_to_vw()` 一个函数——输入超声波数据和循迹算出的 V/W，输出避障后的 V/W 和状态（`clear` / `normal` / `slow` / `stop` / `invalid` / `waiting`）。不含 `main`、不连设备，只有分档判断逻辑，供需要避障的页面直接 import。策略文件的分档边界（`STOP_DISTANCE` 100 毫米 / `SLOW_DISTANCE` 300 毫米）比本页演示脚本（350/500）更保守。
+本节主程序使用 `choose_v()` 选择直行速度。后续循迹例程可从 `obstacle_policy.py` 导入 `ultrasonic_to_vw()`，传入超声波读数、线速度和角速度，得到调整后的两项速度及避障状态。
 
-<CodeFold
-  docs={[
-    { label: "ultrasonic_to_vw", doc: "根据超声波状态和距离保持、减半或归零 V/W，并返回避障状态" },
-  ]}
-  {...obstaclePolicy}
-/>
+复用文件将减速阈值从 250 mm 调整为 300 mm，停车阈值仍为 100 mm。进入减速区间后，线速度和角速度同时减半。
+
+<CodeFold {...obstaclePolicy} />

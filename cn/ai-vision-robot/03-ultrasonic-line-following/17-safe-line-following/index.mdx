@@ -1,6 +1,6 @@
 ---
 title: "3.5 安全循迹"
-description: "循迹的同时叠加超声波避障，丢线就停车退出"
+description: "在循迹过程中根据超声波测距结果调整速度，区分遇障停车与丢线退出。"
 ---
 
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
@@ -11,80 +11,66 @@ import { differentialDrive } from "/cn/ai-vision-robot/snippets/code/03-05-safe-
 
 ## 前置条件
 
-- Robot 通信正常（参考 <a href="../../01-python-basics/01-connect-wifi/index" target="_blank">1.1</a>，能打印出设备 ID）
-- 本节复用 2.4 的 `differential_drive.py`、3.1 的 `obstacle_policy.py`、3.3 的 `line_control.py`
-- 赛道上能摆障碍物
+- 按 <a href="../../01-python-basics/01-connect-wifi/index" target="_blank">1.1 连接 Robot</a> 确认终端能正常显示设备 ID。
+- 在平整的桌面或地面上沿黑色胶带布置路径，远离桌沿并留出停车空间。让中间探头对准胶带，在前方超过 300 mm 处放置正对超声波探头的障碍物。复查时也可固定车身、架空双轮。
+- 本节复用 <a href="../../02-realtime-motion/11-differential-drive/index" target="_blank">2.4 差速驱动</a> 的 `differential_drive.py`、<a href="../13-obstacle-stop/index" target="_blank">3.1 避障停车</a> 的 `obstacle_policy.py`、<a href="../15-line-classification-and-motion/index" target="_blank">3.3 循迹分类与运动计算</a> 的 `line_control.py`。
 
 ## 关键函数
 
+<div className="robot-reference">
+
 | 函数 / 语法 | 说明 |
 | --- | --- |
-| `fresh_data(event, max_age=0.5)` | 事件超过 0.5 秒没更新就当作这一路没收到，防止用旧数据开车 |
-| `ultrasonic_to_vw(ultrasonic_data, v, w)` | 按距离保持/减半/归零 V/W，返回避障状态 |
-| `drive(commands, v, w)` | 2.4 产出的差速封装：算左右轮转速并发送双轮目标 |
-| `data_sources=("line_tracker", "ultrasonic")` | 一个会话同时收两路数据 |
+| `data_queue.read(…)` | 依次读取五路循迹和超声波的最新事件，任一路超时则本轮发送零速度指令 |
+| `line_tracker_to_vw(…)` | 根据黑线位置计算循迹所需的线速度和角速度 |
+| `ultrasonic_to_vw(…)` | 根据超声波状态和距离，保持、减半或清零两项速度，并返回避障状态 |
+| `drive(commands, v, w)` | 将调整后的速度下发给左右轮，确认丢线时先发送零速度指令再退出循环 |
+
+</div>
+
+有效距离大于或等于 300 mm 时保持循迹速度，超过 100 mm 且小于 300 mm 时线速度和角速度同时减半，距离不超过 100 mm 时停车。实际停车位置还会受到车速和路面条件的影响。
+
+收到 `no_echo` 时程序保留循迹计算结果，其他无效测距读数会使两项速度归零。无回波不代表前方一定没有障碍物。
 
 ## 完整示例
 
-代码比较长，可以按住 Ctrl 滚动鼠标滚轮左右查看。
-
 <Tabs>
-  <Tab title="safe_line_following.py">
+  <Tab title="18_safe_line_following.py">
 
-        <CodeFold
-          docs={[
-          { label: "fresh_data", doc: "事件超过 0.5 秒没更新，就当作这一路没收到" },
-          { label: "run", doc: "每轮取一条事件按来源更新，两路互不等待\n丢线发送 0 并退出" },
-          { label: "main", doc: "会话同时收五路和超声波两路数据" },
-          ]}
-          {...safeLineFollowing}
-        />
-
-  </Tab>
-  <Tab title="obstacle_policy.py">
-
-    本节复用 3.1 的 `obstacle_policy.py`。
-
-<CodeFold
-          docs={[
-          { label: "ultrasonic_to_vw", doc: "根据超声波状态和距离保持、减半或归零 V/W，并返回避障状态" },
-          ]}
-          {...obstaclePolicy}
-        />
-
-  </Tab>
-  <Tab title="line_control.py">
-
-    本节复用 3.3 的 `line_control.py`。
-
-<CodeFold
-          docs={[
-          { label: "classify_pattern", doc: "检查五路状态，找出探测位置，再返回图案分类和循迹线偏差" },
-          { label: "line_tracker_to_vw", doc: "传入五路状态、基础 V 和增益 K，返回 V、W 和图案分类" },
-          ]}
-          {...lineControl}
-        />
+    <CodeFold
+      docs={[
+        { label: "run", doc: "两路事件均收到后先计算循迹速度，再根据测距结果调整。" },
+        { label: "ultrasonic_to_vw", doc: "调整线速度和角速度，返回避障状态。" },
+        { label: "drive", doc: "确认丢线时，先向左右轮发送零速度指令。" },
+      ]}
+      {...safeLineFollowing}
+    />
 
   </Tab>
   <Tab title="differential_drive.py">
 
-    本节复用 2.4 的 `differential_drive.py`。
+    <CodeFold {...differentialDrive} />
 
-<CodeFold
-          docs={[
-          { label: "limit_rpm", doc: "同尺度限幅：超过单轮上限就两边一起缩小，弯道形状不变；返回值已取整" },
-          { label: "vw_to_rpm", doc: "差速映射：前进速度和转弯快慢 → 左右轮的转速（RPM）" },
-          { label: "drive", doc: "沿用 2.4 的差速能力，把线速度和角速度设为左右主动轮转速" },
-          ]}
-          {...differentialDrive}
-        />
+  </Tab>
+  <Tab title="obstacle_policy.py">
+
+    <CodeFold {...obstaclePolicy} />
+
+  </Tab>
+  <Tab title="line_control.py">
+
+    <CodeFold {...lineControl} />
 
   </Tab>
   <Tab title="结果预览">
 
     ```text
     分类: 循迹  避障: 距离正常  距离: 500 mm
-    左轮: 28 RPM  右轮: 28 RPM
+    左轮: 23 RPM  右轮: 23 RPM
+    分类: 循迹  避障: 靠近减速  距离: 180 mm
+    左轮: 11 RPM  右轮: 11 RPM
+    分类: 循迹  避障: 遇障停机  距离: 95 mm
+    左轮: 0 RPM  右轮: 0 RPM
     ```
 
     <div style={{ display: 'flex', justifyContent: 'center' }}>
@@ -97,7 +83,10 @@ import { differentialDrive } from "/cn/ai-vision-robot/snippets/code/03-05-safe-
         当前浏览器不支持视频播放。
       </video>
     </div>
-    AI Vision Robot 沿桌面的黑色环形循迹线行驶，底部五路循迹传感器负责沿线修正，车头超声波传感器同时测量前方障碍距离，两路数据共同决定左右两个主动轮的转速。物品挡在车前约 30 cm 时打印 `靠近减速`、双轮转速减半；进入 10 cm 内打印 `遇障停机`、轮子停住；撤掉障碍物后可继续行驶；检测不到循迹线时打印 `丢失循迹线，程序结束`，双轮发送 0 RPM 并退出。
+
+    以上为黑线居中时的示例。程序仅在图案分类、避障状态或目标转速变化时打印记录。遇障停车后仍会继续检测，移开障碍物且循迹正常时，小车恢复行驶。
+
+    两路事件均收到且五个探头都未检测到黑线时，程序判定为丢线。终端显示 `丢失循迹线，程序结束`。重新对准黑线后需再次运行例程。也可按 `Ctrl+C` 主动结束。
 
   </Tab>
 </Tabs>
@@ -110,19 +99,13 @@ python 03_ultrasonic_line_following/18_safe_line_following/18_safe_line_followin
 
 ## 参数说明
 
-避障策略（`obstacle_policy.py`）：
-
-| 距离 | 动作 | 状态名 |
-| --- | --- | --- |
-| ≤ 100 mm | V/W 归零 | `stop` |
-| 100～300 mm | V/W 减半 | `slow` |
-| > 300 mm | 保持循迹 V/W | `normal` |
-| 无回波 | 保持 V/W | `clear` |
+<div className="robot-reference">
 
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
-| `STOP_DISTANCE` | int | 100 毫米 | 小于等于就停机 |
-| `SLOW_DISTANCE` | int | 300 毫米 | 进入该距离开始减速 |
-| `valid_for` | float | 0.35 秒（`drive` 默认） | 每轮循环都会重发，断流后 0.35 秒自动停 |
+| `SLOW_DISTANCE` | int | 300 mm | 复用文件中的减速阈值，与避障停车主程序的 250 mm 不同 |
+| `ultrasonic_event` | 事件或 None | 每次读取一条 | 最新的超声波事件，读取超时时为 `None` |
+| `obstacle_state` | str | 按测距结果确定 | 表示等待数据、无回波、数据无效、正常行驶、减速或停车 |
+| `distance_text` | str | 按测距结果显示 | 两路事件未收齐时显示“未收到”，收齐后显示距离或“无回波” |
 
-> 本页复用 2.4、3.1、3.3 的三个产出文件（差速、避障、循迹）。
+</div>

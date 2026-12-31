@@ -1,6 +1,6 @@
 ---
 title: "3.3 循迹分类与运动计算"
-description: "五路状态先分类再算偏差，用比例控制把偏差换成角速度"
+description: "根据五路循迹信号判断黑线的位置和形状，计算目标线速度与角速度。本节不启动电机。"
 ---
 
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
@@ -9,43 +9,51 @@ import { lineControl } from "/cn/ai-vision-robot/snippets/code/03-03-line-classi
 
 ## 前置条件
 
-- Robot 通信正常（参考 <a href="../../01-python-basics/01-connect-wifi/index" target="_blank">1.1</a>，能打印出设备 ID）
-- 车放在黑线赛道上
+- 按 <a href="../../01-python-basics/01-connect-wifi/index" target="_blank">1.1 连接 Robot</a> 确认终端能正常显示设备 ID。
+- 在桌面上用黑色胶带贴出一条路径，将小车底部的中间探头对准胶带。
 
 ## 关键函数
 
+<div className="robot-reference">
+
 | 函数 / 语法 | 说明 |
 | --- | --- |
-| `classify_pattern(sensor_states)` | 五路状态 → `(图案分类, 偏差)`，先判无效/丢线，再判多段/宽线，最后质心求偏差 |
-| `line_tracker_to_vw(sensor_states, v, k)` | 把偏差乘增益变成 W，`W = k × (0 − 偏差)` |
-| `SENSOR_POSITIONS` | 五路探头从左到右的位置 `(-2,-1,0,1,2)`，决定偏差刻度 |
-| `robot.line_tracker()` | 取一次五路循迹数据，`is_detected` 是五路 True/False |
+| `robot.line_tracker()` | 读取五路循迹数据，通过 `is_detected` 获取各探头的检测结果 |
+| `find_invalid_pattern(…)` | 根据触发探头的数量与分布，识别丢线、多段图案和过宽的连续图案 |
+| `classify_pattern(sensor_states)` | 检查输入是否为五路数据，对单段连续线计算触发探头的位置平均值 |
+| `line_tracker_to_vw(…)` | 根据分类和偏差计算目标线速度、角速度，并返回图案分类 |
+
+</div>
+
+检测到单段连续线时，程序按 `w = -k × line_offset` 计算角速度。黑线偏左时偏差为负，角速度为正，表示向左转。黑线偏右时方向相反。其余分类的目标线速度和角速度均为零。
 
 ## 完整示例
-
-代码比较长，可以按住 Ctrl 滚动鼠标滚轮左右查看。
 
 <Tabs>
   <Tab title="代码">
 
-        <CodeFold
-          docs={[
-          { label: "classify_pattern", doc: "五路状态 → 分类+偏差\n先判无效、再判丢线\n多段/宽线/质心" },
-          { label: "line_tracker_to_vw", doc: "只有单段线才动\nW = K × (0 − 偏差)" },
-          { label: "main", doc: "读五路 → 算 V/W\n只在结果变化时打印" },
-          ]}
-          {...lineClassificationAndMotion}
-        />
+    <CodeFold
+      docs={[
+        { label: "find_invalid_pattern", doc: "先判断是否丢线，再检查触发位置是否连续、宽度是否超限。" },
+        { label: "classify_pattern", doc: "单段连续线的偏差为触发探头位置的平均值。" },
+        { label: "line_tracker_to_vw", doc: "返回线速度、角速度和分类，不发送电机指令。" },
+      ]}
+      {...lineClassificationAndMotion}
+    />
 
   </Tab>
   <Tab title="结果预览">
 
     ```text
+    五路: (False, False, True, False, False)
+    分类: 单段连续线  V: 80 mm/s  W:   0.0 °/s
     五路: (True, True, True, False, False)
-    分类: 单段连续线  V: 80 mm/s  W: -25 °/s
+    分类: 单段连续线  V: 80 mm/s  W:  25.0 °/s
+    五路: (False, False, False, False, False)
+    分类: 没有探测到线  V:  0 mm/s  W:     0 °/s
     ```
 
-    线偏右（质心为负）时 W 为负，车右转修正。把车向左推，`is_detected` 左侧变 True，W 变正。
+    手动向右移动小车，使胶带位于车身左侧。左侧三个探头同时检测到黑线时，位置平均值为 −1，对应的角速度为 +25°/s。继续移动至所有探头离开胶带，两项速度均为零。按 `Ctrl+C` 结束观察。
 
   </Tab>
 </Tabs>
@@ -58,23 +66,20 @@ python 03_ultrasonic_line_following/16_line_classification_and_motion/16_line_cl
 
 ## 参数说明
 
+<div className="robot-reference">
+
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
-| `V` | int | 80 毫米/秒 | 基础前进速度，分类为 `line` 时才用 |
-| `K` | int | 25 | 转弯增益，每格偏差加 25 °/s，越大越灵敏越易摆 |
-| `MAX_LINE_SENSORS` | int | 3 | 连续触发超过视为宽线（十字路口会触发） |
-| `SENSOR_POSITIONS` | tuple | (-2,-1,0,1,2) | 五路探头位置，决定偏差刻度 |
-| `line_offset` | float | -2～2 | 负=线偏左，0=居中，正=偏右 |
+| `V` | int | 80 mm/s | 识别到单段连续线时的基础线速度 |
+| `K` | int | 25 | 转向比例增益，每偏移一个探头间距，目标角速度的绝对值增加 25°/s |
+| `SENSOR_POSITIONS` | tuple | −2、−1、0、1、2 | 从左到右五个探头的相对位置，中间探头为零 |
+| `MAX_LINE_SENSORS` | int | 3 | 允许连续触发的最大探头数，超过该值判为图案过宽 |
+| `line_offset` | float | −2～2 | 单段连续线相对中间探头的偏差，负值表示偏左，正值表示偏右 |
+
+</div>
 
 ## 本页产出 · line_control.py
 
-本页把循迹分类与运动计算整理成一个可复用文件：包含 `find_invalid_pattern()`、`classify_pattern()`、`line_tracker_to_vw()` 三个纯函数——输入五路状态，先过滤无效图案，再输出图案分类和循迹用的 V/W。不含 `main`、不连设备，只有分类与换算逻辑，供需要循迹的页面直接 import。3.4 与 3.5 都用它。
+后续课程可从 `line_control.py` 导入 `line_tracker_to_vw()`，传入五路检测结果、基础线速度和转向增益，获得目标线速度、角速度及图案分类。`PATTERN_NAMES` 提供分类对应的中文提示，并补充了等待数据时的显示内容。
 
-<CodeFold
-  docs={[
-    { label: "find_invalid_pattern", doc: "过滤丢线、多段和过宽图案；正常单线返回 None" },
-    { label: "classify_pattern", doc: "检查五路状态，找出探测位置，再返回图案分类和循迹线偏差" },
-    { label: "line_tracker_to_vw", doc: "传入五路状态、基础 V 和增益 K，返回 V、W 和图案分类" },
-  ]}
-  {...lineControl}
-/>
+<CodeFold {...lineControl} />
