@@ -1,46 +1,17 @@
 ---
 title: "Robot 与 Python 基础"
-description: "先能把机器人连上、读出数据，再谈运动和视觉"
+description: "通过设备连接、传感器数据读取和电机、舵机控制，学习 Python 基础语法。"
 ---
-
-import { CopySkill } from "/cn/ai-vision-robot/components/copy-skill.jsx"
-
-## 模块目标
-
-这是整本手册的第一站，用来完成两件事：**认识这台 Robot，并学会控制它所需的 Python 基础**。完成本模块后，你可以做到——
-
-- 连接 Robot，读取它的设备信息
-- 认识 Robot 的硬件模块：超声波、循迹、电池、电机、舵机
-- 读取传感器数据（超声波、循迹、电池电压、IMU 姿态）
-- 控制电机前进、后退，控制舵机转到指定角度
-- 用循环持续采样、用函数封装判断逻辑、用 `with` 保证异常时设备被正确释放
-
-这些是后续运动、循迹、视觉例程的共同基础。
 
 ## 例程顺序
 
-| 例程 | 内容 | 学完能做什么 |
+| 例程 | 内容 | 实现方式 |
 | --- | --- | --- |
-| <a href="./01-connect-wifi/index" target="_blank">1.1 连接 Robot</a> | `connect()`、设备信息 | 连接 Robot，确认环境和设备都正常 |
-| <a href="./02-variables-and-conditions/index" target="_blank">1.2 超声波测距</a> | 读超声波 + `if/elif/else` 判断 | 把前方距离分成"过近/正常"，无效读数单独处理 |
-| <a href="./03-loops-and-lists/index" target="_blank">1.3 循迹与循环</a> | `for` 循环持续采样五路循迹 | 攒一段循迹数据看趋势 |
-| <a href="./04-imu-and-dict/index" target="_blank">1.4 IMU 与字典</a> | `robot.imu()` + 字典整理三组数据 | 读出加速度、角速度和姿态，按键名存取 |
-| <a href="./05-functions-and-parameters/index" target="_blank">1.5 电压与函数</a> | 读电池电压 + 封装判断函数 | 把判断逻辑写成一个可复用的函数 |
-| <a href="./06-exceptions-and-cleanup/index" target="_blank">1.6 状态与异常清理</a> | `try/except/finally` 读状态包 | 通信中断、Ctrl-C 都能干净退出 |
-| <a href="./07-class-and-with/index" target="_blank">1.7 电机与类</a> | `class` 封装电机启停 | 让电机前进、后退，进出自动停机 |
-| <a href="./08-servo-move/index" target="_blank">1.8 舵机移动</a> | PWM 舵机转角度 + `time.monotonic()` | 控制两个舵机转到指定角度，并测出动作耗时 |
-
-## 学习建议
-
-1. 从 1.1 起，用配套键鼠在树莓派屏幕上打开终端，在出厂预置的 `lessons` 目录中运行课程文件
-2. 每个例程先跑通再改参数，改完再运行一次，观察输出变化
-3. 建议按顺序完成，不要跳过——1.3 的列表、1.5 的函数、1.7 的控制权会在后续模块大量复用
-
-## 让 AI 帮你操作 Robot
-
-随产品提供一份 SKILL 文件——写给 AI 工具（Claude Code、Cursor 这类「AI 朋友」）看的产品说明书。把它交给 AI，AI 就能理解这台 Robot 怎么连、每个例程怎么跑、参数什么含义。
-
-- **能帮什么**：带你跑通首次连接、按你的要求改例程、解释每段代码在做什么
-- **怎么用**：点下面的按钮，一键复制 SKILL 全文，粘贴给 AI 工具
-
-<CopySkill src="/cn/ai-vision-robot/skill/SKILL.md" />
+| <a href="./01-connect-wifi/index" target="_blank">1.1 连接 Robot</a> | 连接机器人，查看运行环境和设备信息 | 输出 Python 和 SDK 版本，调用 `pm.lite.connect()` 建立连接，读取设备编号和传输方式。 |
+| <a href="./02-variables-and-conditions/index" target="_blank">1.2 超声波测距</a> | 判断前方物体是否过近 | 用 `if/elif/else` 检查读数有效性并比较距离与阈值，输出“未知”“过近”或“正常”。 |
+| <a href="./03-loops-and-lists/index" target="_blank">1.3 循迹与循环</a> | 记录五路循迹传感器的检测结果 | 用 `for` 循环采样 10 次，仅将有效的五路检测结果存入列表，最后逐行输出。 |
+| <a href="./04-imu-and-dict/index" target="_blank">1.4 IMU 与字典</a> | 读取加速度、角速度和姿态 | 将三组数据存入字典，遍历键值对，缺失的数据标记为 `unavailable`。 |
+| <a href="./05-functions-and-parameters/index" target="_blank">1.5 电压与函数</a> | 判断电池电压水平 | 将电压和两个阈值传入 `check_V()`。有效读数分为偏低、一般和充足三档，缺失读数单独处理。 |
+| <a href="./06-exceptions-and-cleanup/index" target="_blank">1.6 状态与异常清理</a> | 读取设备状态并处理中断和异常 | 捕获键盘中断和 SDK 异常，在 `finally` 中调用 `robot.close()` 关闭连接。 |
+| <a href="./07-class-and-with/index" target="_blank">1.7 电机与类</a> | 比较两种电机停机代码的写法 | 两次均下发相同的前进指令。第一次在指令前后直接调用 `stop()`，第二次由 `SafeMotors` 在进入和退出 `with` 代码块时调用 `stop()`。 |
+| <a href="./08-servo-move/index" target="_blank">1.8 舵机移动</a> | 控制两路舵机转动并回正 | 分三次设置舵机角度，用 `time.monotonic()` 计算从首次下发指令到最后一次等待结束的总耗时。 |
