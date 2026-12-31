@@ -8,18 +8,17 @@ import { loopsAndLists } from "/cn/ai-vision-robot/snippets/code/01-03-loops-and
 
 ## 前置条件
 
-- Robot 通信正常（参考 <a href="../01-connect-wifi/index" target="_blank">1.1</a>，能打印出设备 ID）
-- 连接方式沿用 1.1：用配套键鼠在树莓派屏幕上打开终端运行。
+- 按 <a href="../01-connect-wifi/index" target="_blank">1.1 连接 Robot</a> 确认终端能正常显示设备 ID。
 
 ## 关键函数
 
 | 函数 / 语法 | 说明 |
 | --- | --- |
-| `robot.line_tracker()` | 读五路循迹；车底并排 5 个红外探头看地上黑线 |
-| `for i in range(10)` | 计数循环，重复 10 轮 |
-| `for row in rows` | 遍历列表，逐个取出每轮记录 |
-| `rows.append(...)` | 把每轮结果存进列表，攒起来最后一起看 |
-| `time.sleep(0.3)` | 让程序在这个位置等 0.3 秒，本程序就是每隔 0.3 读一次 |
+| `robot.line_tracker()` | 读取五路循迹传感器的检测结果。`is_detected` 中的每个值对应一路传感器是否检测到黑线。 |
+| `for … in range(…)` | 按设定次数重复读取循迹数据。 |
+| `rows.append(…)` | 仅在读数有效时，将本轮五路检测结果作为一行追加到列表。 |
+| `time.sleep(…)` | 每轮读取后暂停一段时间，控制采样间隔。 |
+| `for row in rows` | 按记录顺序逐行输出有效数据。 |
 
 ## 完整示例
 
@@ -30,11 +29,11 @@ import { loopsAndLists } from "/cn/ai-vision-robot/snippets/code/01-03-loops-and
 
     <CodeFold
       docs={[
-      { label: "main", doc: "先看一次五路读数结构\n循环 10 轮存进列表\n最后逐轮打印" },
-      { label: "robot.line_tracker", doc: "读五路循迹数据\nTrue 表示探头压在黑线上" },
-      { label: "for", doc: "两种循环：\nfor i in range(10) 计数循环\nfor row in rows 遍历列表" },
-      { label: "rows.append", doc: "把这一轮的 is_detected\n追加到列表末尾" },
-      { label: "time.sleep", doc: "在这个位置等 0.3 秒\n每隔 0.3 读一次" },
+      { label: "main", doc: "显示循迹数据结构，再循环采样并输出有效记录。" },
+      { label: "robot.line_tracker", doc: "读取五路检测结果，True 表示检测到黑线。" },
+      { label: "for", doc: "第一个循环重复采样，第二个循环遍历已保存的记录。" },
+      { label: "rows.append", doc: "将本轮有效的五路检测结果追加到列表。" },
+      { label: "time.sleep", doc: "在每轮采样后暂停程序。" },
       ]}
       {...loopsAndLists}
     />

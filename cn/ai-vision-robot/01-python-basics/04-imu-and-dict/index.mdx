@@ -8,18 +8,15 @@ import { imuAndDict } from "/cn/ai-vision-robot/snippets/code/01-04-imu-and-dict
 
 ## 前置条件
 
-- Robot 通信正常（参考 <a href="../01-connect-wifi/index" target="_blank">1.1</a>，能打印出设备 ID）
-- 连接方式沿用 1.1：用配套键鼠在树莓派屏幕上打开终端运行。
+- 按 <a href="../01-connect-wifi/index" target="_blank">1.1 连接 Robot</a> 确认终端能正常显示设备 ID。
 
 ## 关键函数
 
 | 函数 / 语法 | 说明 |
 | --- | --- |
-| `robot.imu(max_age=0.5)` | 读一次 IMU（惯性测量单元），一次取回加速度、角速度和姿态；只读传感器，不用先拿控制权 |
-| `{键: 值, ...}` | 字典：用键名把同一来源、不同含义的三组数据装在一起，取的时候按名字取 |
-| `imu_data.items()` | 一次取出字典里的每个「键 + 值」，配合 `for` 逐个打印 |
-
-IMU 的英文全称是 Inertial Measurement Unit，即惯性测量单元：靠加速度计和陀螺仪感知机器人自身的姿态变化。
+| `robot.imu(max_age=0.5)` | 读取惯性测量单元（IMU）的加速度、角速度和姿态。`max_age` 指定可接受的最大数据年龄，单位为秒。 |
+| `imu_data` | 以数据名称为键、对应的测量结果为值，构建字典。 |
+| `imu_data.items()` | 遍历字典中的名称和测量结果。结果为 `None` 时，程序输出 `unavailable`。 |
 
 ## 完整示例
 
@@ -30,10 +27,10 @@ IMU 的英文全称是 Inertial Measurement Unit，即惯性测量单元：靠�
 
     <CodeFold
       docs={[
-      { label: "main", doc: "连接后读一次 IMU\n把加速度、角速度、姿态装进字典\n再按名字逐项打印" },
-      { label: "robot.imu", doc: "读一次 IMU 数据\n返回加速度、角速度和姿态\n只读，不用拿控制权" },
-      { label: "imu_data", doc: "用字典把三组数据装在一起\n键是名字，值是数据\n取的时候按名字取" },
-      { label: "items", doc: "遍历字典\n每次拿到键和值\n值是 None 时提示不可用" },
+      { label: "main", doc: "读取 IMU 数据并按名称输出各项测量结果。" },
+      { label: "robot.imu", doc: "读取加速度、角速度和姿态，限制可接受的数据年龄。" },
+      { label: "imu_data", doc: "以数据名称为键、测量结果为值构建字典。" },
+      { label: "items", doc: "遍历键值对，值为 None 时显示 unavailable。" },
       ]}
       {...imuAndDict}
     />

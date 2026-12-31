@@ -8,15 +8,14 @@ import { variablesAndConditions } from "/cn/ai-vision-robot/snippets/code/01-02-
 
 ## 前置条件
 
-- Robot 通信正常（参考 <a href="../01-connect-wifi/index" target="_blank">1.1</a>，能打印出设备 ID）
-- 连接方式沿用 1.1：用配套键鼠在树莓派屏幕上打开终端运行。
+- 按 <a href="../01-connect-wifi/index" target="_blank">1.1 连接 Robot</a> 确认终端能正常显示设备 ID。
 
 ## 关键函数
 
 | 函数 / 语法 | 说明 |
 | --- | --- |
-| `robot.ultrasonic()` | 读一次超声波距离；超声波像蝙蝠发声音听回声，算出前方障碍物有多远 |
-| `if / elif / else` | 按条件分成三档，依次判断，命中一个就停 |
+| `robot.ultrasonic()` | 读取超声波测距数据，包括距离、传感器状态、读数有效性和数据年龄。 |
+| `if / elif / else` | 先检查 `valid`。读数无效时输出“未知”，有效时将距离与阈值比较，输出“过近”或“正常”。 |
 
 ## 完整示例
 
@@ -27,9 +26,9 @@ import { variablesAndConditions } from "/cn/ai-vision-robot/snippets/code/01-02-
 
     <CodeFold
       docs={[
-      { label: "main", doc: "连接后读一次距离\n先原样打印返回结构\n再按 valid 和 distance 分三档" },
-      { label: "robot.ultrasonic", doc: "读一次超声波数据\n返回 distance、state 等字段" },
-      { label: "if", doc: "先查 valid 再判断距离\n无效读数没有 distance 可用" },
+      { label: "main", doc: "输出测距数据，再根据有效性和距离判断结果。" },
+      { label: "robot.ultrasonic", doc: "读取距离、状态、有效性和数据年龄。" },
+      { label: "if", doc: "先检查 valid，仅在读数有效时比较距离与阈值。" },
       ]}
       {...variablesAndConditions}
     />

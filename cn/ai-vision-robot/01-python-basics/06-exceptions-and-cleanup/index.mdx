@@ -8,19 +8,17 @@ import { exceptionsAndCleanup } from "/cn/ai-vision-robot/snippets/code/01-06-ex
 
 ## 前置条件
 
-- Robot 通信正常（参考 <a href="../01-connect-wifi/index" target="_blank">1.1</a>，能打印出设备 ID）
-- 连接方式沿用 1.1：用配套键鼠在树莓派屏幕上打开终端运行。
+- 按 <a href="../01-connect-wifi/index" target="_blank">1.1 连接 Robot</a> 确认终端能正常显示设备 ID。
 
 ## 关键函数
 
 | 函数 / 语法 | 说明 |
 | --- | --- |
-| `robot.status()` | 读一次状态包，里面 8 个字段 |
-| `robot.close()` | 手动收尾，释放连接 |
-| `try / except / finally` | 三种收尾：出错接住、最后一定执行 |
-| `except KeyboardInterrupt` | Ctrl-C 也是一种异常，可以接住 |
-
-这里故意不用 `with`（1.1 那种自动收尾写法），改成手动 `try/finally`——为了看见 `finally` 存在的理由：不管程序怎么结束（跑完、被打断、出错），`finally` 里的代码一定会执行。`with` 的机制 1.7 讲。
+| `read_status(robot)` | 调用 `robot.status()` 读取设备状态，输出设备编号、控制权、急停和故障等信息。 |
+| `try` | 连接成功后，在此代码块中循环读取设备状态。 |
+| `except KeyboardInterrupt` | 处理按下 `Ctrl+C` 触发的中断。 |
+| `except pm.lite.LiteError` | 捕获读取状态时出现的 SDK 异常，输出错误信息。 |
+| `finally` | 正常结束或因中断、异常退出读取循环时，调用 `robot.close()` 关闭连接。 |
 
 ## 完整示例
 
@@ -31,10 +29,10 @@ import { exceptionsAndCleanup } from "/cn/ai-vision-robot/snippets/code/01-06-ex
 
     <CodeFold
       docs={[
-      { label: "read_status", doc: "读一次状态\n把整包 8 个字段全打出来" },
-      { label: "main", doc: "连上后每秒读一次\n不用 with，手动收尾\nCtrl-C 和通信中断都干净退出" },
-      { label: "except KeyboardInterrupt", doc: "Ctrl-C 也是异常\n接住它打印一句" },
-      { label: "finally", doc: "不管上面怎么结束\n这里都会执行\nrobot.close() 一定被调到" },
+      { label: "read_status", doc: "读取并输出设备状态、控制权、急停和故障等信息。" },
+      { label: "main", doc: "循环读取状态，处理中断和 SDK 异常，最后关闭连接。" },
+      { label: "except KeyboardInterrupt", doc: "处理 Ctrl+C 触发的键盘中断。" },
+      { label: "finally", doc: "结束读取或因异常退出时调用 robot.close()。" },
       ]}
       {...exceptionsAndCleanup}
     />

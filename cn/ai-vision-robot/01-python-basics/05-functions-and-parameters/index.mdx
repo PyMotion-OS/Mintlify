@@ -8,15 +8,15 @@ import { functionsAndParameters } from "/cn/ai-vision-robot/snippets/code/01-05-
 
 ## 前置条件
 
-- Robot 通信正常（参考 <a href="../01-connect-wifi/index" target="_blank">1.1</a>，能打印出设备 ID）
-- 连接方式沿用 1.1：用配套键鼠在树莓派屏幕上打开终端运行。
+- 按 <a href="../01-connect-wifi/index" target="_blank">1.1 连接 Robot</a> 确认终端能正常显示设备 ID。
 
 ## 关键函数
 
 | 函数 / 语法 | 说明 |
 | --- | --- |
-| `robot.power()` | 读一次电源数据 |
-| `def check_V(V)` | 自定义函数：把判断逻辑装进函数反复用，主流程只剩「读数 + 调用」 |
+| `robot.power()` | 读取电源信息，通过 `voltage` 获取电池电压，单位为伏特。 |
+| `def check_V(V, low, full)` | 定义电压判断函数。`V` 为实测电压，`low` 和 `full` 分别为告警电压和标称电压。 |
+| `check_V(power_data.voltage, LOW, FULL)` | 传入电压和两个阈值，输出“偏低”“一般”或“充足”。电压为 `None` 时提示无法读取。 |
 
 ## 完整示例
 
@@ -27,9 +27,9 @@ import { functionsAndParameters } from "/cn/ai-vision-robot/snippets/code/01-05-
 
     <CodeFold
       docs={[
-      { label: "check_V", doc: "只管判断电压属于哪一档\n读不到时 V 是 None\n直接打印结论" },
-      { label: "main", doc: "连读三次电压\n每读一次立刻调用 check_V 判一次" },
-      { label: "def", doc: "自定义函数\n把判断逻辑装进去\n后面只用名字调用" },
+      { label: "check_V", doc: "根据两个电压阈值判断电压水平，单独处理缺失读数。" },
+      { label: "main", doc: "每次读取电源信息后，将电压和两个阈值传入 check_V。" },
+      { label: "def", doc: "定义函数并声明参数 V、low 和 full。" },
       ]}
       {...functionsAndParameters}
     />

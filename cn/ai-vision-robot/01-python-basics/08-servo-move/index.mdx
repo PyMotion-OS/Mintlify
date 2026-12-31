@@ -8,15 +8,16 @@ import { servoMove } from "/cn/ai-vision-robot/snippets/code/01-08-servo-move.js
 
 ## 前置条件
 
-- Robot 通信正常（参考 <a href="../01-connect-wifi/index" target="_blank">1.1</a>，能打印出设备 ID）
-- 连接方式沿用 1.1：用配套键鼠在树莓派屏幕上打开终端运行。
+- 按 <a href="../01-connect-wifi/index" target="_blank">1.1 连接 Robot</a> 确认终端能正常显示设备 ID。
 
 ## 关键函数
 
 | 函数 / 语法 | 说明 |
 | --- | --- |
-| `robot.pwm_servos.move_to({端口: 角度, ...})` | 批量发角度，PWM 舵机按角度定位 |
-| `time.monotonic()` | 只增不减的时钟，适合算耗时 |
+| `with robot.control()` | 申请控制权后执行舵机指令，退出代码块时释放控制权。 |
+| `robot.pwm_servos.move_to(…)` | 按端口指定俯仰和水平舵机的目标角度，控制云台转动并分步回正。 |
+| `time.sleep(…)` | 下发指令后暂停程序，为舵机转动预留时间。 |
+| `time.monotonic()` | 用结束时刻减去起始时刻，得到包含各次等待时间的程序耗时。 |
 
 ## 完整示例
 
@@ -27,9 +28,9 @@ import { servoMove } from "/cn/ai-vision-robot/snippets/code/01-08-servo-move.js
 
     <CodeFold
       docs={[
-      { label: "main", doc: "三个角度依次转过去\n每次 sleep 等转完\n最后打印脚本耗时" },
-      { label: "move_to", doc: "批量发目标角度\n舵机自己转过去\n不会汇报到位" },
-      { label: "time.monotonic", doc: "只增不减的时钟\n适合算一段动作耗时" },
+      { label: "main", doc: "依次设置两路舵机角度，记录包含等待时间的程序耗时。" },
+      { label: "move_to", doc: "按端口设置舵机目标角度，不返回到位反馈。" },
+      { label: "time.monotonic", doc: "两次读数之差为程序经过的时间。" },
       ]}
       {...servoMove}
     />
@@ -38,7 +39,7 @@ import { servoMove } from "/cn/ai-vision-robot/snippets/code/01-08-servo-move.js
   <Tab title="结果预览">
 
     ```text
-    脚本耗时: 0.73 秒
+    脚本耗时: <实际耗时> 秒
     ```
 
     <div style={{ display: 'flex', justifyContent: 'center' }}>

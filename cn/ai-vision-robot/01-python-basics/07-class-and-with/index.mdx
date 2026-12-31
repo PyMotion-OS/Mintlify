@@ -8,20 +8,19 @@ import { classAndWith } from "/cn/ai-vision-robot/snippets/code/01-07-class-and-
 
 ## 前置条件
 
-- Robot 通信正常（参考 <a href="../01-connect-wifi/index" target="_blank">1.1</a>，能打印出设备 ID）
-- 连接方式沿用 1.1：用配套键鼠在树莓派屏幕上打开终端运行。
-- 机器人架空（轮子离地）或前方留出至少 1 米空地
+- 按 <a href="../01-connect-wifi/index" target="_blank">1.1 连接 Robot</a> 确认终端能正常显示设备 ID。
+- 机器人架空（轮子离地）或前方留出至少 1 米空地。
 
 ## 关键函数
 
 | 函数 / 语法 | 说明 |
 | --- | --- |
-| `with robot.control()` | 先拿控制权再动作，防止两个程序同时指挥 |
-| `robot.motors.set_speeds({端口: 转速}, duration)` | 给电机发转速，`duration` 秒后自动停 |
-| `robot.motors.stop()` | 立即停止所有电机 |
-| `class / __init__ / __enter__ / __exit__` | 自定义类，实现 1.1 同款 `with` 协议 |
-
-这里回答「为什么要写类」：1.1 的 `with` 不是魔法，它是一种约定——进的时候做什么、出的时候做什么。`SafeMotors` 把同样的约定套在电机上，进出自动停，忘不了。
+| `with robot.control()` | 进入代码块时申请控制权，退出时释放控制权。 |
+| `robot.motors.set_speeds(…)` | 按端口设置左右轮转速，`duration` 指定指令的有效时间，单位为秒。 |
+| `robot.motors.stop()` | 向所有电机发送停止指令。 |
+| `class SafeMotors` | 定义电机管理类，在 `__init__` 中保存机器人电机组的引用。 |
+| `__enter__()` | 进入 `with SafeMotors(robot) as motors` 代码块时，先发送停止指令，再返回电机组供 `motors` 使用。 |
+| `__exit__(…)` | 正常退出代码块或因异常退出时，再次发送停止指令。 |
 
 ## 完整示例
 
@@ -32,12 +31,12 @@ import { classAndWith } from "/cn/ai-vision-robot/snippets/code/01-07-class-and-
 
     <CodeFold
       docs={[
-      { label: "SafeMotors", doc: "两路电机的包装\n进 with 停一次\n出 with 再停一次" },
-      { label: "__init__", doc: "创建对象时执行\n把电机组记下来" },
-      { label: "__enter__", doc: "进 with 时执行\n先停一次再把电机组交给 as 后的名字" },
-      { label: "__exit__", doc: "出 with 时执行\n停一次电机\n三个参数 Python 自动传" },
-      { label: "main", doc: "同一个动作写两遍\n写法一自己写 stop\n写法二交给 SafeMotors" },
-      { label: "robot.control", doc: "先拿控制权\n电机动作必须包在它里面" },
+      { label: "SafeMotors", doc: "在进入和退出 with 代码块时发送电机停止指令。" },
+      { label: "__init__", doc: "保存机器人电机组的引用。" },
+      { label: "__enter__", doc: "先发送停止指令，再返回电机组。" },
+      { label: "__exit__", doc: "退出代码块时再次发送停止指令。" },
+      { label: "main", doc: "对比直接调用 stop() 和通过 SafeMotors 管理电机启停的写法。" },
+      { label: "robot.control", doc: "申请控制权，在代码块内控制电机。" },
       ]}
       {...classAndWith}
     />

@@ -8,13 +8,15 @@ import { connectWifi } from "/cn/ai-vision-robot/snippets/code/01-01-connect-wif
 
 ## 前置条件
 
-- 已完成 <a href="../../remote-ssh-usb/index" target="_blank">快速上手</a>，课程文件、SDK 与 Python 运行环境出厂已预置，用配套键鼠打开终端即可运行。
+- 已完成 <a href="../../remote-ssh-usb/index" target="_blank">快速上手</a>。
 
 ## 关键函数
 
-| 函数 | 说明 |
+| 函数 / 语法 | 说明 |
 | --- | --- |
-| `pm.lite.connect()` | 建立连接，返回机器人对象；配 `with` 用完自动断开 |
+| `pm.lite.connect()` | 建立与机器人的连接，返回机器人对象。 |
+| `with pm.lite.connect() as robot` | 在代码块内通过 `robot` 读取设备信息，退出代码块时关闭连接。 |
+| `print(f"…")` | 将版本号、设备编号和传输方式等信息按指定格式输出。 |
 
 ## 完整示例
 
@@ -25,8 +27,8 @@ import { connectWifi } from "/cn/ai-vision-robot/snippets/code/01-01-connect-wif
 
     <CodeFold
       docs={[
-      { label: "main", doc: "入口\n├─ 打印 Python 与 SDK 版本\n├─ 连接机器人、读设备信息\n└─ 失败时 LiteError 报告原因" },
-      { label: "pm.lite.connect", doc: "建立连接，返回机器人对象\n配 with 用完自动断开" },
+      { label: "main", doc: "输出 Python 和 SDK 版本，连接机器人并读取设备信息。" },
+      { label: "pm.lite.connect", doc: "建立机器人连接。退出 with 代码块时关闭连接。" },
       ]}
       {...connectWifi}
     />
@@ -49,7 +51,7 @@ import { connectWifi } from "/cn/ai-vision-robot/snippets/code/01-01-connect-wif
 
 ### 运行方式
 
-课程文件出厂已预置在树莓派 `~/Desktop/robot/lessons`，用配套键鼠在树莓派屏幕上打开终端，在该目录直接运行即可；路径可用 `Tab` 逐步补全：
+在 `~/Desktop/robot/lessons` 目录下执行以下命令。输入路径时可按 `Tab` 键补全。
 
 ```bash
 python 01_python_basics/01_connect_pymotion.py
@@ -61,5 +63,3 @@ python 01_python_basics/01_connect_pymotion.py
 | --- | --- | --- | --- |
 | `robot.connection.device_id` | str | 由设备决定 | 设备唯一编号，多台设备同时连接时靠它区分 |
 | `robot.connection.transport` | str | `"usb"` | 实际生效的连接方式，以输出结果为准 |
-
-树莓派与控制器出厂已完成连接，无需配置环境或 Token。
