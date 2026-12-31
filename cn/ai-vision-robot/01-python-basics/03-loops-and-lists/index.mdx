@@ -74,7 +74,8 @@ python 01_python_basics/03_loops_and_lists.py
 
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
-| `tracker_line_data.is_detected` | 元组 | 5 个 `True` / `False` | 五路探头是否压到黑线，依次对应车底从左到右 5 个探头 |
-| `tracker_line_data.state` | str | `valid` / 其他 | 数据状态 |
-| `tracker_line_data.valid` | bool | `True` / `False` | 有效才存进列表 |
-| `tracker_line_data.age` | float | 秒 | 数据有多旧 |
+| `tracker_line_data.is_detected` | tuple | 五个布尔值 | 每个值对应一路传感器。`True` 表示检测到黑线，`False` 表示未检测到黑线。 |
+| `tracker_line_data.valid` | bool | `True` / `False` | 仅在该值为 `True` 时保存本轮检测结果。 |
+| `tracker_line_data.state` | str | 示例 `"valid"` | 本次循迹数据的状态。 |
+| `tracker_line_data.age` | float | 单位 s | 从采集到读取经过的时间。 |
+| `rows` | list | 初始值 `[]` | 按采样顺序保存有效记录，每行包含五路检测结果。 |

@@ -59,10 +59,8 @@ python 01_python_basics/04_imu_and_dict.py
 
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
-| `max_age` | float | 默认 0.5，范围 0～10 秒 | 允许的最大数据年龄，超过就重新读 |
-| `imu.acceleration` | x、y、z | mm/s² | 三轴加速度 |
-| `imu.angular_velocity` | x、y、z | rad/s | 三轴角速度 |
-| `imu.orientation` | roll、pitch | 度 | 横滚角与俯仰角 |
-| `imu.valid` | bool | `True` / `False` | 读数是否有效，仅 `True` 时数据可用于控制 |
-| `imu.state` | str | `valid` / `stale` / `unavailable` / `error` | 数据状态 |
-| `imu.age` | float / None | 秒 | 数据有多旧，未知时为 `None` |
+| `imu.acceleration` | 三轴数据或 None | 单位 mm/s² | 沿 x、y、z 轴的加速度。 |
+| `imu.angular_velocity` | 三轴数据或 None | 单位 rad/s | 绕 x、y、z 轴的角速度。 |
+| `imu.orientation` | 姿态数据或 None | 单位 ° | 横滚角（roll）和俯仰角（pitch）。 |
+
+某组数据为 `None` 时，程序将该项显示为 `unavailable`。

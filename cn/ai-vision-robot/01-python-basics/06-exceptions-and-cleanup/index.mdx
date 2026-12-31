@@ -67,11 +67,11 @@ python 01_python_basics/06_exceptions_and_cleanup.py
 
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
-| `status.device_id` | str | 由设备决定 | 设备唯一编号 |
-| `status.state` | str | `IDLE` / 其他 | 设备当前状态 |
-| `status.lease_active` | bool | `True` / `False` | 是否持有控制权，1.7 会用到 |
-| `status.estop_latched` | bool | `True` / `False` | 急停是否锁存，按下会一直锁着 |
-| `status.estop_reason` | str | 空串 / 原因 | 急停原因，没触发是空字符串 |
-| `status.fault_latched` | bool | `True` / `False` | 故障是否锁存 |
-| `status.fault_reason` | str | 空串 / 原因 | 故障原因 |
-| `status.age` | float | 秒 | 数据有多旧 |
+| `status.device_id` | str | 由设备返回 | 当前连接的设备编号。 |
+| `status.state` | str | 示例 `"IDLE"` | 设备运行状态，`"IDLE"` 表示空闲。 |
+| `status.lease_active` | bool | `True` / `False` | 表示设备控制权是否处于有效期内。 |
+| `status.estop_latched` | bool | `True` / `False` | 为 `True` 时，设备处于急停锁存状态。 |
+| `status.estop_reason` | str | 原因文本或空字符串 | 记录触发急停的原因。 |
+| `status.fault_latched` | bool | `True` / `False` | 为 `True` 时，设备处于故障锁存状态。 |
+| `status.fault_reason` | str | 原因文本或空字符串 | 记录故障原因。 |
+| `status.age` | float | 单位 s | 从生成状态数据到读取经过的时间。 |

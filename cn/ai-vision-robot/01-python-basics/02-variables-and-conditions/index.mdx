@@ -60,8 +60,10 @@ python 01_python_basics/02_variables_and_conditions.py
 
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
-| `ultrasonic_data.distance` | float | 毫米 | 前方障碍物距离，无效读数时为 `None` |
-| `ultrasonic_data.state` | str | `valid` / 其他 | 数据状态，无效时用它说明原因 |
-| `ultrasonic_data.valid` | bool | `True` / `False` | 先判它再判 `distance` |
-| `ultrasonic_data.age` | float | 秒 | 数据有多旧 |
-| `STOP` | int | 本例 200 | 判断阈值，毫米；改小更灵敏，改大更迟钝 |
+| `STOP` | int | 本例 200 mm | 有效距离小于该值时显示“过近”，等于或大于该值时显示“正常”。调大阈值会扩大“过近”的判定范围。 |
+| `ultrasonic_data.distance` | float 或 None | 单位 mm | 前方障碍物的距离。读数无效时不参与比较。 |
+| `ultrasonic_data.valid` | bool | `True` / `False` | 表示距离是否有效。为 `False` 时输出“未知”。 |
+| `ultrasonic_data.state` | str | 示例 `"valid"` | 测距数据的状态。读数无效时，程序同时输出该状态。 |
+| `ultrasonic_data.age` | float | 单位 s | 从采集到读取经过的时间。 |
+
+本例程仅输出距离判断结果，不会向电机发送停止指令。
