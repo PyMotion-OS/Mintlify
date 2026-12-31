@@ -1,17 +1,28 @@
 ---
 title: "Robot 与 Python 基础"
-description: "通过设备连接、传感器数据读取和电机、舵机控制，学习 Python 基础语法。"
+description: "结合机器人传感器和执行器的使用，学习 Python 基础语法。"
 ---
+
+## 模块目标
+
+- 建立机器人连接，查看设备信息，处理程序中断和通信异常。
+- 运用条件判断、循环、列表和字典，筛选、记录和整理传感器数据。
+- 用函数封装电压判断逻辑，用类管理电机启停，按顺序控制云台舵机。
 
 ## 例程顺序
 
-| 例程 | 内容 | 实现方式 |
+| 例程 | 学习内容 | 实现功能 |
 | --- | --- | --- |
-| <a href="./01-connect-wifi/index" target="_blank">1.1 连接 Robot</a> | 连接机器人，查看运行环境和设备信息 | 输出 Python 和 SDK 版本，调用 `pm.lite.connect()` 建立连接，读取设备编号和传输方式。 |
-| <a href="./02-variables-and-conditions/index" target="_blank">1.2 超声波测距</a> | 判断前方物体是否过近 | 用 `if/elif/else` 检查读数有效性并比较距离与阈值，输出“未知”“过近”或“正常”。 |
-| <a href="./03-loops-and-lists/index" target="_blank">1.3 循迹与循环</a> | 记录五路循迹传感器的检测结果 | 用 `for` 循环采样 10 次，仅将有效的五路检测结果存入列表，最后逐行输出。 |
-| <a href="./04-imu-and-dict/index" target="_blank">1.4 IMU 与字典</a> | 读取加速度、角速度和姿态 | 将三组数据存入字典，遍历键值对，缺失的数据标记为 `unavailable`。 |
-| <a href="./05-functions-and-parameters/index" target="_blank">1.5 电压与函数</a> | 判断电池电压水平 | 将电压和两个阈值传入 `check_V()`。有效读数分为偏低、一般和充足三档，缺失读数单独处理。 |
-| <a href="./06-exceptions-and-cleanup/index" target="_blank">1.6 状态与异常清理</a> | 读取设备状态并处理中断和异常 | 捕获键盘中断和 SDK 异常，在 `finally` 中调用 `robot.close()` 关闭连接。 |
-| <a href="./07-class-and-with/index" target="_blank">1.7 电机与类</a> | 比较两种电机停机代码的写法 | 两次均下发相同的前进指令。第一次在指令前后直接调用 `stop()`，第二次由 `SafeMotors` 在进入和退出 `with` 代码块时调用 `stop()`。 |
-| <a href="./08-servo-move/index" target="_blank">1.8 舵机移动</a> | 控制两路舵机转动并回正 | 分三次设置舵机角度，用 `time.monotonic()` 计算从首次下发指令到最后一次等待结束的总耗时。 |
+| <a href="./01-connect-wifi/index" target="_blank">1.1 连接 Robot</a> | 模块导入与格式化输出 | 连接机器人，查看 Python 和 SDK 版本、设备编号及传输方式。 |
+| <a href="./02-variables-and-conditions/index" target="_blank">1.2 超声波测距</a> | 变量与条件判断（`if`、`elif`、`else`） | 判断前方物体是否过近，读数无效时显示“未知”。 |
+| <a href="./03-loops-and-lists/index" target="_blank">1.3 循迹与循环</a> | `for` 循环与列表 | 连续读取五路循迹信号，记录并输出有效的检测结果。 |
+| <a href="./04-imu-and-dict/index" target="_blank">1.4 IMU 与字典</a> | 字典与键值对遍历 | 分类显示加速度、角速度和姿态，标明缺失的数据。 |
+| <a href="./05-functions-and-parameters/index" target="_blank">1.5 电压与函数</a> | 函数定义与参数传递 | 根据设定的阈值判断电池电压水平，单独提示读数缺失的情况。 |
+| <a href="./06-exceptions-and-cleanup/index" target="_blank">1.6 状态与异常清理</a> | 异常处理（`try`、`except`、`finally`） | 连续读取设备状态，在正常结束、手动中断或发生通信异常时关闭连接。 |
+| <a href="./07-class-and-with/index" target="_blank">1.7 电机与类</a> | 类（`class`）与 `with` 语句 | 控制小车前进，对比直接调用停机方法与通过类自动停机的写法。 |
+| <a href="./08-servo-move/index" target="_blank">1.8 舵机移动</a> | 延时与计时 | 控制云台俯仰和水平转动，分步回正，记录包含等待时间的总耗时。 |
+
+## 学习建议
+
+- 对照 1.2 和 1.3，观察无效读数的处理方式。测距例程会显示“未知”，循迹例程只保存有效记录。
+- 对照 1.6 和 1.7，区分关闭连接与停止电机。前者在 `finally` 中关闭连接，后者由电机控制类在退出 `with` 代码块时发送停机指令。
