@@ -1,6 +1,8 @@
 /* AI Vision Robot lesson tables */
 .robot-reference {
   container-type: inline-size;
+  /* Scroll only when the content still exceeds the available width. */
+  overflow-x: auto;
   min-width: 0;
   max-width: 100%;
 }
