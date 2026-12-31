@@ -22,7 +22,9 @@ import { realtimeDataQueue } from "/cn/ai-vision-robot/snippets/code/02-03-realt
 
 </div>
 
-以超声波为例，程序调用 `session.data.read(timeout=1.0, source="ultrasonic", mode="latest")`，随后将 `source` 依次改为 `"line_tracker"` 和 `"imu"`。每次调用独立等待，三次读取完成后，只要有一次返回 `None`，程序就会抛出 `TimeoutError`。
+程序先调用 `session.data.read(timeout=1.0, source="ultrasonic", mode="latest")` 读取最新的超声波事件，再将 `source` 依次设为 `"line_tracker"` 和 `"imu"`，分别读取最新的五路循迹和 IMU 事件。
+
+每次读取最多等待 1 秒，超时返回 `None`。三次读取结束后，若任一结果为 `None`，程序会抛出 `TimeoutError`。
 
 ## 完整示例
 

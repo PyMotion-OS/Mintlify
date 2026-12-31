@@ -19,7 +19,7 @@ import { differentialDrive } from "/cn/ai-vision-robot/snippets/code/02-04-diffe
 | 函数 / 语法 | 说明 |
 | --- | --- |
 | `vw_to_rpm(v, w)` | 根据线速度、角速度、轮距和轮半径计算左右轮转速 |
-| `limit_rpm(left, right)` | 任一车轮超出转速上限时，按相同比例降低两轮转速，再分别取整 |
+| `limit_rpm(left, right)` | 任一车轮的转速绝对值超过 `MAX_RPM` 时，按相同比例降低两轮转速，再分别取整 |
 | `drive(commands, v, w, valid_for=0.35)` | 接收线速度和角速度，向左右轮发送速度指令，并返回两轮目标转速 |
 | `session.commands.motor_speeds.stop()` | 结束当前动作，停止两侧电机 |
 
@@ -82,7 +82,6 @@ python 02_realtime_motion/12_differential_drive/12_differential_drive.py
 | `W` | int | 60°/s | 转向角速度的设定值，左转取正，右转取负 |
 | `R` | float | 33.3 mm | 车轮半径 |
 | `D` | float | 172.0 mm | 左右轮的轮距 |
-| `MAX_RPM` | int | 60 转/分钟 | 单轮转速绝对值的上限 |
 | `valid_for` | float | 默认 0.35 s | 速度指令有效期，本次调用设为 1.7 s，程序等待 1.5 s 后主动停机 |
 
 </div>

@@ -19,7 +19,7 @@ import { motorSpeed } from "/cn/ai-vision-robot/snippets/code/02-01-motor-speed.
 | --- | --- |
 | `robot.control()` | 申请设备控制权，退出代码块时释放控制权 |
 | `robot.realtime.open(…)` | 通过 `command_targets` 指定接收速度指令的电机端口 |
-| `min()`、`max()` | 将目标转速限制在正反转允许的范围内 |
+| `min()`、`max()` | 将 `RPM` 限制在允许范围内，正转和反转时使用符号相反的转速 |
 | `session.commands.motor_speeds.write(…)` | 向指定端口写入目标转速，并设置指令有效期 |
 | `session.commands.motor_speeds.stop()` | 在当前速度指令到期前主动停止电机 |
 
@@ -79,7 +79,6 @@ python 02_realtime_motion/09_motor_speed/09_motor_speed.py
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
 | `PORT_MOTOR` | int | 4 | 目标电机端口，3 对应左轮 M3，4 对应右轮 M4 |
-| `RPM` | int | 30 转/分钟 | 设定转速，程序先发送限幅后的转速，再发送其相反数 |
 | `MAX_RPM` | int | 60 转/分钟 | 限制转速的绝对值 |
 | `command_targets` | dict | 单轮电机 | 指定速度指令通道和对应端口 |
 | `valid_for` | float | 1.0 s、2.0 s | 正转与反转指令的有效期，未更新的速度指令到期后电机停止 |
