@@ -1,6 +1,6 @@
 ---
 title: "6.6 人脸录入与特征比对"
-description: "用 SFace 提取 128 个特征，比较两张脸是不是同一个人"
+description: "比对两张人脸，保存第一张照片的特征和登记代号。"
 ---
 
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
@@ -9,21 +9,22 @@ import { faceTools } from "/cn/ai-vision-robot/snippets/code/06-06-face-feature-
 
 ## 前置条件
 
-- 本页 data 目录放两张肖像 `face_sample.png`、`face_sample_2.png`
-- 本节复用 6.4 的 `face_tools.py`（补上质量检查与合格人脸获取）
+- 将两张获授权的人像照片放入本课的 `data` 目录，分别命名为 `face_sample.png` 和 `face_sample_2.png`。
+- 本节复用 6.4 的 `face_tools.py`。
 
 ## 关键函数
 
-| 函数 / 语法 | 说明 |
+<div className="robot-reference">
+
+| 函数 | 说明 |
 | --- | --- |
-| `cv2.FaceRecognizerSF.create(...)` | OpenCV 自带 SFace 特征模型入口 |
-| `recognizer.alignCrop(image, raw_face)` | 按五个关键点摆正并裁剪人脸 |
-| `recognizer.feature(aligned_face)` | 提取一行 128 个特征数值 |
-| `recognizer.match(...)` | 余弦相似度比较两组特征 |
+| `get_face_feature(…)` | 按关键点对齐人脸，提取 128 维特征 |
+| `compare_face_features(…)` | 计算两组特征的余弦相似度 |
+| `save_feature_file(…)` | 将登记代号和第一张照片的特征写入文件 |
+
+</div>
 
 ## 完整示例
-
-代码比较长，可以按住 Ctrl 滚动鼠标滚轮左右查看。
 
 <Tabs>
   <Tab title="face_feature_comparison.py">
@@ -31,9 +32,9 @@ import { faceTools } from "/cn/ai-vision-robot/snippets/code/06-06-face-feature-
         <CodeFold
           docs={[
             { label: "create_face_recognizer", doc: "读取本地 SFace 文件，并返回 OpenCV 人脸特征模型" },
-            { label: "get_face_feature", doc: "检测一张质量合格的人脸，完成对齐，再返回 SFace 提取的 128 个特征" },
-            { label: "compare_face_features", doc: "用 SFace 比较两组人脸特征，返回余弦相似度" },
-            { label: "save_feature_file", doc: "把匿名代号和对应人脸特征保存为本地 NPZ 文件" },
+            { label: "get_face_feature", doc: "按关键点对齐人脸，提取 128 维特征" },
+            { label: "compare_face_features", doc: "计算两组特征的余弦相似度" },
+            { label: "save_feature_file", doc: "将登记代号和第一张照片的特征写入文件" },
           ]}
   {...faceFeatureComparison}
         />
@@ -54,13 +55,7 @@ import { faceTools } from "/cn/ai-vision-robot/snippets/code/06-06-face-feature-
   </Tab>
   <Tab title="结果预览">
 
-    ```text
-    特征数量: 128
-    余弦相似度: 0.781
-    匹配结果: 同一个人
-    登记代号: user01
-    特征文件: ...\data\faces.npz
-    ```
+    终端显示相似度和匹配结果。`common/faces.npz` 保存第一张照片的特征，第二张照片仅用于比对。
 
   </Tab>
 </Tabs>
@@ -73,9 +68,18 @@ python 06_yolo_and_ai/37_face_feature_comparison/37_face_feature_comparison.py
 
 ## 参数说明
 
+<div className="robot-reference">
+
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
-| `MATCH_THRESHOLD` | float | 0.50 | 达到此值判为同一个人 |
-| `PERSON_NAME` | str | `user01` | 人为设置的登记代号 |
-| 相似度 | float | 0~1 | 越大越像，但不是概率 |
+| `MATCH_THRESHOLD` | float | 0.50 | 相似度达到此值时判定匹配 |
+| `PERSON_NAME` | str | `user01` | 保存人脸特征时使用的登记代号 |
+| `score` | float | -1～1 | 余弦相似度，数值越大表示两组特征越接近 |
 
+</div>
+
+## 本页产出 · face_tools.py
+
+在 6.4 的人脸检测基础上加入 6.5 的质量检查。`get_quality_face()` 用于获取通过检查的人脸，`load_image()` 改为读取两张比对照片。
+
+<CodeFold {...faceTools} />

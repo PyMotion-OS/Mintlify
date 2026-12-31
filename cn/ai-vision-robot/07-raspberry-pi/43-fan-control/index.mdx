@@ -1,6 +1,6 @@
 ---
 title: "7.1 风扇控制"
-description: "找到 PWM 风扇、读当前转速，用 sudo 做短时测试并恢复原设置"
+description: "查看风扇转速，短时测试后恢复原设置。"
 ---
 
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
@@ -8,30 +8,30 @@ import { fanControl } from "/cn/ai-vision-robot/snippets/code/07-01-fan-control.
 
 ## 前置条件
 
-- 树莓派已刷好系统，接好配套的显示器、键盘和鼠标
-- 本页在树莓派上运行；只读查看不需要特殊权限，短时 PWM 测试需要 `sudo`
+- 普通运行只读取风扇状态，手动测试需要 `sudo` 权限。
 
 ## 关键函数
 
-| 函数 / 语法 | 说明 |
+<div className="robot-reference">
+
+| 函数 | 说明 |
 | --- | --- |
-| `find_fan()` | 遍历 `/sys/class/hwmon/hwmon*`，找到名字为 `pwmfan` 的目录；没装风扇时返回 `None` |
-| `read_int(path)` | 读 sysfs 里的整数节点（PWM 值、转速），读不到时返回 `None` |
-| `os.geteuid()` | 判断是否为 root，非 root 时只做只读查看 |
-| `pwm_path.write_text(...)` | 向 `pwm1` 写入 0～255 的 PWM 值控制转速 |
-| `time.monotonic()` | 用单调时钟计算测试已持续的秒数，不受系统时间调整影响 |
+| `find_fan()` | 查找名称为 `pwmfan` 的设备目录 |
+| `read_int(…)` | 读取 PWM 值或转速，无法读取时返回 `None` |
+| `os.geteuid()` | 判断当前进程是否有权限执行手动测试 |
+| `time.monotonic()` | 计算手动测试已持续的时间 |
+
+</div>
 
 ## 完整示例
-
-代码比较长，可以按住 Ctrl 滚动鼠标滚轮左右查看。
 
 <Tabs>
   <Tab title="代码">
 
         <CodeFold
           docs={[
-            { label: "find_fan", doc: "找到树莓派PWM风扇；没有风扇时返回None" },
-            { label: "read_int", doc: "读取温度或转速等整数节点，读取失败时返回None" },
+            { label: "find_fan", doc: "查找名称为 `pwmfan` 的设备目录" },
+            { label: "read_int", doc: "读取 PWM 值或转速，无法读取时返回 `None`" },
           ]}
   {...fanControl}
         />
@@ -61,25 +61,27 @@ import { fanControl } from "/cn/ai-vision-robot/snippets/code/07-01-fan-control.
 
 ### 运行方式
 
-**只想看看风扇现在什么状态**时，用普通命令。适合日常排查「风扇是不是没转」：
+**查看风扇状态**
 
 ```bash
 python 07_raspberry_pi/44_fan_control/44_fan_control.py
 ```
 
-**想手动测一下风扇转速能不能被控制**时，用 `sudo`：
+**短时测试**
 
 ```bash
 sudo python 07_raspberry_pi/44_fan_control/44_fan_control.py
 ```
 
-两种方式的输出不一样，上面「结果预览」也按这两种情况分成了两段：普通运行只打印当前 PWM 和转速，并提示改用 `sudo`；`sudo` 运行会多做一段短时测试。测试期间按 Ctrl+C 可提前结束，程序不会修改开机温控配置。
+测试期间可按 `Ctrl+C` 提前结束。程序会尝试恢复原 PWM 值。
 
 ## 参数说明
 
+<div className="robot-reference">
+
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
-| `FAN_PWM` | int | 128（0～255） | 手动测试时的转速，数值越大通常转得越快 |
+| `FAN_PWM` | int | 128（0～255） | 手动测试时写入的 PWM 值，数值越大通常转得越快 |
 | `TEST_SECONDS` | int | 5 秒 | 手动测试持续秒数，结束后停止重复写入 |
 
-> 本页不连接机器人；测试结束后会写回测试前的 PWM，不修改开机温控配置。
+</div>

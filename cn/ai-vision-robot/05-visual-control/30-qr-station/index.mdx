@@ -1,6 +1,6 @@
 ---
 title: "5.4 二维码站点"
-description: "循迹遇到站台减速，二维码离开后停机 8 秒再恢复循迹"
+description: "识别站点后减速，离站后短暂停车再恢复循迹。"
 ---
 
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
@@ -12,24 +12,24 @@ import { qrObservation } from "/cn/ai-vision-robot/snippets/code/05-04-qr-statio
 
 ## 前置条件
 
-- Robot 通信正常（参考 [1.1 WIFI模式连接](../../01-python-basics/01-connect-wifi/index)，能打印出设备 ID）
-- 先完成 <a href="../../04-opencv-and-camera/connect-camera/index" target="_blank">4.1 连接摄像头</a>
-- 赛道上贴 STATION_A / STATION_B 二维码
-- 本节复用 4.9 的 `camera.py`、5.3 的 `qr_observation.py`、2.4 的 `differential_drive.py`、3.3 的 `line_control.py`
-- 本节用到 `camera.py`，记得将摄像头 IP 地址改成当前设备的实际地址
+- 将 `camera.py` 中 `CAMERA_URL` 的 IP 替换为当前地址。
+- 沿黑色胶带布置循迹路线，在摄像头可见的位置放置内容为 `STATION_A` 或 `STATION_B` 的二维码。
+- 在平整的地面上运行，为小车留出足够的转向和停车空间。
+- 本节复用 4.10 的 `camera.py`、5.3 的 `qr_observation.py`、2.4 的 `differential_drive.py`、3.3 的 `line_control.py`。
 
 ## 关键函数
 
-| 函数 / 语法 | 说明 |
+<div className="robot-reference">
+
+| 函数 | 说明 |
 | --- | --- |
-| `check_qr_state(...)` | 5.3 补上，判断站台二维码是否连续消失 |
-| `line_tracker_to_vw(...)` | 3.3 产出，五路循迹算 V/W |
-| `vw_to_rpm(...)` | 2.4 产出，V/W 转双轮转速 |
-| `run(camera, commands)` | 循环：循迹 → 遇站台减速 → 离站停机 → 恢复循迹 |
+| `check_qr_state(…)` | 连续检查同一站点的二维码，判断是否离站 |
+| `line_tracker_to_vw(…)` | 根据循迹数据和当前阶段的速度计算前进与转向指令 |
+| `drive(…)` | 将运动指令换算成左右轮转速 |
+
+</div>
 
 ## 完整示例
-
-代码比较长，可以按住 Ctrl 滚动鼠标滚轮左右查看。
 
 <Tabs>
   <Tab title="qr_station.py">
@@ -48,7 +48,7 @@ import { qrObservation } from "/cn/ai-vision-robot/snippets/code/05-04-qr-statio
           docs={[
             { label: "create_qr", doc: "把文字生成二维码并保存为图片" },
             { label: "find_qr", doc: "识别一个二维码，返回文字、四角、中心、面积比例和二维偏差" },
-            { label: "check_qr_state", doc: "连续检查指定二维码，返回识别状态和连续未识别次数" },
+            { label: "check_qr_state", doc: "连续检查同一站点的二维码，判断是否离站" },
             { label: "draw_qr_marks", doc: "复制原图，再标出二维码边框、中心和二维偏差" },
           ]}
   {...qrObservation}
@@ -66,7 +66,7 @@ import { qrObservation } from "/cn/ai-vision-robot/snippets/code/05-04-qr-statio
           { label: "set_disconnected", doc: "清空旧图片并把连接状态改为 disconnected。" },
           { label: "update_image", doc: "持续更新图片；连续五次失败后释放旧连接并重新连接。" },
           { label: "latest", doc: "返回有效且未处理过的新图片；无图、过期或重复时返回 None。" },
-          { label: "show_image", doc: "吸收 4.8 的显示流程，只缩放并显示当前图片。" },
+          { label: "show_image", doc: "缩放并显示当前图片。" },
           { label: "__exit__", doc: "停止后台线程并释放当前摄像头连接。" },
           ]}
   {...camera}
@@ -80,7 +80,7 @@ import { qrObservation } from "/cn/ai-vision-robot/snippets/code/05-04-qr-statio
           docs={[
           { label: "limit_rpm", doc: "同尺度限幅：超过单轮上限就两边一起缩小，弯道形状不变；返回值已取整" },
           { label: "vw_to_rpm", doc: "差速映射：前进速度和转弯快慢 → 左右轮的转速（RPM）" },
-          { label: "drive", doc: "沿用 2.4 的差速能力，把线速度和角速度设为左右主动轮转速" },
+          { label: "drive", doc: "将运动指令换算成左右轮转速" },
           ]}
   {...differentialDrive}
         />
@@ -93,7 +93,7 @@ import { qrObservation } from "/cn/ai-vision-robot/snippets/code/05-04-qr-statio
           docs={[
           { label: "find_invalid_pattern", doc: "过滤丢线、多段和过宽图案；正常单线返回 None" },
           { label: "classify_pattern", doc: "检查五路状态，找出探测位置，再返回图案分类和循迹线偏差" },
-          { label: "line_tracker_to_vw", doc: "传入五路状态、基础 V 和增益 K，返回 V、W 和图案分类" },
+          { label: "line_tracker_to_vw", doc: "根据循迹数据和当前阶段的速度计算前进与转向指令" },
           ]}
   {...lineControl}
         />
@@ -102,13 +102,7 @@ import { qrObservation } from "/cn/ai-vision-robot/snippets/code/05-04-qr-statio
 
   <Tab title="结果预览">
 
-    ```text
-    10:00:00.123 INFO    station 站台: STATION_A  状态: slow
-    10:00:02.500 INFO    station 站台: STATION_A  状态: stop
-    10:00:10.500 INFO    station 站台: STATION_A  状态: normal
-    ```
-
-    循迹遇到站台减速，二维码离开后停 8 秒，再恢复循迹。
+    识别站点后，小车减速循迹。连续 10 帧未识别到该站点后，程序暂停下发指令，8 秒后恢复循迹。丢线时小车停车，程序退出。
 
   </Tab>
 </Tabs>
@@ -121,9 +115,14 @@ python 05_visual_control/31_qr_station/31_qr_station.py
 
 ## 参数说明
 
+<div className="robot-reference">
+
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
 | `V` | int | 100 毫米/秒 | 默认循迹速度 |
 | `SLOW_V` | int | 60 毫米/秒 | 站台任务减速速度 |
 | `K` | int | 25 | 五路偏差增益 |
-| `STATION_A/B` | str | — | 站台二维码文字 |
+| `STATION_A`、`STATION_B` | str | 固定文本 | 可识别的站点名称 |
+| `LOST_FRAMES` | int | 10 | 连续未识别到当前站点的帧数达到此值时判定离站 |
+
+</div>

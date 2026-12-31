@@ -1,6 +1,6 @@
 ---
 title: "6.2 YOLO 实时检测"
-description: "把摄像头最新图片持续交给 YOLO，逐帧画框显示"
+description: "在摄像头画面中持续更新检测框。"
 ---
 
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
@@ -10,21 +10,22 @@ import { yoloDetection } from "/cn/ai-vision-robot/snippets/code/06-02-yolo-live
 
 ## 前置条件
 
-- 先完成 <a href="../../04-opencv-and-camera/connect-camera/index" target="_blank">4.1 连接摄像头</a>
-- 本节复用 4.9 的 `camera.py`、6.1 的 `yolo_detection.py`
-- 本节用到 `camera.py`，记得将摄像头 IP 地址改成当前设备的实际地址
+- 将 `camera.py` 中 `CAMERA_URL` 的 IP 替换为当前地址。
+- 本节复用 4.10 的 `camera.py`、6.1 的 `yolo_detection.py`。
 
 ## 关键函数
 
-| 函数 / 语法 | 说明 |
+<div className="robot-reference">
+
+| 函数 | 说明 |
 | --- | --- |
-| `camera.latest()` | 返回 0.5 秒内的最新图片，过期或缺失返回 `None` |
-| `detect_objects(model, image, conf)` | 6.1 产出，返回检测字段和毫秒耗时 |
-| `draw_detections(...)` | 6.1 产出，画类别、置信度、检测框 |
+| `camera.latest()` | 获取未处理且未过期的新帧 |
+| `detect_objects(…)` | 检测当前帧中的物体并统计耗时 |
+| `draw_detections(…)` | 标出物体类别、置信度和位置 |
+
+</div>
 
 ## 完整示例
-
-代码比较长，可以按住 Ctrl 滚动鼠标滚轮左右查看。
 
 <Tabs>
   <Tab title="yolo_live_detection.py">
@@ -42,8 +43,8 @@ import { yoloDetection } from "/cn/ai-vision-robot/snippets/code/06-02-yolo-live
         <CodeFold
           docs={[
             { label: "load_yolo_resources", doc: "读取 common 中的类别标签和本地模型，返回标签表与模型对象" },
-            { label: "detect_objects", doc: "把模型输出整理为稳定检测字段，并返回处理毫秒数" },
-            { label: "draw_detections", doc: "复制图片，再画出英文类别、置信度、检测框和处理耗时" },
+            { label: "detect_objects", doc: "检测当前帧中的物体并统计耗时" },
+            { label: "draw_detections", doc: "标出物体类别、置信度和位置" },
           ]}
   {...yoloDetection}
         />
@@ -60,7 +61,7 @@ import { yoloDetection } from "/cn/ai-vision-robot/snippets/code/06-02-yolo-live
           { label: "set_disconnected", doc: "清空旧图片并把连接状态改为 disconnected。" },
           { label: "update_image", doc: "持续更新图片；连续五次失败后释放旧连接并重新连接。" },
           { label: "latest", doc: "返回有效且未处理过的新图片；无图、过期或重复时返回 None。" },
-          { label: "show_image", doc: "吸收 4.8 的显示流程，只缩放并显示当前图片。" },
+          { label: "show_image", doc: "缩放并显示当前图片。" },
           { label: "__exit__", doc: "停止后台线程并释放当前摄像头连接。" },
           ]}
   {...camera}
@@ -70,11 +71,7 @@ import { yoloDetection } from "/cn/ai-vision-robot/snippets/code/06-02-yolo-live
 
   <Tab title="结果预览">
 
-    ```text
-    画面左上角: objects=3  time=96 ms
-    ```
-
-    摄像头画面中实时画出每个目标的检测框、英文类别和置信度。
+    让物体进入或离开画面，观察检测框和目标数量的变化。画面同时显示本帧检测耗时。
 
   </Tab>
 </Tabs>
@@ -87,7 +84,10 @@ python 06_yolo_and_ai/33_yolo_live_detection/33_yolo_live_detection.py
 
 ## 参数说明
 
+<div className="robot-reference">
+
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
-| `CONFIDENCE` | float | 0.25 | 检测置信度门槛 |
-| `IMAGE_SIZE` | int | 320 | 实时检测用更小输入换取速度 |
+| `IMAGE_SIZE` | int | 320 | 实时检测采用的默认输入尺寸 |
+
+</div>

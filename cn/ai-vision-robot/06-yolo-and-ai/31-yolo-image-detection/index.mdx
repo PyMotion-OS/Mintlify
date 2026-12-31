@@ -1,6 +1,6 @@
 ---
 title: "6.1 YOLO 图片检测"
-description: "用本地 YOLO 模型检测一张固定图片，认识统一检测字段和绘图流程"
+description: "在街景图片上标出物体类别、置信度和位置。"
 ---
 
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
@@ -9,20 +9,21 @@ import { yoloDetection } from "/cn/ai-vision-robot/snippets/code/06-01-yolo-imag
 
 ## 前置条件
 
-- 本节无需额外准备文件
+- 本课使用 `common/street.jpg` 作为输入图片。
 
 ## 关键函数
 
-| 函数 / 语法 | 说明 |
+<div className="robot-reference">
+
+| 函数 | 说明 |
 | --- | --- |
-| `os.environ["YOLO_OFFLINE"] = "true"` | 必须在 `import ultralytics` 之前设置，否则联网拉权重 |
-| `load_yolo_resources()` | 6.1 产出，读标签表和本地模型，返回 `labels` 和 `model` |
-| `model.predict(...)` | 执行检测，返回 `Results`，张量需 `cpu().tolist()` |
-| `detect_objects(...)` | 6.1 产出，把模型输出整理成 `class_id/label/confidence/box` 四个稳定字段 |
+| `load_yolo_resources()` | 读取本地模型和类别标签 |
+| `detect_objects(…)` | 调用模型，返回各目标的类别、置信度、位置和本次检测耗时 |
+| `draw_detections(…)` | 在原图副本上绘制检测框和类别信息 |
+
+</div>
 
 ## 完整示例
-
-代码比较长，可以按住 Ctrl 滚动鼠标滚轮左右查看。
 
 <Tabs>
   <Tab title="代码">
@@ -30,9 +31,9 @@ import { yoloDetection } from "/cn/ai-vision-robot/snippets/code/06-01-yolo-imag
         <CodeFold
           docs={[
             { label: "load_image", doc: "读取图片文件，再转换成 OpenCV 可以处理的 BGR 图片" },
-            { label: "load_yolo_resources", doc: "读取 common 中的类别标签和本地模型，返回标签表与模型对象" },
-            { label: "detect_objects", doc: "把模型输出整理为稳定检测字段，并返回处理毫秒数" },
-            { label: "draw_detections", doc: "复制图片，再画出英文类别、置信度、检测框和处理耗时" },
+            { label: "load_yolo_resources", doc: "读取本地模型和类别标签" },
+            { label: "detect_objects", doc: "调用模型，返回各目标的类别、置信度、位置和本次检测耗时" },
+            { label: "draw_detections", doc: "在原图副本上绘制检测框和类别信息" },
           ]}
   {...yoloImageDetection}
         />
@@ -40,20 +41,7 @@ import { yoloDetection } from "/cn/ai-vision-robot/snippets/code/06-01-yolo-imag
   </Tab>
   <Tab title="结果预览">
 
-    ```text
-    类别编号 cls: [2, 2, 0, 0, 7, ...]
-    置信度 conf: [0.91, 0.85, 0.78, ...]
-    检测框 xyxy（左上 x/y, 右下 x/y）: [[...], ...]
-
-    后续统一字段: class_id, label, confidence, box
-    检测数量: 6
-    检测耗时: 180 ms
-
-    目标 1: ID: 2  类别: car / 汽车  置信度: 0.91  检测框: (...)
-    目标 2: ID: 0  类别: person / 人  置信度: 0.85  检测框: (...)
-    ```
-
-    窗口画出每个目标的英文类别、置信度和橙色检测框。
+    窗口显示街景中的检测框。对照终端输出，查看每个目标的类别、置信度和检测框坐标。
 
   </Tab>
 </Tabs>
@@ -66,21 +54,25 @@ python 06_yolo_and_ai/32_yolo_image_detection/32_yolo_image_detection.py
 
 ## 参数说明
 
+<div className="robot-reference">
+
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
 | `CONFIDENCE` | float | 0.25 | 只保留置信度达标的检测结果 |
 | `image_size` | int | 640 | 模型输入尺寸，越大细节越多、越慢 |
-| `device` | str | `"cpu"` | 电脑和树莓派都能运行的设备选择 |
+| `device` | str | `"cpu"` | 使用 CPU 执行推理 |
+
+</div>
 
 ## 本页产出 · yolo_detection.py
 
-融入本页主文件里的模型加载、目标检测与绘制函数，整理成独立的可复用文件。包含标签与模型加载、目标检测和检测框绘制三个函数，不含 `main`、不取图，供后面的检测与跟踪页面直接 import。
+`yolo_detection.py` 提供模型加载、目标检测和结果绘制功能。主程序用 640 作为输入尺寸，复用文件将 `IMAGE_SIZE` 设为 320，供实时检测使用。检测结果包含类别编号、标签、置信度和检测框坐标。
 
 <CodeFold
           docs={[
-            { label: "load_yolo_resources", doc: "读取 common 中的类别标签和本地模型，返回标签表与模型对象" },
-            { label: "detect_objects", doc: "把模型输出整理为稳定检测字段，并返回处理毫秒数" },
-            { label: "draw_detections", doc: "复制图片，再画出英文类别、置信度、检测框和处理耗时" },
+            { label: "load_yolo_resources", doc: "读取本地模型和类别标签" },
+            { label: "detect_objects", doc: "调用模型，返回各目标的类别、置信度、位置和本次检测耗时" },
+            { label: "draw_detections", doc: "在原图副本上绘制检测框和类别信息" },
           ]}
   {...yoloDetection}
         />

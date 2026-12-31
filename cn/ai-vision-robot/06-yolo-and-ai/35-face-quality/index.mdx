@@ -1,6 +1,6 @@
 ---
 title: "6.5 人脸质量评估"
-description: "判断人脸完整度、尺寸、亮度和清晰度是否适合后续使用"
+description: "检查人脸是否适合提取特征。"
 ---
 
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
@@ -9,28 +9,29 @@ import { faceTools } from "/cn/ai-vision-robot/snippets/code/06-05-face-quality_
 
 ## 前置条件
 
-- 本页目录放一张授权肖像 `face_sample.png`（用 6.4 的即可）
-- 本节复用 6.4 的 `face_tools.py`
+- 本课目录中的 `face_sample.png` 可沿用 6.4 的照片。
+- 本节复用 6.4 的 `face_tools.py`。
 
 ## 关键函数
 
-| 函数 / 语法 | 说明 |
+<div className="robot-reference">
+
+| 函数 | 说明 |
 | --- | --- |
-| `cv2.resize(face, (112, 112))` | 统一尺寸，让不同大小人脸用同一组阈值 |
-| `cv2.cvtColor(..., COLOR_BGR2GRAY)` | 转灰度，每像素只留亮度值 |
-| `cv2.Laplacian(..., CV_64F)` + `.var()` | 拉普拉斯方差衡量清晰度 |
-| `check_face_quality(image, face)` | 依次查完整度、尺寸、亮度、清晰度 |
+| `cv2.resize(…)` | 统一人脸区域的尺寸，便于比较不同照片 |
+| `cv2.Laplacian(…)` | 计算灰度图的拉普拉斯响应，用其方差衡量清晰度 |
+| `check_face_quality(…)` | 依次检查人脸完整度、尺寸、亮度和清晰度 |
+
+</div>
 
 ## 完整示例
-
-代码比较长，可以按住 Ctrl 滚动鼠标滚轮左右查看。
 
 <Tabs>
   <Tab title="face_quality.py">
 
         <CodeFold
           docs={[
-            { label: "check_face_quality", doc: "依次检查人脸完整度、尺寸、亮度和清晰度，再返回检查数据和原因" },
+            { label: "check_face_quality", doc: "依次检查人脸完整度、尺寸、亮度和清晰度" },
           ]}
   {...faceQuality}
         />
@@ -51,15 +52,7 @@ import { faceTools } from "/cn/ai-vision-robot/snippets/code/06-05-face-quality_
   </Tab>
   <Tab title="结果预览">
 
-    ```text
-    检测置信度: 0.923
-    人脸尺寸: 150 x 180
-    平均亮度: 128.5
-    清晰度: 342.1
-    质量判断: 人脸质量合格，可以进入后续特征提取
-    ```
-
-    不合格时窗口左下角显示 `quality: retry`（红字），合格显示 `quality: pass`（绿字）。
+    终端列出质量指标。窗口显示 `quality: pass` 表示通过，显示 `quality: retry` 时，可根据终端提示更换照片。
 
   </Tab>
 </Tabs>
@@ -72,9 +65,13 @@ python 06_yolo_and_ai/36_face_quality/36_face_quality.py
 
 ## 参数说明
 
+<div className="robot-reference">
+
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
-| `MIN_FACE_SIZE` | int | 80 | 人脸框宽高最小像素 |
+| `MIN_FACE_SIZE` | int | 80 | 人脸框的宽和高均须达到 80 像素 |
 | `MIN_BRIGHTNESS` | int | 45 | 平均亮度下限 |
 | `MAX_BRIGHTNESS` | int | 210 | 平均亮度上限 |
 | `MIN_SHARPNESS` | float | 100.0 | 清晰度下限 |
+
+</div>

@@ -1,42 +1,30 @@
 ---
 title: "YOLO 与 AI"
-description: "从目标检测到人脸识别再到视觉跟随：一条完整的 AI 视觉链"
+description: "本模块使用 YOLO 检测和跟踪人物，用人脸特征比对登记信息，最后结合目标位置、大小和超声波测距控制小车跟随。"
 ---
 
 ## 模块目标
 
-这是全课程最长的一段，三条主线并行推进：
-
-1. **通用目标检测**：先把图里的物体框出来，再让框跨帧跟着同一物体走
-2. **人脸链路**：检测 → 质量 → 特征 → 录入 → 识别 → 交互，一套完整的人脸应用
-3. **视觉跟随**：选主目标 → 居中 → 控距 → 观测，把检测结果变成底盘动作
+上一模块根据颜色和二维码定位目标。本模块使用 YOLO 检测和跟踪人物，用人脸特征比对登记信息，最后结合目标位置、大小和超声波测距控制小车跟随。
 
 ## 例程顺序
 
-| 例程 | 内容 | 学完能做什么 |
+| 例程 | 学习内容 | 实现功能 |
 | --- | --- | --- |
-| <a href="./31-yolo-image-detection/index" target="_blank">6.1 YOLO 图片检测</a> | 单张图检测并画框 | 用本地模型测一张图片，拿到 `class_id` / `label` / `confidence` / `box` |
-| <a href="./32-yolo-live-detection/index" target="_blank">6.2 YOLO 实时检测</a> | 摄像头逐帧检测 | 把最新有效图片交给模型，逐帧画框显示 |
-| <a href="./33-object-tracking/index" target="_blank">6.3 目标跟踪</a> | 跨帧保持同一目标 | 用 ByteTrack 给检测框分配持续编号，锁定同一个人 |
-| <a href="./34-face-detection/index" target="_blank">6.4 人脸检测</a> | YuNet 检测人脸 | 拿到人脸框、五个关键点和置信度 |
-| <a href="./35-face-quality/index" target="_blank">6.5 人脸质量评估</a> | 判断这张脸能不能用 | 按完整度、尺寸、亮度、清晰度判断是否合格 |
-| <a href="./36-face-feature-comparison/index" target="_blank">6.6 人脸录入与特征比对</a> | 两张脸是不是同一个人 | 用 SFace 提 128 维特征，比出余弦相似度 |
-| <a href="./37-face-enrollment-and-recognition/index" target="_blank">6.7 人脸实时比对</a> | 建库 + 实时 1:N 识别 | 读登记库，在视频里显示匹配代号 |
-| <a href="./38-face-greeting-project/index" target="_blank">6.8 人脸问候项目</a> | 认出人就转过来打招呼 | 把前五步合成一个可演示项目 |
-| <a href="./39-lead-target-selection/index" target="_blank">6.9 主目标选择</a> | 多人多物时选谁 | 只接受唯一 person，多于一个就报 `ambiguous` |
-| <a href="./40-yolo-target-centering/index" target="_blank">6.10 YOLO 目标居中</a> | 目标框居中 | 用双舵机把唯一人物对准画面中心 |
-| <a href="./41-following-distance-policy/index" target="_blank">6.11 跟随距离策略</a> | 远了追、近了停 | 用框占比分三档，算出跟随的 V/W |
-| <a href="./42-following-observation/index" target="_blank">6.12 跟随观测</a> | 输出完整跟随状态 | 跟踪 + 选主 + 控距合成一份跟随意图 |
-
-## 前置条件
-
-- 完成模块 5（舵机控制与偏差算法）、模块 4（取帧与 ROI）
-- `ultralytics` 与本地模型（`yolo11n.pt`、`coco_labels.json`）、YuNet 与 SFace 的 onnx 文件
+| <a href="./31-yolo-image-detection/index" target="_blank">6.1 YOLO 图片检测</a> | YOLO 模型与检测结果 | 在街景图片上标出物体类别、置信度和位置 |
+| <a href="./32-yolo-live-detection/index" target="_blank">6.2 YOLO 实时检测</a> | 视频取帧与实时检测 | 在摄像头画面中持续更新检测框 |
+| <a href="./33-object-tracking/index" target="_blank">6.3 目标跟踪</a> | ByteTrack 跟踪与编号 | 选中人物后，按跟踪编号持续定位 |
+| <a href="./34-face-detection/index" target="_blank">6.4 人脸检测</a> | YuNet 人脸检测 | 标出人脸框、双眼、鼻尖和两侧嘴角 |
+| <a href="./35-face-quality/index" target="_blank">6.5 人脸质量评估</a> | 图像亮度与清晰度 | 检查人脸是否适合提取特征 |
+| <a href="./36-face-feature-comparison/index" target="_blank">6.6 人脸录入与特征比对</a> | SFace 特征与余弦相似度 | 比对两张人脸，保存第一张照片的特征和登记代号 |
+| <a href="./37-face-enrollment-and-recognition/index" target="_blank">6.7 人脸实时比对</a> | 特征检索与匹配阈值 | 在实时画面中显示登记代号或未知身份 |
+| <a href="./38-face-greeting-project/index" target="_blank">6.8 人脸问候项目</a> | 人脸跟踪与匹配计数 | 云台跟踪已登记的人物，达到指定次数后点头 |
+| <a href="./39-lead-target-selection/index" target="_blank">6.9 主目标选择</a> | 候选目标筛选 | 区分无人、单人和多人画面 |
+| <a href="./40-yolo-target-centering/index" target="_blank">6.10 YOLO 目标居中</a> | 目标偏差与云台控制 | 调整云台方向，使唯一的人物居中 |
+| <a href="./41-following-distance-policy/index" target="_blank">6.11 跟随距离策略</a> | 面积占比与速度分档 | 根据人物位置和大小预览转向与前进速度 |
+| <a href="./42-following-observation/index" target="_blank">6.12 跟随观测</a> | 编号跟踪与超声波停车 | 小车跟随指定人物，目标丢失或前方过近时停车 |
 
 ## 学习建议
 
-1. `YOLO_OFFLINE` 必须在 `import ultralytics` **之前**设置，否则启动时联网拉权重会卡住
-2. 帧去重：用 `last_image` 判断是否新帧，否则同一张图被重复累计，角度会一路累加
-3. `valid_for` 必须大于循环周期，否则指令还没执行就过期，表现为车身一顿一顿
-4. 例程有演化关系，建议按顺序完成——6.1 产出 `yolo_detection.py`，6.4 产出 `face_tools.py`，6.9 产出 `target_selection.py`，后面的页面直接 import
-5. 本模块算力要求最高，先在 PC 上跑通再上树莓派
+1. 先用同一张照片比较检测和质量检查结果，再换用实时画面。保留登记文件，供后续比对和问候例程使用。
+2. 先观察人物移动时速度指令的变化，确认转向和停车条件后，再运行小车跟随例程。

@@ -1,6 +1,6 @@
 ---
 title: "6.9 主目标选择"
-description: "画面里多人多物时只接受唯一 person，返回二维偏差和画面占比"
+description: "区分无人、单人和多人画面。"
 ---
 
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
@@ -11,28 +11,27 @@ import { leadTargetSelection } from "/cn/ai-vision-robot/snippets/code/06-09-lea
 
 ## 前置条件
 
-- 先完成 <a href="../../04-opencv-and-camera/connect-camera/index" target="_blank">4.1 连接摄像头</a>
-- 本节复用 4.9 的 `camera.py`、6.1 的 `yolo_detection.py`（补上目标跟踪与主目标绘制）
-- 本节用到 `camera.py`，记得将摄像头 IP 地址改成当前设备的实际地址
+- 将 `camera.py` 中 `CAMERA_URL` 的 IP 替换为当前地址。
+- 本节复用 4.10 的 `camera.py`、6.1 的 `yolo_detection.py`。
 
 ## 关键函数
 
-| 函数 / 语法 | 说明 |
-| --- | --- |
-| `find_unique_target(detections, shape, label)` | 6.9 产出，筛指定类别，只接受唯一候选 |
+<div className="robot-reference">
 
-返回值的 `state` 有三种：`target` 唯一命中、`ambiguous` 多于一个、`lost` 没有候选；`error_x` / `error_y` 是归一化偏差（左负右正、上负下正），`area_ratio` 是检测框占全图比例，不是实际距离。
+| 函数 | 说明 |
+| --- | --- |
+| `find_unique_target(…)` | 筛选指定类别，仅在候选目标唯一时计算位置偏差和面积占比 |
+
+</div>
 
 ## 完整示例
-
-代码比较长，可以按住 Ctrl 滚动鼠标滚轮左右查看。
 
 <Tabs>
   <Tab title="lead_target_selection.py">
 
         <CodeFold
           docs={[
-            { label: "find_unique_target", doc: "筛选指定类别，返回唯一目标的状态、二维偏差、占比和检测框" },
+            { label: "find_unique_target", doc: "筛选指定类别，仅在候选目标唯一时计算位置偏差和面积占比" },
           ]}
   {...leadTargetSelection}
         />
@@ -49,7 +48,7 @@ import { leadTargetSelection } from "/cn/ai-vision-robot/snippets/code/06-09-lea
           { label: "set_disconnected", doc: "清空旧图片并把连接状态改为 disconnected。" },
           { label: "update_image", doc: "持续更新图片；连续五次失败后释放旧连接并重新连接。" },
           { label: "latest", doc: "返回有效且未处理过的新图片；无图、过期或重复时返回 None。" },
-          { label: "show_image", doc: "吸收 4.8 的显示流程，只缩放并显示当前图片。" },
+          { label: "show_image", doc: "缩放并显示当前图片。" },
           { label: "__exit__", doc: "停止后台线程并释放当前摄像头连接。" },
           ]}
   {...camera}
@@ -74,13 +73,7 @@ import { leadTargetSelection } from "/cn/ai-vision-robot/snippets/code/06-09-lea
 
   <Tab title="结果预览">
 
-    ```text
-    10:00:00.123 INFO    target   目标状态: target
-    10:00:01.000 INFO    target   目标状态: ambiguous
-    10:00:02.500 INFO    target   目标状态: lost
-    ```
-
-    画面标出参考中线、唯一目标框，并显示 `x/y` 偏差和 `area` 占比。
+    一人入镜时显示 `target`，多人时显示 `ambiguous`，无人时显示 `lost`。只有单人画面会标出主目标的位置偏差。
 
   </Tab>
 </Tabs>
@@ -93,17 +86,28 @@ python 06_yolo_and_ai/40_lead_target_selection/40_lead_target_selection.py
 
 ## 参数说明
 
+<div className="robot-reference">
+
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
-| `CONFIDENCE` | float | 0.25 | 检测置信度门槛 |
+| `target_label` | str | `person` | 参与筛选的目标类别 |
+| `area_ratio` | float | 0～1 | 检测框面积占整幅画面的比例 |
+
+</div>
 
 ## 本页产出 · target_selection.py
 
-融入本页主文件里的主目标筛选函数，整理成独立的可复用文件。包含唯一主目标筛选一个函数，不含 `main`、不连设备，供后面的跟随页面直接 import。
+`target_selection.py` 提供 `find_unique_target()`，返回筛选状态。只有目标唯一时才提供位置偏差、面积占比和检测框。
 
 <CodeFold
           docs={[
-            { label: "find_unique_target", doc: "筛选指定类别，返回唯一目标的状态、二维偏差、占比和检测框" },
+            { label: "find_unique_target", doc: "筛选指定类别，仅在候选目标唯一时计算位置偏差和面积占比" },
           ]}
   {...targetSelection}
         />
+
+## 本页产出 · yolo_detection.py
+
+在 6.1 的检测和绘制功能上加入 6.3 的编号跟踪，并新增主目标标记。
+
+<CodeFold {...yoloDetection} />

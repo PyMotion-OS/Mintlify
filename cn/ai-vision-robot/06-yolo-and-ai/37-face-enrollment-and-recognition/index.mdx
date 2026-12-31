@@ -1,6 +1,6 @@
 ---
 title: "6.7 人脸实时比对"
-description: "读取登记特征库，在视频中实时识别并显示匹配代号"
+description: "在实时画面中显示登记代号或未知身份。"
 ---
 
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
@@ -10,29 +10,30 @@ import { faceTools } from "/cn/ai-vision-robot/snippets/code/06-07-face-enrollme
 
 ## 前置条件
 
-- 先完成 <a href="../../04-opencv-and-camera/connect-camera/index" target="_blank">4.1 连接摄像头</a>
-- 本节复用 4.9 的 `camera.py`、6.6 的 `face_tools.py`（补上人脸特征提取、比对、保存与识别结果绘制）
-- 本节用到 `camera.py`，记得将摄像头 IP 地址改成当前设备的实际地址
+- 将 `camera.py` 中 `CAMERA_URL` 的 IP 替换为当前地址。
+- 运行 <a href="../36-face-feature-comparison/index" target="_blank">6.6 人脸录入与特征比对</a>，生成 `common/faces.npz`。
+- 本节复用 4.10 的 `camera.py`、6.6 的 `face_tools.py`。
 
 ## 关键函数
 
-| 函数 / 语法 | 说明 |
+<div className="robot-reference">
+
+| 函数 | 说明 |
 | --- | --- |
-| `np.load(..., allow_pickle=False)` | 只读文字和数字数组，安全读 NPZ |
-| `load_feature_file()` | 读取登记代号和特征，不存在时返回空列表 |
-| `identify_face(...)` | 1:N 比较，返回最高分代号和相似度 |
+| `load_feature_file()` | 读取登记代号和对应的人脸特征 |
+| `identify_face(…)` | 逐一比对登记特征，按最高相似度和阈值确定显示代号 |
+
+</div>
 
 ## 完整示例
-
-代码比较长，可以按住 Ctrl 滚动鼠标滚轮左右查看。
 
 <Tabs>
   <Tab title="face_enrollment_and_recognition.py">
 
         <CodeFold
           docs={[
-            { label: "load_feature_file", doc: "读取本地 NPZ 中的匿名代号和人脸特征；文件不存在时返回空列表" },
-            { label: "identify_face", doc: "逐一比较查询特征与已登记特征，返回最高分代号和相似度" },
+            { label: "load_feature_file", doc: "读取登记代号和对应的人脸特征" },
+            { label: "identify_face", doc: "逐一比对登记特征，按最高相似度和阈值确定显示代号" },
           ]}
   {...faceEnrollmentAndRecognition}
         />
@@ -66,7 +67,7 @@ import { faceTools } from "/cn/ai-vision-robot/snippets/code/06-07-face-enrollme
           { label: "set_disconnected", doc: "清空旧图片并把连接状态改为 disconnected。" },
           { label: "update_image", doc: "持续更新图片；连续五次失败后释放旧连接并重新连接。" },
           { label: "latest", doc: "返回有效且未处理过的新图片；无图、过期或重复时返回 None。" },
-          { label: "show_image", doc: "吸收 4.8 的显示流程，只缩放并显示当前图片。" },
+          { label: "show_image", doc: "缩放并显示当前图片。" },
           { label: "__exit__", doc: "停止后台线程并释放当前摄像头连接。" },
           ]}
   {...camera}
@@ -76,12 +77,7 @@ import { faceTools } from "/cn/ai-vision-robot/snippets/code/06-07-face-enrollme
 
   <Tab title="结果预览">
 
-    ```text
-    识别代号: user01  相似度: 0.781
-    识别代号: unknown  相似度: 0.312
-    ```
-
-    窗口在水印下方显示识别代号和相似度；没有合格人脸时显示提示语。
+    人脸通过质量检查后，窗口显示相似度。最高分达到阈值时显示登记代号，否则显示 `unknown`。
 
   </Tab>
 </Tabs>
@@ -94,8 +90,17 @@ python 06_yolo_and_ai/38_face_enrollment_and_recognition/38_face_enrollment_and_
 
 ## 参数说明
 
+<div className="robot-reference">
+
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
-| `MATCH_THRESHOLD` | float | 0.50 | 不足此值显示 `unknown` |
-| `allow_pickle` | bool | `False` | 只读文字和数字数组 |
+| `MATCH_THRESHOLD` | float | 0.50 | 最高相似度低于此值时显示 `unknown` |
+| `allow_pickle` | bool | `False` | 禁止加载需要 pickle 反序列化的对象数组 |
 
+</div>
+
+## 本页产出 · face_tools.py
+
+沿用 6.6 的质量检查，加入人脸特征提取、相似度计算、登记保存和结果绘制，供实时比对使用。
+
+<CodeFold {...faceTools} />

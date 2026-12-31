@@ -1,6 +1,6 @@
 ---
 title: "6.4 人脸检测"
-description: "用 YuNet 检测人脸，提取框、五个关键点和置信度"
+description: "标出人脸框、双眼、鼻尖和两侧嘴角。"
 ---
 
 import { CodeFold } from "/cn/ai-vision-robot/components/code-fold.jsx"
@@ -9,19 +9,21 @@ import { faceTools } from "/cn/ai-vision-robot/snippets/code/06-04-face-detectio
 
 ## 前置条件
 
-- 本页目录放一张授权肖像 `face_sample.png`
+- 将获授权的人像照片保存为本课目录中的 `face_sample.png`。
 
 ## 关键函数
 
-| 函数 / 语法 | 说明 |
+<div className="robot-reference">
+
+| 函数 | 说明 |
 | --- | --- |
-| `cv2.FaceDetectorYN.create(...)` | OpenCV 自带 YuNet 检测器入口 |
-| `detector.setInputSize(...)` | 检测前必须换成图片真实尺寸 |
-| `observe_faces(...)` | 6.4 产出，把 15 个数整理成 `box` / `landmarks` / `confidence` 三个字段 |
+| `create_face_detector()` | 加载 YuNet 模型并设置检测阈值 |
+| `detector.setInputSize(…)` | 将输入尺寸设为当前图片的宽和高 |
+| `observe_faces(…)` | 提取每张人脸的检测框、五个关键点和置信度 |
+
+</div>
 
 ## 完整示例
-
-代码比较长，可以按住 Ctrl 滚动鼠标滚轮左右查看。
 
 <Tabs>
   <Tab title="代码">
@@ -29,8 +31,8 @@ import { faceTools } from "/cn/ai-vision-robot/snippets/code/06-04-face-detectio
         <CodeFold
           docs={[
             { label: "load_image", doc: "读取图片文件，再转换成 OpenCV 可以处理的 BGR 图片" },
-            { label: "create_face_detector", doc: "读取本地 YuNet 文件，并返回 OpenCV 人脸检测器" },
-            { label: "observe_faces", doc: "检测人脸，再把原始数组整理成人脸框、landmarks（五个人脸关键点坐标）和置信度" },
+            { label: "create_face_detector", doc: "加载 YuNet 模型并设置检测阈值" },
+            { label: "observe_faces", doc: "提取每张人脸的检测框、五个关键点和置信度" },
             { label: "draw_faces", doc: "给每张人脸画出检测框、五个关键点和置信度" },
           ]}
   {...faceDetection}
@@ -39,11 +41,7 @@ import { faceTools } from "/cn/ai-vision-robot/snippets/code/06-04-face-detectio
   </Tab>
   <Tab title="结果预览">
 
-    ```text
-    人脸数量: 1
-    ```
-
-    窗口画出绿色人脸框、五个关键点（双眉/鼻尖/嘴角）和置信度。
+    终端输出检测到的人脸数量。窗口标出人脸框及双眼、鼻尖和两侧嘴角的位置。
 
   </Tab>
 </Tabs>
@@ -56,21 +54,25 @@ python 06_yolo_and_ai/35_face_detection/35_face_detection.py
 
 ## 参数说明
 
+<div className="robot-reference">
+
 | 名称 | 类型 | 默认值或范围 | 作用 |
 | --- | --- | --- | --- |
 | `MIN_CONFIDENCE` | float | 0.85 | 只保留置信度达标的人脸 |
 | `landmarks` | list | 5 个 `[x, y]` | 右眼/左眼/鼻尖/右嘴角/左嘴角 |
-| `confidence` | float | 0~1 | 人脸置信度 |
+| `confidence` | float | 0～1 | 人脸置信度 |
+
+</div>
 
 ## 本页产出 · face_tools.py
 
-融入本页主文件里的人脸检测与绘制函数，整理成独立的可复用文件。包含图片读取、人脸检测器创建、人脸观测与绘制四个函数，不含 `main`、不连设备，供后面的人脸页面直接 import。
+`face_tools.py` 提供图片读取、检测器创建、人脸检测和标记功能。后续例程可直接使用人脸框、关键点和置信度。
 
 <CodeFold
           docs={[
             { label: "load_image", doc: "读取图片文件，再转换成 OpenCV 可以处理的 BGR 图片" },
-            { label: "create_face_detector", doc: "读取本地 YuNet 文件，并返回 OpenCV 人脸检测器" },
-            { label: "observe_faces", doc: "检测人脸，再把原始数组整理成人脸框、landmarks（五个人脸关键点坐标）和置信度" },
+            { label: "create_face_detector", doc: "加载 YuNet 模型并设置检测阈值" },
+            { label: "observe_faces", doc: "提取每张人脸的检测框、五个关键点和置信度" },
             { label: "draw_faces", doc: "给每张人脸画出检测框、五个关键点和置信度" },
           ]}
   {...faceTools}
